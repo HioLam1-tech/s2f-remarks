@@ -87,24 +87,27 @@
             </div>
 
             <!-- Right: User Badge, Logout, Language Switcher -->
-            <div id="dashboardUserControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
-                <!-- Logged-in Username Pill -->
-                <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 text-xs sm:text-sm text-amber-200">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    <span id="loggedInUserBadge" class="font-mono font-medium">School_whiteboard</span>
+            <div id="dashboardUserControls" class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <!-- Logged-in Only Controls (Hidden on Login View) -->
+                <div id="loggedInControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
+                    <!-- Logged-in Username Pill -->
+                    <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 text-xs sm:text-sm text-amber-200">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                        <span id="loggedInUserBadge" class="font-mono font-medium">School_whiteboard</span>
+                    </div>
+
+                    <!-- Logout Button -->
+                    <button
+                        type="button"
+                        id="logoutBtn"
+                        data-i18n="logoutBtn"
+                        class="rounded-full bg-[#1a0b05]/85 hover:bg-rose-500/20 backdrop-blur-xl border border-amber-500/30 hover:border-rose-400/60 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-amber-100 hover:text-rose-200 transition-all cursor-pointer"
+                    >
+                        登出
+                    </button>
                 </div>
 
-                <!-- Logout Button -->
-                <button
-                    type="button"
-                    id="logoutBtn"
-                    data-i18n="logoutBtn"
-                    class="rounded-full bg-[#1a0b05]/85 hover:bg-rose-500/20 backdrop-blur-xl border border-amber-500/30 hover:border-rose-400/60 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-amber-100 hover:text-rose-200 transition-all cursor-pointer"
-                >
-                    登出
-                </button>
-
-                <!-- Bilingual Switcher (中 / EN) -->
+                <!-- Bilingual Switcher (中 / EN - Available on Login & All Views) -->
                 <div class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 p-0.5">
                     <button
                         type="button"
@@ -134,10 +137,10 @@
             <section id="loginView" class="w-full max-w-md mx-auto my-auto py-6 transition-all duration-500 ease-out">
                 <div class="rounded-3xl bg-[#160904]/85 backdrop-blur-2xl border border-amber-500/35 p-6 sm:p-8 shadow-[0_0_50px_rgba(245,158,11,0.16)]">
                     <div class="flex items-center justify-between text-xs font-mono tracking-widest text-amber-400/85 mb-2">
-                        <span>系統存取</span>
+                        <span data-i18n="systemAccessLabel">系統存取</span>
                         <span>SOLAR-OS // S2F</span>
                     </div>
-                    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-50 mb-6">
+                    <h1 data-i18n="loginHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-50 mb-6">
                         S2F 系統登入
                     </h1>
 
@@ -147,7 +150,7 @@
                         <input type="password" name="fakepasswordremembered" autocomplete="off" tabindex="-1" class="hidden" />
 
                         <div>
-                            <label for="usernameInput" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
+                            <label for="usernameInput" data-i18n="usernameLabel" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
                                 用戶名稱
                             </label>
                             <input
@@ -158,13 +161,14 @@
                                 autocomplete="off"
                                 autocapitalize="none"
                                 spellcheck="false"
+                                data-i18n-placeholder="usernamePlaceholder"
                                 placeholder="請輸入用戶名稱"
                                 class="w-full rounded-2xl bg-[#0d0502]/90 border border-amber-500/35 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/25 px-4 py-3 text-sm sm:text-base text-amber-50 placeholder-amber-200/30 transition-all"
                             />
                         </div>
 
                         <div>
-                            <label for="passwordInput" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
+                            <label for="passwordInput" data-i18n="passwordLabel" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
                                 密碼
                             </label>
                             <input
@@ -173,9 +177,33 @@
                                 type="password"
                                 readonly
                                 autocomplete="new-password"
+                                data-i18n-placeholder="passwordPlaceholder"
                                 placeholder="請輸入密碼"
                                 class="w-full rounded-2xl bg-[#0d0502]/90 border border-amber-500/35 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/25 px-4 py-3 text-sm sm:text-base text-amber-50 placeholder-amber-200/30 transition-all"
                             />
+                        </div>
+
+                        <!-- Treaty Agreement Button ("我看完並同意此條約" with clickable "條約") -->
+                        <div class="pt-0.5">
+                            <div
+                                id="treatyAgreeToggleBtn"
+                                role="checkbox"
+                                aria-checked="false"
+                                tabindex="0"
+                                class="w-full rounded-2xl bg-[#0d0502]/80 hover:bg-amber-500/10 border border-amber-500/30 px-4 py-3 flex items-center gap-3 text-left transition-all cursor-pointer select-none"
+                            >
+                                <span
+                                    id="treatyCheckIndicator"
+                                    class="shrink-0 w-5 h-5 rounded-md border border-amber-500/50 bg-[#160904] flex items-center justify-center text-stone-950 transition-all"
+                                >
+                                    <svg id="treatyCheckIcon" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 hidden" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                    </svg>
+                                </span>
+                                <span id="treatyAgreeLabelContainer" class="text-xs sm:text-sm font-medium text-amber-100/90 leading-snug">
+                                    我看完並同意此<button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">條約</button>
+                                </span>
+                            </div>
                         </div>
 
                         <!-- Error Message Box -->
@@ -187,6 +215,7 @@
                         <button
                             type="submit"
                             id="loginSubmitBtn"
+                            data-i18n="loginBtn"
                             class="w-full rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.99] text-stone-950 font-bold text-sm sm:text-base py-3.5 shadow-[0_0_28px_rgba(245,158,11,0.35)] transition-all cursor-pointer mt-2"
                         >
                             登入
@@ -1096,6 +1125,81 @@
 
             <div class="h-4"></div>
         </section>
+
+        <!-- ========================================== -->
+        <!-- WEBSITE INFORMATION DISCLAIMER TREATY MODAL -->
+        <!-- ========================================== -->
+        <div
+            id="treatyModal"
+            class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md items-center justify-center p-3 sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="treatyModalTitle"
+        >
+            <div class="w-full max-w-2xl max-h-[88dvh] rounded-3xl bg-[#160904]/95 border border-amber-500/40 shadow-[0_0_60px_rgba(245,158,11,0.24)] flex flex-col overflow-hidden">
+                <!-- Modal Header with Single-Language Switcher (中 / EN) & Close -->
+                <div class="shrink-0 px-5 sm:px-7 py-4 border-b border-amber-500/25 flex flex-wrap items-center justify-between gap-3 bg-[#1c0c05]/90">
+                    <div class="min-w-0">
+                        <span class="block font-mono text-[11px] tracking-widest text-amber-400/80">S2F // LEGAL NOTICE</span>
+                        <h2 id="treatyModalTitle" class="text-base sm:text-xl font-extrabold text-amber-50 mt-0.5">
+                            網站資訊免責條約
+                        </h2>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <!-- Single-Language Toggle for Treaty Content -->
+                        <div class="inline-flex items-center rounded-full bg-[#0d0502]/90 border border-amber-500/35 p-0.5">
+                            <button
+                                type="button"
+                                id="treatyLangZhBtn"
+                                class="rounded-full px-3 py-1 text-xs font-bold bg-amber-500 text-stone-950 shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all cursor-pointer"
+                            >
+                                中
+                            </button>
+                            <button
+                                type="button"
+                                id="treatyLangEnBtn"
+                                class="rounded-full px-3 py-1 text-xs font-bold text-amber-200/75 hover:text-amber-100 transition-all cursor-pointer"
+                            >
+                                EN
+                            </button>
+                        </div>
+
+                        <button
+                            type="button"
+                            id="closeTreatyModalBtn"
+                            aria-label="Close"
+                            class="w-8 h-8 rounded-full bg-[#0d0502]/85 hover:bg-amber-500/20 border border-amber-500/35 flex items-center justify-center text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
+                        >
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable Treaty Content (Chinese Only or English Only) -->
+                <div id="treatyModalBody" class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-4 text-sm sm:text-base"></div>
+
+                <!-- Modal Footer Actions -->
+                <div class="shrink-0 px-5 sm:px-7 py-3.5 border-t border-amber-500/25 bg-[#1c0c05]/90 flex items-center justify-end gap-3">
+                    <button
+                        type="button"
+                        id="treatyModalCloseFooterBtn"
+                        class="rounded-2xl bg-[#0d0502]/85 hover:bg-amber-500/15 border border-amber-500/35 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-200 transition-all cursor-pointer"
+                    >
+                        關閉
+                    </button>
+                    <button
+                        type="button"
+                        id="treatyModalAcceptBtn"
+                        class="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-bold text-xs sm:text-sm px-5 py-2 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all cursor-pointer"
+                    >
+                        我看完並同意
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -1393,6 +1497,8 @@
             let currentLang = "zh";
             let isAuthenticated = false;
             let explicitSubmitAttempted = false;
+            let treatyAgreed = false;
+            let treatyModalLang = "zh";
 
             const translations = {
                 zh: {
@@ -1400,6 +1506,20 @@
                     statusRecess: "小息",
                     statusLunch: "午飯",
                     statusAfterSchool: "放學時段",
+                    systemAccessLabel: "系統存取",
+                    loginHeading: "S2F 系統登入",
+                    usernameLabel: "用戶名稱",
+                    usernamePlaceholder: "請輸入用戶名稱",
+                    passwordLabel: "密碼",
+                    passwordPlaceholder: "請輸入密碼",
+                    loginBtn: "登入",
+                    verifyingBtn: "驗證中...",
+                    errMissingFields: "請輸入用戶名稱及密碼。",
+                    errTreatyRequired: "請先閱讀並同意《網站資訊免責條約》。",
+                    errInvalidCredentials: "用戶名稱或密碼錯誤，請重試。",
+                    errServerConnection: "系統伺服器連線失敗，請檢查 Firebase 設定或稍後再試。",
+                    treatyCloseBtn: "關閉",
+                    treatyAcceptBtn: "我看完並同意",
                     logoutBtn: "登出",
                     noticeAccuracy: "本網站的備註內容未必完全準確，請向老師查詢以獲取最準確的資訊。",
                     noticeWellbeing: "如果你感到難過或情緒低落，請尋求協助！",
@@ -1466,6 +1586,20 @@
                     statusRecess: "Recess",
                     statusLunch: "Lunch Break",
                     statusAfterSchool: "After School",
+                    systemAccessLabel: "SYSTEM ACCESS",
+                    loginHeading: "S2F System Login",
+                    usernameLabel: "Username",
+                    usernamePlaceholder: "Enter username",
+                    passwordLabel: "Password",
+                    passwordPlaceholder: "Enter password",
+                    loginBtn: "Sign In",
+                    verifyingBtn: "Verifying...",
+                    errMissingFields: "Please enter both username and password.",
+                    errTreatyRequired: "Please read and agree to the Website Information Disclaimer Treaty first.",
+                    errInvalidCredentials: "Invalid username or password. Please try again.",
+                    errServerConnection: "Failed to connect to the server. Please check Firebase settings or try again later.",
+                    treatyCloseBtn: "Close",
+                    treatyAcceptBtn: "I Read & Agree",
                     logoutBtn: "Logout",
                     noticeAccuracy: "This website's remarks might not be accurate, please ask the teacher for the most accurate information",
                     noticeWellbeing: "If you feel sad or feeling down, please find help!",
@@ -2656,6 +2790,208 @@
             }
 
             // ==========================================
+            // TREATY MODAL & AGREEMENT CONTROLLER
+            // ==========================================
+            const treatyContentByLang = {
+                zh: {
+                    title: "網站資訊免責條約",
+                    sections: [
+                        {
+                            heading: "前言",
+                            body: "本條約訂立網站訪客使用本網站資訊之條款。一經瀏覽本網站，即視為同意下列各條。"
+                        },
+                        {
+                            heading: "第一條 — 資訊準確性",
+                            body: "本網站之資訊未必最為正確、完整或最新，僅供參考，不應視為權威依據。"
+                        },
+                        {
+                            heading: "第二條 — 請教老師",
+                            body: "如需最正確之資訊，訪客應向老師或其他合資格專業人士請教。本網站不能取代專業指導。"
+                        },
+                        {
+                            heading: "第三條 — 禁止駭客行為",
+                            body: "訪客不得对本網站或其系統進行駭客攻擊、破解、惡意爬取或任何干擾行為。嚴禁任何未經授權之存取嘗試。"
+                        },
+                        {
+                            heading: "第四條 — 禁止濫用內容",
+                            body: "未經許可，不得複製、修改或轉載本網站內容；個人非商業學習用途除外。"
+                        },
+                        {
+                            heading: "第五條 — 責任限制",
+                            body: "網站擁有人對因信賴本網站資訊而引致之任何損失或損害概不負責。"
+                        },
+                        {
+                            heading: "第六條 — 接受條款",
+                            body: "繼續使用本網站，即表示接受本條約全部條款。"
+                        }
+                    ]
+                },
+                en: {
+                    title: "Website Information Disclaimer Treaty",
+                    sections: [
+                        {
+                            heading: "Preamble",
+                            body: "This treaty establishes the terms under which visitors may use the information on this website. By accessing this website, you agree to the following articles."
+                        },
+                        {
+                            heading: "Article 1 — Accuracy of Information",
+                            body: "The information on this website may not be the most correct, complete, or up-to-date. It is provided for reference only and should not be treated as authoritative."
+                        },
+                        {
+                            heading: "Article 2 — Consult Your Teacher",
+                            body: "For the most accurate information, visitors should ask their teacher or another qualified professional. This website is not a substitute for professional guidance."
+                        },
+                        {
+                            heading: "Article 3 — No Hacking",
+                            body: "Visitors may not hack, crack, attack, scrape maliciously, or otherwise interfere with this website or its systems. Any attempt to gain unauthorized access is strictly prohibited."
+                        },
+                        {
+                            heading: "Article 4 — No Misuse of Content",
+                            body: "Content may not be copied, modified, or redistributed without permission, except for personal, non-commercial study use."
+                        },
+                        {
+                            heading: "Article 5 — Limitation of Liability",
+                            body: "The website owner is not responsible for any loss or damage resulting from reliance on the information provided here."
+                        },
+                        {
+                            heading: "Article 6 — Acceptance",
+                            body: "By continuing to use this website, you accept all articles of this treaty."
+                        }
+                    ]
+                }
+            };
+
+            const treatyAgreeToggleBtn = document.getElementById("treatyAgreeToggleBtn");
+            const treatyCheckIndicator = document.getElementById("treatyCheckIndicator");
+            const treatyCheckIcon = document.getElementById("treatyCheckIcon");
+            const treatyAgreeLabelContainer = document.getElementById("treatyAgreeLabelContainer");
+            const treatyModal = document.getElementById("treatyModal");
+            const treatyModalTitle = document.getElementById("treatyModalTitle");
+            const treatyModalBody = document.getElementById("treatyModalBody");
+            const treatyLangZhBtn = document.getElementById("treatyLangZhBtn");
+            const treatyLangEnBtn = document.getElementById("treatyLangEnBtn");
+            const closeTreatyModalBtn = document.getElementById("closeTreatyModalBtn");
+            const treatyModalCloseFooterBtn = document.getElementById("treatyModalCloseFooterBtn");
+            const treatyModalAcceptBtn = document.getElementById("treatyModalAcceptBtn");
+
+            function renderTreatyModalContent(lang) {
+                treatyModalLang = lang;
+                const docData = treatyContentByLang[lang] || treatyContentByLang.zh;
+                const uiText = translations[lang] || translations.zh;
+
+                if (treatyModalTitle) {
+                    treatyModalTitle.textContent = docData.title;
+                }
+                if (treatyModalCloseFooterBtn) {
+                    treatyModalCloseFooterBtn.textContent = uiText.treatyCloseBtn;
+                }
+                if (treatyModalAcceptBtn) {
+                    treatyModalAcceptBtn.textContent = uiText.treatyAcceptBtn;
+                }
+
+                if (lang === "zh") {
+                    treatyLangZhBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
+                    treatyLangZhBtn?.classList.remove("text-amber-200/75");
+                    treatyLangEnBtn?.classList.remove("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
+                    treatyLangEnBtn?.classList.add("text-amber-200/75");
+                } else {
+                    treatyLangEnBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
+                    treatyLangEnBtn?.classList.remove("text-amber-200/75");
+                    treatyLangZhBtn?.classList.remove("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
+                    treatyLangZhBtn?.classList.add("text-amber-200/75");
+                }
+
+                if (treatyModalBody) {
+                    treatyModalBody.innerHTML = docData.sections
+                        .map(
+                            (sec) => `
+                            <div class="rounded-2xl bg-[#0d0502]/85 border border-amber-500/25 p-4 space-y-1.5">
+                                <h3 class="text-sm sm:text-base font-bold text-amber-300">${sec.heading}</h3>
+                                <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">${sec.body}</p>
+                            </div>
+                        `
+                        )
+                        .join("");
+                }
+            }
+
+            function openTreatyModal() {
+                if (!treatyModal) return;
+                renderTreatyModalContent(currentLang);
+                treatyModal.classList.remove("hidden");
+                treatyModal.classList.add("flex");
+            }
+
+            function closeTreatyModal() {
+                if (!treatyModal) return;
+                treatyModal.classList.add("hidden");
+                treatyModal.classList.remove("flex");
+            }
+
+            function renderTreatyAgreeLabel() {
+                if (!treatyAgreeLabelContainer) return;
+                if (currentLang === "zh") {
+                    treatyAgreeLabelContainer.innerHTML = `我看完並同意此<button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">條約</button>`;
+                } else {
+                    treatyAgreeLabelContainer.innerHTML = `I have read and agree to this <button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">Treaty</button>`;
+                }
+                const linkEl = document.getElementById("openTreatyLink");
+                linkEl?.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openTreatyModal();
+                });
+            }
+
+            function updateTreatyAgreeUI() {
+                if (!treatyAgreeToggleBtn || !treatyCheckIndicator || !treatyCheckIcon) return;
+                treatyAgreeToggleBtn.setAttribute("aria-checked", treatyAgreed ? "true" : "false");
+                if (treatyAgreed) {
+                    treatyAgreeToggleBtn.classList.remove("border-amber-500/30", "bg-[#0d0502]/80");
+                    treatyAgreeToggleBtn.classList.add("border-amber-400/80", "bg-amber-500/15", "shadow-[0_0_20px_rgba(245,158,11,0.16)]");
+                    treatyCheckIndicator.classList.remove("bg-[#160904]", "border-amber-500/50");
+                    treatyCheckIndicator.classList.add("bg-amber-400", "border-amber-300");
+                    treatyCheckIcon.classList.remove("hidden");
+                } else {
+                    treatyAgreeToggleBtn.classList.add("border-amber-500/30", "bg-[#0d0502]/80");
+                    treatyAgreeToggleBtn.classList.remove("border-amber-400/80", "bg-amber-500/15", "shadow-[0_0_20px_rgba(245,158,11,0.16)]");
+                    treatyCheckIndicator.classList.add("bg-[#160904]", "border-amber-500/50");
+                    treatyCheckIndicator.classList.remove("bg-amber-400", "border-amber-300");
+                    treatyCheckIcon.classList.add("hidden");
+                }
+            }
+
+            treatyAgreeToggleBtn?.addEventListener("click", () => {
+                treatyAgreed = !treatyAgreed;
+                updateTreatyAgreeUI();
+                if (treatyAgreed) hideLoginError();
+            });
+            treatyAgreeToggleBtn?.addEventListener("keydown", (e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    treatyAgreed = !treatyAgreed;
+                    updateTreatyAgreeUI();
+                    if (treatyAgreed) hideLoginError();
+                }
+            });
+
+            treatyLangZhBtn?.addEventListener("click", () => renderTreatyModalContent("zh"));
+            treatyLangEnBtn?.addEventListener("click", () => renderTreatyModalContent("en"));
+            closeTreatyModalBtn?.addEventListener("click", closeTreatyModal);
+            treatyModalCloseFooterBtn?.addEventListener("click", closeTreatyModal);
+            treatyModalAcceptBtn?.addEventListener("click", () => {
+                treatyAgreed = true;
+                updateTreatyAgreeUI();
+                hideLoginError();
+                closeTreatyModal();
+            });
+            treatyModal?.addEventListener("click", (e) => {
+                if (e.target === treatyModal) {
+                    closeTreatyModal();
+                }
+            });
+
+            // ==========================================
             // LANGUAGE SWITCHER
             // ==========================================
             const langZhBtn = document.getElementById("langZhBtn");
@@ -2672,6 +3008,13 @@
                     }
                 });
 
+                document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+                    const key = el.getAttribute("data-i18n-placeholder");
+                    if (t[key]) {
+                        el.setAttribute("placeholder", t[key]);
+                    }
+                });
+
                 if (lang === "zh") {
                     langZhBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
                     langZhBtn?.classList.remove("text-amber-200/75");
@@ -2682,6 +3025,12 @@
                     langEnBtn?.classList.remove("text-amber-200/75");
                     langZhBtn?.classList.remove("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
                     langZhBtn?.classList.add("text-amber-200/75");
+                }
+
+                renderTreatyAgreeLabel();
+                updateTreatyAgreeUI();
+                if (treatyModal && !treatyModal.classList.contains("hidden")) {
+                    renderTreatyModalContent(lang);
                 }
 
                 updateMacauTimeAndStatus();
@@ -2997,10 +3346,11 @@
                 if (e.key === "Escape") {
                     closeFullScreenClock();
                     closeCountdownTimer();
+                    closeTreatyModal();
                 }
             });
 
-            const dashboardUserControls = document.getElementById("dashboardUserControls");
+            const loggedInControls = document.getElementById("loggedInControls");
             const loggedInUserBadge = document.getElementById("loggedInUserBadge");
             const logoutBtn = document.getElementById("logoutBtn");
 
@@ -3055,11 +3405,11 @@
                 });
 
                 if (targetKey === "login") {
-                    dashboardUserControls?.classList.add("hidden");
-                    dashboardUserControls?.classList.remove("flex");
+                    loggedInControls?.classList.add("hidden");
+                    loggedInControls?.classList.remove("flex");
                 } else {
-                    dashboardUserControls?.classList.remove("hidden");
-                    dashboardUserControls?.classList.add("flex");
+                    loggedInControls?.classList.remove("hidden");
+                    loggedInControls?.classList.add("flex");
                 }
             }
 
@@ -3124,8 +3474,11 @@
             function resetToLoginScreen() {
                 isAuthenticated = false;
                 explicitSubmitAttempted = false;
+                treatyAgreed = false;
                 closeFullScreenClock();
                 closeCountdownTimer();
+                closeTreatyModal();
+                updateTreatyAgreeUI();
                 if (usernameInput) {
                     usernameInput.value = "";
                     usernameInput.setAttribute("readonly", "readonly");
@@ -3214,17 +3567,23 @@
                 explicitSubmitAttempted = false;
                 hideLoginError();
 
+                const t = translations[currentLang];
                 const username = (usernameInput?.value || "").trim();
                 const password = passwordInput?.value || "";
 
                 if (!username || !password) {
-                    showLoginError("請輸入用戶名稱及密碼。");
+                    showLoginError(t.errMissingFields);
+                    return;
+                }
+
+                if (!treatyAgreed) {
+                    showLoginError(t.errTreatyRequired);
                     return;
                 }
 
                 if (loginSubmitBtn) {
                     loginSubmitBtn.disabled = true;
-                    loginSubmitBtn.textContent = "驗證中...";
+                    loginSubmitBtn.textContent = t.verifyingBtn;
                 }
 
                 try {
@@ -3245,15 +3604,15 @@
                         renderDutyRoster();
                         switchView("dashboard");
                     } else {
-                        showLoginError("用戶名稱或密碼錯誤，請重試。");
+                        showLoginError(t.errInvalidCredentials);
                     }
                 } catch (err) {
                     console.error("Login error:", err);
-                    showLoginError("系統伺服器連線失敗，請檢查 Firebase 設定或稍後再試。");
+                    showLoginError(t.errServerConnection);
                 } finally {
                     if (loginSubmitBtn) {
                         loginSubmitBtn.disabled = false;
-                        loginSubmitBtn.textContent = "登入";
+                        loginSubmitBtn.textContent = translations[currentLang].loginBtn;
                     }
                 }
             });
