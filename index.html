@@ -86,16 +86,6 @@
                 <span id="macauClockText" class="font-mono text-xs sm:text-sm font-semibold text-amber-300 tabular-nums">08:00:00</span>
             </div>
 
-            <!-- Right: User Badge, Logout, Language Switcher, Update Log -->
-            <div id="dashboardUserControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
-                <!-- Logged-in Username Pill -->
-                <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 text-xs sm:text-sm text-amber-200">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
-                    <span id="loggedInUserBadge" class="font-mono font-medium">School_whiteboard</span>
-                </div>
-
-                <!-- Logout Button -->
-                <button
             <!-- Right: User Badge, Logout, Language Switcher -->
             <div id="dashboardUserControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
                 <!-- Logged-in Username Pill -->
@@ -796,7 +786,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026年11月28日 (六)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-11-30 (一)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -1409,9 +1399,9 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026年11月28日 (六)",
+                    dutyDateTitle: "2026-11-30 (一)",
                     dutySpecialTitle: "特別提醒",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 3天",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 2天",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                     weekdays: ["日", "一", "二", "三", "四", "五", "六"]
                 },
@@ -1468,63 +1458,75 @@
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-11-28 (Sat)",
+                    dutyDateTitle: "2026-11-30 (Mon)",
                     dutySpecialTitle: "Special Reminder",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 3天 (3 Days)",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 2天 (2 Days)",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
                 }
             };
 
             // ==========================================
-            // MODULE DATA (EXACT USER RECORDS)
+            // PORTAL DATA (01 - 06)
             // ==========================================
 
             // 01. 公假名單
-            const nov27Students = [
-                "1. 王梓悠 (1)",
-                "2. 吳奕恩 (3)",
-                "3. 林建璋 (11)",
-                "4. 陳澤楷 (23)",
-                "5. 黃胤澤 (25)",
-                "6. 葉柏豪 (30)",
-                "7. 劉承之 (33)",
-                "8. 鄧正謙 (36)",
-                "9. 關芷晴 (41)",
-                "10. 關藹琳 (42)"
-            ];
-
-            const nov28Students = [
-                "1. 王梓悠 (1)",
-                "2. 吳奕恩 (3)",
-                "3. 周琬兒 (9)",
-                "4. 林建璋 (11)",
-                "5. 張欣蔓 (15)",
-                "6. 莫梓明 (18)",
-                "7. 許思然 (19)",
-                "8. 陳心喬 (20)",
-                "9. 陳澤楷 (23)",
-                "10. 黃胤澤 (25)",
-                "11. 黃詠彤 (28)",
-                "12. 葉柏豪 (30)",
-                "13. 趙文濼 (31)",
-                "14. 劉承之 (33)",
-                "15. 劉芷琪 (34)",
-                "16. 蔡智晴 (35)",
-                "17. 鄧正謙 (36)",
-                "18. 關芷晴 (41)",
-                "19. 關藹琳 (42)"
-            ];
-
             const officialLeaveData = {
-                "2026-11-27": { rangeLabel: "2026-11-27", students: nov27Students },
-                "2026-11-28": { rangeLabel: "2026-11-28", students: nov28Students },
-                "2026-11-30": { rangeLabel: "2026-11-30 ~ 2026-12-04", students: ["1. 許思然 (19)"] },
-                "2026-12-01": { rangeLabel: "2026-11-30 ~ 2026-12-05", students: ["1. 許思然 (19) (11-30 ~ 12-04)", "2. 關芷晴 (41) (12-01 ~ 12-05)"] },
-                "2026-12-02": { rangeLabel: "2026-11-30 ~ 2026-12-05", students: ["1. 許思然 (19) (11-30 ~ 12-04)", "2. 關芷晴 (41) (12-01 ~ 12-05)"] },
-                "2026-12-03": { rangeLabel: "2026-11-30 ~ 2026-12-05", students: ["1. 許思然 (19) (11-30 ~ 12-04)", "2. 關芷晴 (41) (12-01 ~ 12-05)"] },
-                "2026-12-04": { rangeLabel: "2026-11-30 ~ 2026-12-05", students: ["1. 許思然 (19) (11-30 ~ 12-04)", "2. 關芷晴 (41) (12-01 ~ 12-05)"] },
-                "2026-12-05": { rangeLabel: "2026-12-01 ~ 2026-12-05", students: ["1. 關芷晴 (41)"] }
+                "2026-11-27": {
+                    students: [
+                        "王梓悠 (1)",
+                        "吳奕恩 (3)",
+                        "林建璋 (11)",
+                        "陳澤楷 (23)",
+                        "黃胤澤 (25)",
+                        "葉柏豪 (30)",
+                        "劉承之 (33)",
+                        "鄧正謙 (36)",
+                        "關芷晴 (41)",
+                        "關藹琳 (42)"
+                    ]
+                },
+                "2026-11-28": {
+                    students: [
+                        "王梓悠 (1)",
+                        "吳奕恩 (3)",
+                        "周琬兒 (9)",
+                        "林建璋 (11)",
+                        "張欣蔓 (15)",
+                        "莫梓明 (18)",
+                        "許思然 (19)",
+                        "陳心喬 (20)",
+                        "陳澤楷 (23)",
+                        "黃胤澤 (25)",
+                        "黃詠彤 (28)",
+                        "葉柏豪 (30)",
+                        "趙文濼 (31)",
+                        "劉承之 (33)",
+                        "劉芷琪 (34)",
+                        "蔡智晴 (35)",
+                        "鄧正謙 (36)",
+                        "關芷晴 (41)",
+                        "關藹琳 (42)"
+                    ]
+                },
+                "2026-11-30": {
+                    students: ["許思然 (19)"]
+                },
+                "2026-12-01": {
+                    students: ["許思然 (19)", "關芷晴 (41)"]
+                },
+                "2026-12-02": {
+                    students: ["許思然 (19)", "關芷晴 (41)"]
+                },
+                "2026-12-03": {
+                    students: ["許思然 (19)", "關芷晴 (41)"]
+                },
+                "2026-12-04": {
+                    students: ["許思然 (19)", "關芷晴 (41)"]
+                },
+                "2026-12-05": {
+                    students: ["關芷晴 (41)"]
+                }
             };
 
             // 02. 功課
@@ -1536,17 +1538,17 @@
                             {
                                 groupName: "吳sir半班",
                                 items: [
-                                    "1. Week 12 -- 打字",
-                                    "2. Logbook -- 第二段第二課 \"力的種類、表示與作用效果\"",
-                                    "3. K230 -- 第五課 \"看見顏色\"",
-                                    "4. 科學學習系統預習 -- 第三課 \"質量、重力、合力與二力平衡\""
+                                    "Week 12 -- 打字",
+                                    "Logbook -- 第二段第二課 \"力的種類、表示與作用效果\"",
+                                    "K230 -- 第五課 \"看見顏色\"",
+                                    "科學學習系統預習 -- 第三課 \"質量、重力、合力與二力平衡\""
                                 ]
                             },
                             {
                                 groupName: "李sir半班",
                                 items: [
-                                    "1. Onshape -- 書簽",
-                                    "2. 科學學習系統預習 -- 第三課 \"質量、重力、合力與二力平衡\""
+                                    "Onshape -- 書簽",
+                                    "科學學習系統預習 -- 第三課 \"質量、重力、合力與二力平衡\""
                                 ]
                             }
                         ]
@@ -1608,6 +1610,15 @@
                         subject: "英文",
                         title: "English Graded Reading",
                         details: []
+                    }
+                ],
+                "2026-11-30": [
+                    {
+                        subject: "設科",
+                        title: "科學素質測試",
+                        details: [
+                            "第一堂"
+                        ]
                     }
                 ],
                 "2026-12-04": [
@@ -1784,20 +1795,20 @@
                 {
                     roleZh: "總控台",
                     roleEn: "Main Console",
-                    student: "梁旭言 (17)",
+                    student: "莫梓明 (18)",
                     note: ""
                 },
                 {
                     roleZh: "擦黑板",
                     roleEn: "Cleaning Blackboard",
-                    student: "陳昊廷 (21)",
-                    note: "原由莫梓明 (18)做, 但因公假, 先由陳昊廷 (21)做"
+                    student: "陳澤楷 (23)",
+                    note: "原由許思然 (19)做, 但因公假, 先由陳澤楷 (23)做"
                 },
                 {
                     roleZh: "倒垃圾",
                     roleEn: "Taking Out Trash",
-                    student: "陳樂妍 (22)",
-                    note: "原由許思然 (19)做, 但因公假, 先由陳樂妍 (22)做"
+                    student: "倒垃圾 (24)",
+                    note: ""
                 }
             ];
 
@@ -1921,6 +1932,12 @@
                 return `${y}-${m}-${d}`;
             }
 
+            function getMacauTodayParts() {
+                const dateStr = getMacauTodayStr();
+                const [year, month] = dateStr.split("-").map(Number);
+                return { year, month, dateStr };
+            }
+
             function buildCalendar({ year, month, selectedDate, dataMap, gridEl, titleEl, weekdayEl, quickMonthsEl, onSelect, onQuickMonth }) {
                 const t = translations[currentLang];
                 const todayStr = getMacauTodayStr();
@@ -2008,9 +2025,10 @@
             // ==========================================
 
             // 01. Official Leave Renderer
-            let leaveCalYear = 2026;
-            let leaveCalMonth = 11;
-            let selectedLeaveDate = "2026-11-28";
+            const initialToday = getMacauTodayParts();
+            let leaveCalYear = initialToday.year;
+            let leaveCalMonth = initialToday.month;
+            let selectedLeaveDate = initialToday.dateStr;
 
             function renderOfficialLeave() {
                 buildCalendar({
@@ -2089,9 +2107,9 @@
             });
 
             // 02. Homework Renderer
-            let hwCalYear = 2026;
-            let hwCalMonth = 12;
-            let selectedHwDate = "2026-12-02";
+            let hwCalYear = initialToday.year;
+            let hwCalMonth = initialToday.month;
+            let selectedHwDate = initialToday.dateStr;
 
             function renderHomework() {
                 buildCalendar({
@@ -2189,9 +2207,9 @@
             });
 
             // 03. Schedule Change Renderer
-            let scCalYear = 2026;
-            let scCalMonth = 11;
-            let selectedScDate = "2026-11-30";
+            let scCalYear = initialToday.year;
+            let scCalMonth = initialToday.month;
+            let selectedScDate = initialToday.dateStr;
 
             function renderScheduleChanges() {
                 buildCalendar({
@@ -2293,9 +2311,9 @@
             });
 
             // 04. Tests & Quizzes Renderer
-            let testCalYear = 2026;
-            let testCalMonth = 11;
-            let selectedTestDate = "2026-11-28";
+            let testCalYear = initialToday.year;
+            let testCalMonth = initialToday.month;
+            let selectedTestDate = initialToday.dateStr;
 
             function renderTests() {
                 buildCalendar({
@@ -2386,9 +2404,9 @@
             });
 
             // 05. School Activities Renderer
-            let actCalYear = 2026;
-            let actCalMonth = 11;
-            let selectedActDate = "2026-11-27";
+            let actCalYear = initialToday.year;
+            let actCalMonth = initialToday.month;
+            let selectedActDate = initialToday.dateStr;
 
             function renderActivities() {
                 buildCalendar({
@@ -2839,7 +2857,40 @@
             const loggedInUserBadge = document.getElementById("loggedInUserBadge");
             const logoutBtn = document.getElementById("logoutBtn");
 
+            function lockCategoryViewToToday(category) {
+                const { year, month, dateStr } = getMacauTodayParts();
+                if (category === "公假名單") {
+                    leaveCalYear = year;
+                    leaveCalMonth = month;
+                    selectedLeaveDate = dateStr;
+                    renderOfficialLeave();
+                } else if (category === "功課") {
+                    hwCalYear = year;
+                    hwCalMonth = month;
+                    selectedHwDate = dateStr;
+                    renderHomework();
+                } else if (category === "調課/代課情況") {
+                    scCalYear = year;
+                    scCalMonth = month;
+                    selectedScDate = dateStr;
+                    renderScheduleChanges();
+                } else if (category === "測驗") {
+                    testCalYear = year;
+                    testCalMonth = month;
+                    selectedTestDate = dateStr;
+                    renderTests();
+                } else if (category === "學校活動") {
+                    actCalYear = year;
+                    actCalMonth = month;
+                    selectedActDate = dateStr;
+                    renderActivities();
+                }
+            }
+
             function switchView(targetKey) {
+                // Always lock boxes 01–05 back to today's Macau date whenever entering/re-entering
+                lockCategoryViewToToday(targetKey);
+
                 Object.entries(views).forEach(([key, el]) => {
                     if (!el) return;
                     if (key === targetKey) {
