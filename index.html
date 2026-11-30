@@ -211,13 +211,10 @@
 
                 <!-- Deck Header -->
                 <div class="shrink-0 text-center mb-3 sm:mb-5">
-                    <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 border border-amber-500/35 px-3.5 py-1 mb-2 shadow-[0_0_20px_rgba(245,158,11,0.16)]">
+                    <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 border border-amber-500/35 px-3.5 py-1 shadow-[0_0_20px_rgba(245,158,11,0.16)]">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                         <span class="font-mono text-[11px] sm:text-xs font-bold tracking-[0.2em] text-amber-300">S2F COMMAND DECK</span>
                     </div>
-                    <h2 data-i18n="greetingTopic" class="text-2xl sm:text-4xl font-bold tracking-tight text-amber-50 drop-shadow-[0_0_18px_rgba(245,158,11,0.28)]">
-                        您好, 您需要查詢什麼?
-                    </h2>
                 </div>
 
                 <!-- 7 Category Cards Grid (Full Width & Height Stretch) -->
@@ -671,7 +668,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedLeave" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-27 22:10</span>
+                    <span data-i18n="lastUpdatedNov30" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-30 19:31</span>
                 </div>
             </section>
 
@@ -786,7 +783,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-11-30 (一)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-01 (二)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -801,7 +798,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedLeave" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-27 22:10</span>
+                    <span data-i18n="lastUpdatedNov30" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-30 19:31</span>
                 </div>
             </section>
 
@@ -874,7 +871,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedLeave" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-27 22:10</span>
+                    <span data-i18n="lastUpdatedNov30" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-30 19:31</span>
                 </div>
             </section>
         </main>
@@ -981,6 +978,58 @@
                         1h20m
                     </button>
                 </div>
+
+                <!-- Custom Self-Set Timer Form -->
+                <form id="timerCustomForm" class="w-full max-w-2xl mb-6 rounded-2xl bg-[#1a0b05]/85 border border-amber-500/30 p-3.5 sm:p-4">
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+                        <span data-i18n="timerCustomLabel" class="text-xs sm:text-sm font-semibold text-amber-200/85 mr-1">自訂時間</span>
+                        <div class="inline-flex items-center gap-1.5 rounded-xl bg-[#0d0502]/90 border border-amber-500/30 px-2.5 py-1.5">
+                            <input
+                                id="timerCustomHours"
+                                type="number"
+                                min="0"
+                                max="23"
+                                placeholder="0"
+                                inputmode="numeric"
+                                class="w-12 bg-transparent text-center font-mono text-sm sm:text-base font-bold text-amber-50 placeholder-amber-200/35 focus:outline-none"
+                            />
+                            <span data-i18n="timerHoursUnit" class="font-mono text-xs text-amber-300/75">時</span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 rounded-xl bg-[#0d0502]/90 border border-amber-500/30 px-2.5 py-1.5">
+                            <input
+                                id="timerCustomMinutes"
+                                type="number"
+                                min="0"
+                                max="599"
+                                placeholder="30"
+                                inputmode="numeric"
+                                class="w-14 bg-transparent text-center font-mono text-sm sm:text-base font-bold text-amber-50 placeholder-amber-200/35 focus:outline-none"
+                            />
+                            <span data-i18n="timerMinutesUnit" class="font-mono text-xs text-amber-300/75">分</span>
+                        </div>
+                        <div class="inline-flex items-center gap-1.5 rounded-xl bg-[#0d0502]/90 border border-amber-500/30 px-2.5 py-1.5">
+                            <input
+                                id="timerCustomSeconds"
+                                type="number"
+                                min="0"
+                                max="59"
+                                placeholder="0"
+                                inputmode="numeric"
+                                class="w-12 bg-transparent text-center font-mono text-sm sm:text-base font-bold text-amber-50 placeholder-amber-200/35 focus:outline-none"
+                            />
+                            <span data-i18n="timerSecondsUnit" class="font-mono text-xs text-amber-300/75">秒</span>
+                        </div>
+                        <button
+                            type="submit"
+                            id="timerCustomSetBtn"
+                            data-i18n="timerSetBtn"
+                            class="rounded-xl bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/60 px-4 py-2 font-mono text-xs sm:text-sm font-bold text-amber-100 transition-all cursor-pointer"
+                        >
+                            設定
+                        </button>
+                    </div>
+                    <p id="timerCustomError" class="hidden text-xs text-rose-300 mt-2 text-center"></p>
+                </form>
 
                 <!-- Active Controls: Start/Pause + Reset -->
                 <div id="timerActiveControls" class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
@@ -1378,6 +1427,12 @@
                     timerFinishBtn: "結束計時",
                     timerAdd1MinBtn: "+1 分鐘",
                     timerAdd5MinBtn: "+5 分鐘",
+                    timerCustomLabel: "自訂時間",
+                    timerHoursUnit: "時",
+                    timerMinutesUnit: "分",
+                    timerSecondsUnit: "秒",
+                    timerSetBtn: "設定",
+                    timerInvalidMsg: "請輸入大於 0 秒的時間。",
                     backBtn: "返回主選單",
                     selectedDateLabel: "查詢日期",
                     pastDateLegend: "已過日期",
@@ -1399,10 +1454,11 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026-11-30 (一)",
+                    dutyDateTitle: "2026-12-01 (二)",
                     dutySpecialTitle: "特別提醒",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 2天",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 8天",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
+                    lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                     weekdays: ["日", "一", "二", "三", "四", "五", "六"]
                 },
                 en: {
@@ -1437,6 +1493,12 @@
                     timerFinishBtn: "Finish Timer",
                     timerAdd1MinBtn: "+1 min",
                     timerAdd5MinBtn: "+5 min",
+                    timerCustomLabel: "Custom Time",
+                    timerHoursUnit: "h",
+                    timerMinutesUnit: "m",
+                    timerSecondsUnit: "s",
+                    timerSetBtn: "Set",
+                    timerInvalidMsg: "Please enter a duration greater than 0 seconds.",
                     backBtn: "Back to Menu",
                     selectedDateLabel: "QUERY DATE",
                     pastDateLegend: "Past",
@@ -1458,10 +1520,11 @@
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-11-30 (Mon)",
+                    dutyDateTitle: "2026-12-01 (Tue)",
                     dutySpecialTitle: "Special Reminder",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 2天 (2 Days)",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 8天 (8 Days)",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
+                    lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
                 }
             };
@@ -1664,6 +1727,36 @@
                             "材料分析"
                         ]
                     }
+                ],
+                "2026-12-18": [
+                    {
+                        subject: "英文",
+                        title: "English GE Test",
+                        sections: [
+                            {
+                                heading: "1. Reading Comprehension",
+                                items: [
+                                    "Seen Forward 2A Unit 4 Text 1 (p. 100-101) + 2 (p. 104-105)",
+                                    "Unseen"
+                                ]
+                            },
+                            {
+                                heading: "2. Usage",
+                                items: [
+                                    "9 tenses + 4 types of Conditionals",
+                                    "Question Tags",
+                                    "Relative Clauses"
+                                ]
+                            },
+                            {
+                                heading: "3. Vocabulary",
+                                items: [
+                                    "word lists on Text 1 (p. 100-101) + Life Skill (p.108) + Vocabulary building skill (p. 109)"
+                                ]
+                            }
+                        ],
+                        details: []
+                    }
                 ]
             };
 
@@ -1795,19 +1888,19 @@
                 {
                     roleZh: "總控台",
                     roleEn: "Main Console",
-                    student: "莫梓明 (18)",
+                    student: "陳心喬 (20)",
                     note: ""
                 },
                 {
                     roleZh: "擦黑板",
                     roleEn: "Cleaning Blackboard",
-                    student: "陳澤楷 (23)",
-                    note: "原由許思然 (19)做, 但因公假, 先由陳澤楷 (23)做"
+                    student: "黃胤澤 (25)",
+                    note: "原由許思然 (19)做, 但因公假, 先由黃胤澤 (25)做"
                 },
                 {
                     roleZh: "倒垃圾",
                     roleEn: "Taking Out Trash",
-                    student: "倒垃圾 (24)",
+                    student: "黃庭軒 (26)",
                     note: ""
                 }
             ];
@@ -2364,6 +2457,33 @@
                                         </span>
                                     </div>
                                     ${
+                                        tst.sections && tst.sections.length > 0
+                                            ? `<div class="space-y-2.5 pt-2.5 border-t border-amber-500/20">
+                                                ${tst.sections
+                                                    .map(
+                                                        (sec) => `
+                                                        <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/25 p-3 space-y-1.5">
+                                                            <h5 class="text-xs sm:text-sm font-bold text-amber-300">${sec.heading}</h5>
+                                                            <div class="space-y-1">
+                                                                ${sec.items
+                                                                    .map(
+                                                                        (item) => `
+                                                                        <div class="text-xs sm:text-sm text-amber-100/90 leading-relaxed flex items-start gap-2 pl-1">
+                                                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+                                                                            <span>${item}</span>
+                                                                        </div>
+                                                                    `
+                                                                    )
+                                                                    .join("")}
+                                                            </div>
+                                                        </div>
+                                                    `
+                                                    )
+                                                    .join("")}
+                                               </div>`
+                                            : ""
+                                    }
+                                    ${
                                         tst.details && tst.details.length > 0
                                             ? `<div class="space-y-2 pt-2.5 border-t border-amber-500/20">
                                                 ${tst.details
@@ -2635,6 +2755,11 @@
             const timerAdd1MinBtn = document.getElementById("timerAdd1MinBtn");
             const timerAdd5MinBtn = document.getElementById("timerAdd5MinBtn");
             const timerPresetBtns = document.querySelectorAll(".timer-preset-btn");
+            const timerCustomForm = document.getElementById("timerCustomForm");
+            const timerCustomHours = document.getElementById("timerCustomHours");
+            const timerCustomMinutes = document.getElementById("timerCustomMinutes");
+            const timerCustomSeconds = document.getElementById("timerCustomSeconds");
+            const timerCustomError = document.getElementById("timerCustomError");
 
             let timerBaseSeconds = 2400; // Default 40min
             let timerTotalSeconds = 2400;
@@ -2782,9 +2907,31 @@
                 timerTotalSeconds = seconds;
                 timerRemainingSeconds = seconds;
                 timerHasEnded = false;
+                if (timerCustomError) {
+                    timerCustomError.textContent = "";
+                    timerCustomError.classList.add("hidden");
+                }
                 highlightSelectedPreset(seconds);
                 updateTimerUI();
             }
+
+            timerCustomForm?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const hrs = Math.max(0, parseInt(timerCustomHours?.value || "0", 10) || 0);
+                const mins = Math.max(0, parseInt(timerCustomMinutes?.value || "0", 10) || 0);
+                const secs = Math.max(0, parseInt(timerCustomSeconds?.value || "0", 10) || 0);
+                const customTotal = hrs * 3600 + mins * 60 + secs;
+
+                if (customTotal <= 0) {
+                    if (timerCustomError) {
+                        timerCustomError.textContent = translations[currentLang].timerInvalidMsg;
+                        timerCustomError.classList.remove("hidden");
+                    }
+                    return;
+                }
+
+                selectTimerPreset(customTotal);
+            });
 
             function extendTimer(extraSeconds) {
                 stopTimerInterval();
