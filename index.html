@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Three.js for 3D Vertical Orbital Background -->
+    <!-- Three.js for 3D Vertical Orbital & Starfield Background -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
         tailwind.config = {
@@ -64,7 +64,7 @@
     </style>
 </head>
 <body class="min-h-screen w-full bg-[#090402] text-amber-50 selection:bg-amber-500/30 selection:text-amber-100 relative overflow-x-hidden">
-    <!-- 3D Three.js Vertical Orbital Canvas -->
+    <!-- 3D Three.js Vertical Orbital & Starfield Canvas -->
     <canvas id="solarCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Warm Radial Ambient Overlay -->
@@ -81,7 +81,7 @@
                 <span id="schoolStatusDot" class="w-2.5 h-2.5 rounded-full bg-zinc-400 shrink-0 transition-all duration-300"></span>
                 <span id="schoolStatusText" class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100">放學時段</span>
                 <span class="text-amber-500/35 select-none">|</span>
-                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月01日</span>
+                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月02日</span>
                 <span class="text-amber-500/35 select-none">|</span>
                 <span id="macauClockText" class="font-mono text-xs sm:text-sm font-semibold text-amber-300 tabular-nums">08:00:00</span>
             </div>
@@ -436,10 +436,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedLeaveDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-01</h3>
+                                <h3 id="selectedLeaveDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-02</h3>
                             </div>
                             <span id="selectedLeaveCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
-                                1 位學生
+                                2 位學生
                             </span>
                         </div>
                         <div id="leaveStudentsContainer" class="flex-1 overflow-y-auto pr-1.5 space-y-2.5"></div>
@@ -447,7 +447,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedLeave" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-27 22:10</span>
+                    <span data-i18n="lastUpdatedDec02" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-02 21:03</span>
                 </div>
             </section>
 
@@ -600,7 +600,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedScDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-01</h3>
+                                <h3 id="selectedScDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-02</h3>
                             </div>
                             <span id="selectedScCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 項變動
@@ -682,7 +682,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedTestDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-01</h3>
+                                <h3 id="selectedTestDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-02</h3>
                             </div>
                             <span id="selectedTestCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 項測驗
@@ -765,10 +765,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedActDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-01</h3>
+                                <h3 id="selectedActDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-02</h3>
                             </div>
                             <span id="selectedActCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
-                                0 項活動
+                                1 項活動
                             </span>
                         </div>
                         <div id="actItemsContainer" class="flex-1 overflow-y-auto pr-1.5 space-y-2.5"></div>
@@ -776,7 +776,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedLeave" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-27 22:10</span>
+                    <span data-i18n="lastUpdatedDec02" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-02 21:03</span>
                 </div>
             </section>
 
@@ -807,7 +807,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-01 (三)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-03 (四)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -822,7 +822,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedNov30" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-30 19:31</span>
+                    <span data-i18n="lastUpdatedDec02" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-02 21:03</span>
                 </div>
             </section>
 
@@ -1316,7 +1316,7 @@
 
         const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "default-app-id";
 
-        // 2. Three.js Vertical Thin-Line Orbital Background (No Planets)
+        // 2. Three.js Vertical Thin-Line Orbital & Twinkling Starfield Background
         function initSolarCanvas() {
             const canvas = document.getElementById("solarCanvas");
             if (!canvas || typeof THREE === "undefined") return;
@@ -1363,7 +1363,6 @@
                 const ctx = texCanvas.getContext("2d");
                 const c = 64;
 
-                // Soft radial starlight glow
                 const glow = ctx.createRadialGradient(c, c, 0, c, c, isSparkle ? 54 : 48);
                 glow.addColorStop(0, "rgba(255, 255, 255, 1)");
                 glow.addColorStop(0.22, "rgba(254, 243, 199, 0.85)");
@@ -1372,7 +1371,6 @@
                 ctx.fillStyle = glow;
                 ctx.fillRect(0, 0, 128, 128);
 
-                // Crisp 4-point star rays for sparkle stars
                 if (isSparkle) {
                     ctx.save();
                     ctx.translate(c, c);
@@ -1571,6 +1569,14 @@
             let treatyAgreed = false;
             let treatyModalLang = "zh";
 
+            // Minimum allowed calendar month for boxes 01-05 (December 2026 onwards, no November)
+            const MIN_CAL_YEAR = 2026;
+            const MIN_CAL_MONTH = 12;
+
+            function isBeforeMinMonth(year, month) {
+                return year < MIN_CAL_YEAR || (year === MIN_CAL_YEAR && month < MIN_CAL_MONTH);
+            }
+
             const translations = {
                 zh: {
                     statusInClass: "上課中",
@@ -1638,11 +1644,12 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026-12-01 (三)",
+                    dutyDateTitle: "2026-12-03 (四)",
                     dutySpecialTitle: "特別提醒",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 7天",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 6天",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                     lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
+                    lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
                     weekdays: ["日", "一", "二", "三", "四", "五", "六"]
                 },
                 en: {
@@ -1653,17 +1660,17 @@
                     systemAccessLabel: "SYSTEM ACCESS",
                     loginHeading: "S2F System Login",
                     usernameLabel: "Username",
-                    usernamePlaceholder: "Enter username",
+                    usernamePlaceholder: "Enter your username",
                     passwordLabel: "Password",
-                    passwordPlaceholder: "Enter password",
-                    loginBtn: "Sign In",
+                    passwordPlaceholder: "Enter your password",
+                    loginBtn: "Login",
                     verifyingBtn: "Verifying...",
                     errMissingFields: "Please enter both username and password.",
                     errTreatyRequired: "Please read and agree to the Website Information Disclaimer Treaty first.",
                     errInvalidCredentials: "Invalid username or password. Please try again.",
-                    errServerConnection: "Failed to connect to the server. Please check Firebase settings or try again later.",
+                    errServerConnection: "Unable to connect to the server. Please check Firebase settings or try again later.",
                     treatyCloseBtn: "Close",
-                    treatyAcceptBtn: "I Read & Agree",
+                    treatyAcceptBtn: "I Have Read & Agree",
                     logoutBtn: "Logout",
                     noticeAccuracy: "This website's remarks might not be accurate, please ask the teacher for the most accurate information",
                     noticeWellbeing: "If you feel sad or feeling down, please find help!",
@@ -1711,12 +1718,89 @@
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-12-01 (Wed)",
+                    dutyDateTitle: "2026-12-03 (Thu)",
                     dutySpecialTitle: "Special Reminder",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 7天 (7 Days)",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 6天 (6 Days)",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                     lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
+                    lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
                     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+                }
+            };
+
+            // ==========================================
+            // TREATY CONTENT (SINGLE-LANGUAGE TOGGLE)
+            // ==========================================
+            const treatyContent = {
+                zh: {
+                    title: "網站資訊免責條約",
+                    closeLabel: "關閉",
+                    acceptLabel: "我看完並同意",
+                    sections: [
+                        {
+                            heading: "前言",
+                            body: "本條約訂立網站訪客使用本網站資訊之條款。一經瀏覽本網站，即視為同意下列各條。"
+                        },
+                        {
+                            heading: "第一條 — 資訊準確性",
+                            body: "本網站之資訊未必最為正確、完整或最新，僅供參考，不應視為權威依據。"
+                        },
+                        {
+                            heading: "第二條 — 請教老師",
+                            body: "如需最正確之資訊，訪客應向老師或其他合資格專業人士請教。本網站不能取代專業指導。"
+                        },
+                        {
+                            heading: "第三條 — 禁止駭客行為",
+                            body: "訪客不得对本網站或其系統進行駭客攻擊、破解、惡意爬取或任何干擾行為。嚴禁任何未經授權之存取嘗試。"
+                        },
+                        {
+                            heading: "第四條 — 禁止濫用內容",
+                            body: "未經許可，不得複製、修改或轉載本網站內容；個人非商業學習用途除外。"
+                        },
+                        {
+                            heading: "第五條 — 責任限制",
+                            body: "網站擁有人對因信賴本網站資訊而引致之任何損失或損害概不負責。"
+                        },
+                        {
+                            heading: "第六條 — 接受條款",
+                            body: "繼續使用本網站，即表示接受本條約全部條款。"
+                        }
+                    ]
+                },
+                en: {
+                    title: "Website Information Disclaimer Treaty",
+                    closeLabel: "Close",
+                    acceptLabel: "I Have Read & Agree",
+                    sections: [
+                        {
+                            heading: "Preamble",
+                            body: "This treaty establishes the terms under which visitors may use the information on this website. By accessing this website, you agree to the following articles."
+                        },
+                        {
+                            heading: "Article 1 — Accuracy of Information",
+                            body: "The information on this website may not be the most correct, complete, or up-to-date. It is provided for reference only and should not be treated as authoritative."
+                        },
+                        {
+                            heading: "Article 2 — Consult Your Teacher",
+                            body: "For the most accurate information, visitors should ask their teacher or another qualified professional. This website is not a substitute for professional guidance."
+                        },
+                        {
+                            heading: "Article 3 — No Hacking",
+                            body: "Visitors may not hack, crack, attack, scrape maliciously, or otherwise interfere with this website or its systems. Any attempt to gain unauthorized access is strictly prohibited."
+                        },
+                        {
+                            heading: "Article 4 — No Misuse of Content",
+                            body: "Content may not be copied, modified, or redistributed without permission, except for personal, non-commercial study use."
+                        },
+                        {
+                            heading: "Article 5 — Limitation of Liability",
+                            body: "The website owner is not responsible for any loss or damage resulting from reliance on the information provided here."
+                        },
+                        {
+                            heading: "Article 6 — Acceptance",
+                            body: "By continuing to use this website, you accept all articles of this treaty."
+                        }
+                    ]
                 }
             };
 
@@ -1733,13 +1817,13 @@
                     students: ["許思然 (19)", "關芷晴 (41)"]
                 },
                 "2026-12-03": {
-                    students: ["許思然 (19)", "關芷晴 (41)"]
+                    students: ["許思然 (19)", "劉芷琪 (34)", "蔡智晴 (35)", "關芷晴 (41)"]
                 },
                 "2026-12-04": {
-                    students: ["許思然 (19)", "關芷晴 (41)"]
+                    students: ["許思然 (19)", "劉芷琪 (34)", "關芷晴 (41)"]
                 },
                 "2026-12-05": {
-                    students: ["關芷晴 (41)"]
+                    students: ["許思然 (19)", "蔡智晴 (35)", "關芷晴 (41)"]
                 }
             };
 
@@ -1763,6 +1847,30 @@
                                 items: [
                                     "Onshape -- 書簽",
                                     "科學學習系統預習 -- 第三課 \"質量、重力、合力與二力平衡\""
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "2026-12-09": [
+                    {
+                        subject: "設科",
+                        groups: [
+                            {
+                                groupName: "吳sir半班",
+                                items: [
+                                    "Week 13 -- 打字",
+                                    "Logbook -- 第二段第三課 \"質量、重力、合力與二力平衡\"",
+                                    "K230 -- 第五課 (二) \"用數字作判斷\"",
+                                    "第二段素質1改正 -- S2T4",
+                                    "科學學習系統預習 -- 第四課 \"慣性、摩擦與作用反作用\""
+                                ]
+                            },
+                            {
+                                groupName: "李sir 半班",
+                                items: [
+                                    "K230 -- 第五課 (二) \"用數字作判斷\"",
+                                    "科學學習系統預習 -- 第四課 \"慣性、摩擦與作用反作用\""
                                 ]
                             }
                         ]
@@ -1896,6 +2004,14 @@
                         ]
                     }
                 ],
+                "2026-12-03": [
+                    {
+                        time: "2:15 ~ 4:00",
+                        title: "匹克球及網球體驗活動",
+                        isHoliday: false,
+                        details: []
+                    }
+                ],
                 "2026-12-12": [
                     {
                         time: "上午",
@@ -1986,19 +2102,19 @@
                 {
                     roleZh: "總控台",
                     roleEn: "Main Console",
-                    student: "黃浠凱 (27)",
+                    student: "葉柏豪 (30)",
                     note: ""
                 },
                 {
                     roleZh: "擦黑板",
                     roleEn: "Cleaning Blackboard",
-                    student: "黃詠彤 (28)",
-                    note: "原由許思然 (19)做, 但因公假, 先由黃詠彤 (28)做"
+                    student: "趙文濼 (31)",
+                    note: "原由許思然 (19)做, 但因公假, 先由趙文濼 (31)做"
                 },
                 {
                     roleZh: "倒垃圾",
                     roleEn: "Taking Out Trash",
-                    student: "黃樂欣 (29)",
+                    student: "劉正揚 (32)",
                     note: ""
                 }
             ];
@@ -2048,6 +2164,7 @@
                     }
 
                     const totalMins = hour * 60 + minute;
+
                     let statusKey = "statusInClass";
                     let dotClasses = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0 transition-all duration-300";
 
@@ -2098,7 +2215,7 @@
             setInterval(updateMacauTimeAndStatus, 1000);
 
             // ==========================================
-            // SHARED CALENDAR HELPER (DECEMBER 2026+ ONLY)
+            // SHARED CALENDAR HELPER
             // ==========================================
             function getMacauTodayStr() {
                 const macauNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
@@ -2109,16 +2226,12 @@
             }
 
             function getMacauTodayParts() {
-                const dateStr = getMacauTodayStr();
-                const [year, month] = dateStr.split("-").map(Number);
-                if (year < 2026 || (year === 2026 && month < 12)) {
-                    return { year: 2026, month: 12, dateStr: "2026-12-01" };
+                const rawDateStr = getMacauTodayStr();
+                let [year, month] = rawDateStr.split("-").map(Number);
+                if (isBeforeMinMonth(year, month)) {
+                    return { year: MIN_CAL_YEAR, month: MIN_CAL_MONTH, dateStr: "2026-12-01" };
                 }
-                return { year, month, dateStr };
-            }
-
-            function isBeforeDec2026(year, month) {
-                return year < 2026 || (year === 2026 && month < 12);
+                return { year, month, dateStr: rawDateStr };
             }
 
             function buildCalendar({ year, month, selectedDate, dataMap, gridEl, titleEl, weekdayEl, quickMonthsEl, prevBtnEl, onSelect, onQuickMonth }) {
@@ -2126,10 +2239,11 @@
                 const todayStr = getMacauTodayStr();
 
                 if (prevBtnEl) {
-                    const atMinMonth = year === 2026 && month <= 12;
-                    prevBtnEl.disabled = atMinMonth;
-                    prevBtnEl.classList.toggle("opacity-30", atMinMonth);
-                    prevBtnEl.classList.toggle("pointer-events-none", atMinMonth);
+                    const atMin = year === MIN_CAL_YEAR && month === MIN_CAL_MONTH;
+                    prevBtnEl.disabled = atMin;
+                    prevBtnEl.classList.toggle("opacity-30", atMin);
+                    prevBtnEl.classList.toggle("cursor-not-allowed", atMin);
+                    prevBtnEl.classList.toggle("cursor-pointer", !atMin);
                 }
 
                 if (titleEl) {
@@ -2143,7 +2257,9 @@
                     quickMonthsEl.querySelectorAll("button[data-quick-month]").forEach((btn) => {
                         const [qY, qM] = (btn.getAttribute("data-quick-month") || "").split("-").map(Number);
                         const isActiveMonth = qY === year && qM === month;
-                        btn.textContent = currentLang === "zh" ? `${qM}月` : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][qM - 1];
+                        btn.textContent = currentLang === "zh"
+                            ? `${qM}月`
+                            : ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][qM - 1];
                         if (isActiveMonth) {
                             btn.className = "rounded-full px-3 py-1 text-xs font-bold bg-amber-500 text-stone-950 shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all cursor-pointer";
                         } else {
@@ -2213,9 +2329,9 @@
             // ==========================================
             // RENDERERS FOR MODULES 01 - 06
             // ==========================================
+            const initialToday = getMacauTodayParts();
 
             // 01. Official Leave Renderer
-            const initialToday = getMacauTodayParts();
             let leaveCalYear = initialToday.year;
             let leaveCalMonth = initialToday.month;
             let selectedLeaveDate = initialToday.dateStr;
@@ -2236,6 +2352,7 @@
                         renderOfficialLeave();
                     },
                     onQuickMonth: (y, m) => {
+                        if (isBeforeMinMonth(y, m)) return;
                         leaveCalYear = y;
                         leaveCalMonth = m;
                         renderOfficialLeave();
@@ -2247,9 +2364,7 @@
                 const countEl = document.getElementById("selectedLeaveCountBadge");
                 const container = document.getElementById("leaveStudentsContainer");
 
-                if (titleEl) {
-                    titleEl.textContent = selectedLeaveDate;
-                }
+                if (titleEl) titleEl.textContent = selectedLeaveDate;
                 if (countEl) {
                     const count = entry ? entry.students.length : 0;
                     countEl.textContent = currentLang === "zh" ? `${count} 位學生` : `${count} Students`;
@@ -2287,7 +2402,7 @@
                     nextM = 12;
                     nextY--;
                 }
-                if (isBeforeDec2026(nextY, nextM)) return;
+                if (isBeforeMinMonth(nextY, nextM)) return;
                 leaveCalYear = nextY;
                 leaveCalMonth = nextM;
                 renderOfficialLeave();
@@ -2322,6 +2437,7 @@
                         renderHomework();
                     },
                     onQuickMonth: (y, m) => {
+                        if (isBeforeMinMonth(y, m)) return;
                         hwCalYear = y;
                         hwCalMonth = m;
                         renderHomework();
@@ -2392,7 +2508,7 @@
                     nextM = 12;
                     nextY--;
                 }
-                if (isBeforeDec2026(nextY, nextM)) return;
+                if (isBeforeMinMonth(nextY, nextM)) return;
                 hwCalYear = nextY;
                 hwCalMonth = nextM;
                 renderHomework();
@@ -2427,6 +2543,7 @@
                         renderScheduleChanges();
                     },
                     onQuickMonth: (y, m) => {
+                        if (isBeforeMinMonth(y, m)) return;
                         scCalYear = y;
                         scCalMonth = m;
                         renderScheduleChanges();
@@ -2501,7 +2618,7 @@
                     nextM = 12;
                     nextY--;
                 }
-                if (isBeforeDec2026(nextY, nextM)) return;
+                if (isBeforeMinMonth(nextY, nextM)) return;
                 scCalYear = nextY;
                 scCalMonth = nextM;
                 renderScheduleChanges();
@@ -2536,6 +2653,7 @@
                         renderTests();
                     },
                     onQuickMonth: (y, m) => {
+                        if (isBeforeMinMonth(y, m)) return;
                         testCalYear = y;
                         testCalMonth = m;
                         renderTests();
@@ -2626,7 +2744,7 @@
                     nextM = 12;
                     nextY--;
                 }
-                if (isBeforeDec2026(nextY, nextM)) return;
+                if (isBeforeMinMonth(nextY, nextM)) return;
                 testCalYear = nextY;
                 testCalMonth = nextM;
                 renderTests();
@@ -2661,6 +2779,7 @@
                         renderActivities();
                     },
                     onQuickMonth: (y, m) => {
+                        if (isBeforeMinMonth(y, m)) return;
                         actCalYear = y;
                         actCalMonth = m;
                         renderActivities();
@@ -2724,7 +2843,7 @@
                     nextM = 12;
                     nextY--;
                 }
-                if (isBeforeDec2026(nextY, nextM)) return;
+                if (isBeforeMinMonth(nextY, nextM)) return;
                 actCalYear = nextY;
                 actCalMonth = nextM;
                 renderActivities();
@@ -2778,53 +2897,8 @@
             }
 
             // ==========================================
-            // TREATY AGREEMENT & BILINGUAL MODAL
+            // TREATY AGREEMENT BUTTON & MODAL CONTROLLER
             // ==========================================
-            const treatyArticles = [
-                {
-                    headingZh: "前言",
-                    bodyZh: "本條約訂立網站訪客使用本網站資訊之條款。一經瀏覽本網站，即視為同意下列各條。",
-                    headingEn: "Preamble",
-                    bodyEn: "This treaty establishes the terms under which visitors may use the information on this website. By accessing this website, you agree to the following articles."
-                },
-                {
-                    headingZh: "第一條 — 資訊準確性",
-                    bodyZh: "本網站之資訊未必最為正確、完整或最新，僅供參考，不應視為權威依據。",
-                    headingEn: "Article 1 — Accuracy of Information",
-                    bodyEn: "The information on this website may not be the most correct, complete, or up-to-date. It is provided for reference only and should not be treated as authoritative."
-                },
-                {
-                    headingZh: "第二條 — 請教老師",
-                    bodyZh: "如需最正確之資訊，訪客應向老師或其他合資格專業人士請教。本網站不能取代專業指導。",
-                    headingEn: "Article 2 — Consult Your Teacher",
-                    bodyEn: "For the most accurate information, visitors should ask their teacher or another qualified professional. This website is not a substitute for professional guidance."
-                },
-                {
-                    headingZh: "第三條 — 禁止駭客行為",
-                    bodyZh: "訪客不得对本網站或其系統進行駭客攻擊、破解、惡意爬取或任何干擾行為。嚴禁任何未經授權之存取嘗試。",
-                    headingEn: "Article 3 — No Hacking",
-                    bodyEn: "Visitors may not hack, crack, attack, scrape maliciously, or otherwise interfere with this website or its systems. Any attempt to gain unauthorized access is strictly prohibited."
-                },
-                {
-                    headingZh: "第四條 — 禁止濫用內容",
-                    bodyZh: "未經許可，不得複製、修改或轉載本網站內容；個人非商業學習用途除外。",
-                    headingEn: "Article 4 — No Misuse of Content",
-                    bodyEn: "Content may not be copied, modified, or redistributed without permission, except for personal, non-commercial study use."
-                },
-                {
-                    headingZh: "第五條 — 責任限制",
-                    bodyZh: "網站擁有人對因信賴本網站資訊而引致之任何損失或損害概不負責。",
-                    headingEn: "Article 5 — Limitation of Liability",
-                    bodyEn: "The website owner is not responsible for any loss or damage resulting from reliance on the information provided here."
-                },
-                {
-                    headingZh: "第六條 — 接受條款",
-                    bodyZh: "繼續使用本網站，即表示接受本條約全部條款。",
-                    headingEn: "Article 6 — Acceptance",
-                    bodyEn: "By continuing to use this website, you accept all articles of this treaty."
-                }
-            ];
-
             const treatyAgreeToggleBtn = document.getElementById("treatyAgreeToggleBtn");
             const treatyCheckIndicator = document.getElementById("treatyCheckIndicator");
             const treatyCheckIcon = document.getElementById("treatyCheckIcon");
@@ -2838,40 +2912,33 @@
             const treatyModalCloseFooterBtn = document.getElementById("treatyModalCloseFooterBtn");
             const treatyModalAcceptBtn = document.getElementById("treatyModalAcceptBtn");
 
-            function updateTreatyAgreeUI() {
-                if (treatyAgreeToggleBtn) {
-                    treatyAgreeToggleBtn.setAttribute("aria-checked", treatyAgreed ? "true" : "false");
-                    if (treatyAgreed) {
-                        treatyAgreeToggleBtn.classList.add("border-amber-400/75", "bg-amber-500/15");
-                        treatyAgreeToggleBtn.classList.remove("border-amber-500/30");
-                    } else {
-                        treatyAgreeToggleBtn.classList.remove("border-amber-400/75", "bg-amber-500/15");
-                        treatyAgreeToggleBtn.classList.add("border-amber-500/30");
-                    }
-                }
-                if (treatyCheckIndicator && treatyCheckIcon) {
-                    if (treatyAgreed) {
-                        treatyCheckIndicator.classList.add("bg-amber-500", "border-amber-400");
-                        treatyCheckIndicator.classList.remove("bg-[#160904]", "border-amber-500/50");
-                        treatyCheckIcon.classList.remove("hidden");
-                    } else {
-                        treatyCheckIndicator.classList.remove("bg-amber-500", "border-amber-400");
-                        treatyCheckIndicator.classList.add("bg-[#160904]", "border-amber-500/50");
-                        treatyCheckIcon.classList.add("hidden");
-                    }
+            function updateTreatyCheckboxUI() {
+                if (!treatyAgreeToggleBtn || !treatyCheckIndicator || !treatyCheckIcon) return;
+                treatyAgreeToggleBtn.setAttribute("aria-checked", treatyAgreed ? "true" : "false");
+                if (treatyAgreed) {
+                    treatyAgreeToggleBtn.classList.add("border-amber-400/75", "bg-amber-500/12");
+                    treatyAgreeToggleBtn.classList.remove("border-amber-500/30", "bg-[#0d0502]/80");
+                    treatyCheckIndicator.classList.add("bg-amber-400", "border-amber-300");
+                    treatyCheckIndicator.classList.remove("bg-[#160904]", "border-amber-500/50");
+                    treatyCheckIcon.classList.remove("hidden");
+                } else {
+                    treatyAgreeToggleBtn.classList.remove("border-amber-400/75", "bg-amber-500/12");
+                    treatyAgreeToggleBtn.classList.add("border-amber-500/30", "bg-[#0d0502]/80");
+                    treatyCheckIndicator.classList.remove("bg-amber-400", "border-amber-300");
+                    treatyCheckIndicator.classList.add("bg-[#160904]", "border-amber-500/50");
+                    treatyCheckIcon.classList.add("hidden");
                 }
             }
 
-            function renderTreatyAgreementLabel() {
+            function renderTreatyAgreeLabel() {
                 if (!treatyAgreeLabelContainer) return;
                 if (currentLang === "zh") {
-                    treatyAgreeLabelContainer.innerHTML =
-                        '我看完並同意此<button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">條約</button>';
+                    treatyAgreeLabelContainer.innerHTML = `我看完並同意此<button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">條約</button>`;
                 } else {
-                    treatyAgreeLabelContainer.innerHTML =
-                        'I have read and agree to this <button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">Treaty</button>';
+                    treatyAgreeLabelContainer.innerHTML = `I have read and agree to this <button type="button" id="openTreatyLink" class="font-bold text-amber-400 hover:text-amber-300 underline decoration-amber-400/75 underline-offset-4 px-0.5 transition-colors cursor-pointer">Treaty</button>`;
                 }
-                document.getElementById("openTreatyLink")?.addEventListener("click", (e) => {
+                const linkBtn = document.getElementById("openTreatyLink");
+                linkBtn?.addEventListener("click", (e) => {
                     e.stopPropagation();
                     openTreatyModal(currentLang);
                 });
@@ -2879,16 +2946,11 @@
 
             function renderTreatyModalContent(lang) {
                 treatyModalLang = lang;
-                if (treatyModalTitle) {
-                    treatyModalTitle.textContent =
-                        lang === "zh" ? "網站資訊免責條約" : "Website Information Disclaimer Treaty";
-                }
-                if (treatyModalCloseFooterBtn) {
-                    treatyModalCloseFooterBtn.textContent = translations[lang].treatyCloseBtn;
-                }
-                if (treatyModalAcceptBtn) {
-                    treatyModalAcceptBtn.textContent = translations[lang].treatyAcceptBtn;
-                }
+                const data = treatyContent[lang];
+
+                if (treatyModalTitle) treatyModalTitle.textContent = data.title;
+                if (treatyModalCloseFooterBtn) treatyModalCloseFooterBtn.textContent = data.closeLabel;
+                if (treatyModalAcceptBtn) treatyModalAcceptBtn.textContent = data.acceptLabel;
 
                 if (lang === "zh") {
                     treatyLangZhBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
@@ -2903,16 +2965,12 @@
                 }
 
                 if (treatyModalBody) {
-                    treatyModalBody.innerHTML = treatyArticles
+                    treatyModalBody.innerHTML = data.sections
                         .map(
-                            (art) => `
-                            <div class="rounded-2xl bg-[#0d0502]/85 border border-amber-500/25 p-4 space-y-1.5">
-                                <h3 class="text-sm sm:text-base font-bold text-amber-300">
-                                    ${lang === "zh" ? art.headingZh : art.headingEn}
-                                </h3>
-                                <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
-                                    ${lang === "zh" ? art.bodyZh : art.bodyEn}
-                                </p>
+                            (sec) => `
+                            <div class="rounded-2xl bg-[#0e0502]/80 border border-amber-500/25 p-4 space-y-1.5">
+                                <h3 class="text-sm sm:text-base font-bold text-amber-300">${sec.heading}</h3>
+                                <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">${sec.body}</p>
                             </div>
                         `
                         )
@@ -2933,17 +2991,20 @@
                 treatyModal.classList.remove("flex");
             }
 
-            treatyAgreeToggleBtn?.addEventListener("click", () => {
+            treatyAgreeToggleBtn?.addEventListener("click", (e) => {
+                if (e.target && e.target.id === "openTreatyLink") return;
                 treatyAgreed = !treatyAgreed;
-                updateTreatyAgreeUI();
-                hideLoginError();
+                updateTreatyCheckboxUI();
+                if (treatyAgreed) hideLoginError();
             });
+
             treatyAgreeToggleBtn?.addEventListener("keydown", (e) => {
                 if (e.key === " " || e.key === "Enter") {
+                    if (document.activeElement && document.activeElement.id === "openTreatyLink") return;
                     e.preventDefault();
                     treatyAgreed = !treatyAgreed;
-                    updateTreatyAgreeUI();
-                    hideLoginError();
+                    updateTreatyCheckboxUI();
+                    if (treatyAgreed) hideLoginError();
                 }
             });
 
@@ -2953,14 +3014,12 @@
             treatyModalCloseFooterBtn?.addEventListener("click", closeTreatyModal);
             treatyModalAcceptBtn?.addEventListener("click", () => {
                 treatyAgreed = true;
-                updateTreatyAgreeUI();
+                updateTreatyCheckboxUI();
                 hideLoginError();
                 closeTreatyModal();
             });
             treatyModal?.addEventListener("click", (e) => {
-                if (e.target === treatyModal) {
-                    closeTreatyModal();
-                }
+                if (e.target === treatyModal) closeTreatyModal();
             });
 
             // ==========================================
@@ -2999,7 +3058,7 @@
                     langZhBtn?.classList.add("text-amber-200/75");
                 }
 
-                renderTreatyAgreementLabel();
+                renderTreatyAgreeLabel();
                 updateMacauTimeAndStatus();
                 renderOfficialLeave();
                 renderHomework();
@@ -3311,9 +3370,9 @@
 
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
-                    closeTreatyModal();
                     closeFullScreenClock();
                     closeCountdownTimer();
+                    closeTreatyModal();
                 }
             });
 
@@ -3412,6 +3471,7 @@
             const loginError = document.getElementById("loginError");
             const loginSubmitBtn = document.getElementById("loginSubmitBtn");
 
+            // Unlock readonly inputs only on explicit human interaction
             [usernameInput, passwordInput].forEach((input) => {
                 if (!input) return;
                 const unlock = () => {
@@ -3440,7 +3500,7 @@
                 isAuthenticated = false;
                 explicitSubmitAttempted = false;
                 treatyAgreed = false;
-                updateTreatyAgreeUI();
+                updateTreatyCheckboxUI();
                 closeTreatyModal();
                 closeFullScreenClock();
                 closeCountdownTimer();
@@ -3490,6 +3550,7 @@
                     }
                 }
 
+                // 1. Check artifacts/{appId}/public/data/accounts collection
                 const accountsColRef = collection(firebaseDb, "artifacts", appId, "public", "data", "accounts");
                 const accountsSnap = await getDocs(accountsColRef);
                 let matched = false;
@@ -3507,6 +3568,7 @@
 
                 if (matched) return true;
 
+                // 2. Fallback check on artifacts/{appId} document directly
                 const rootAppDocRef = doc(firebaseDb, "artifacts", appId);
                 const rootAppSnap = await getDoc(rootAppDocRef);
                 if (rootAppSnap.exists()) {
@@ -3527,9 +3589,9 @@
                 explicitSubmitAttempted = false;
                 hideLoginError();
 
+                const t = translations[currentLang];
                 const username = (usernameInput?.value || "").trim();
                 const password = passwordInput?.value || "";
-                const t = translations[currentLang];
 
                 if (!username || !password) {
                     showLoginError(t.errMissingFields);
