@@ -61,6 +61,14 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(245, 158, 11, 0.6);
         }
+
+        @keyframes bdayFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(2deg); }
+        }
+        .bday-float {
+            animation: bdayFloat 3.4s ease-in-out infinite;
+        }
     </style>
 </head>
 <body class="min-h-screen w-full bg-[#090402] text-amber-50 selection:bg-amber-500/30 selection:text-amber-100 relative overflow-x-hidden">
@@ -807,7 +815,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-03 (四)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-04 (五)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -1246,24 +1254,24 @@
                             type="button"
                             id="closeTreatyModalBtn"
                             aria-label="Close"
-                            class="w-8 h-8 rounded-full bg-[#0d0502]/85 hover:bg-amber-500/20 border border-amber-500/35 flex items-center justify-center text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
+                            class="w-8 h-8 rounded-full bg-[#0d0502]/90 hover:bg-amber-500/20 border border-amber-500/35 flex items-center justify-center text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
                     </div>
                 </div>
 
-                <!-- Scrollable Treaty Content (Chinese Only or English Only) -->
-                <div id="treatyModalBody" class="flex-1 overflow-y-auto px-5 sm:px-7 py-5 space-y-4 text-sm sm:text-base"></div>
+                <!-- Scrollable Treaty Body -->
+                <div id="treatyModalBody" class="flex-1 overflow-y-auto px-5 sm:px-7 py-4 sm:py-5 space-y-3"></div>
 
-                <!-- Modal Footer Actions -->
-                <div class="shrink-0 px-5 sm:px-7 py-3.5 border-t border-amber-500/25 bg-[#1c0c05]/90 flex items-center justify-end gap-3">
+                <!-- Modal Footer -->
+                <div class="shrink-0 px-5 sm:px-7 py-4 border-t border-amber-500/25 bg-[#1c0c05]/90 flex items-center justify-end gap-3">
                     <button
                         type="button"
                         id="treatyModalCloseFooterBtn"
-                        class="rounded-2xl bg-[#0d0502]/85 hover:bg-amber-500/15 border border-amber-500/35 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-200 transition-all cursor-pointer"
+                        class="rounded-2xl bg-[#0d0502]/90 hover:bg-amber-500/15 border border-amber-500/35 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
                     >
                         關閉
                     </button>
@@ -1273,6 +1281,91 @@
                         class="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-bold text-xs sm:text-sm px-5 py-2 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all cursor-pointer"
                     >
                         我看完並同意
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ONE-TIME BIRTHDAY ENTRY PROMPT (陳心喬 20)  -->
+        <!-- ========================================== -->
+        <div
+            id="birthdayPromptOverlay"
+            class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-xl items-center justify-center p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bdayPromptTitle"
+        >
+            <div class="w-full max-w-md rounded-3xl bg-gradient-to-b from-[#241006]/95 to-[#140703]/95 border border-amber-400/55 p-6 sm:p-8 text-center shadow-[0_0_70px_rgba(245,158,11,0.32)] relative overflow-hidden">
+                <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/45 px-3.5 py-1 text-xs font-mono font-bold tracking-widest text-amber-300 mb-4">
+                    <span>S2F SPECIAL EVENT</span>
+                </div>
+
+                <div class="text-5xl sm:text-6xl mb-3 bday-float select-none" aria-hidden="true">🎂</div>
+
+                <h2 id="bdayPromptTitle" data-i18n="bdayPromptTitle" class="text-2xl sm:text-3xl font-extrabold text-amber-50 tracking-tight">
+                    陳心喬 (20) 生日快樂！
+                </h2>
+                <p data-i18n="bdayPromptSubtitle" class="text-xs sm:text-sm text-amber-200/85 mt-2.5 leading-relaxed">
+                    今天是陳心喬 (20) 的生日！點擊下方按鈕一起開啟專屬生日慶祝吧！
+                </p>
+
+                <button
+                    type="button"
+                    id="startBirthdayCelebrationBtn"
+                    data-i18n="bdayStartBtn"
+                    class="w-full mt-6 rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 hover:from-amber-300 hover:via-orange-300 hover:to-rose-300 active:scale-[0.99] text-stone-950 font-extrabold text-sm sm:text-base py-3.5 px-6 shadow-[0_0_32px_rgba(251,191,36,0.45)] transition-all cursor-pointer"
+                >
+                    開啟生日慶祝 🎉
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- BIRTHDAY CELEBRATION STAGE (陳心喬 20)      -->
+        <!-- ========================================== -->
+        <div
+            id="birthdayCelebrationOverlay"
+            class="hidden fixed inset-0 z-[70] bg-black/88 backdrop-blur-md flex-col items-center justify-center p-4 sm:p-8 overflow-hidden select-none"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="bdayMainHeading"
+        >
+            <!-- Fireworks & Confetti Canvas -->
+            <canvas id="birthdayConfettiCanvas" class="pointer-events-none fixed inset-0 w-full h-full z-0"></canvas>
+
+            <!-- Center Celebration Card -->
+            <div class="relative z-10 w-full max-w-xl rounded-3xl bg-[#1a0b05]/85 backdrop-blur-2xl border border-amber-400/60 p-6 sm:p-10 text-center shadow-[0_0_90px_rgba(245,158,11,0.38)]">
+                <div class="flex items-center justify-center gap-3 text-4xl sm:text-5xl mb-4 bday-float" aria-hidden="true">
+                    <span>🎈</span>
+                    <span>🎂</span>
+                    <span>🎉</span>
+                </div>
+
+                <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/50 px-4 py-1 font-mono text-xs font-bold tracking-[0.2em] text-amber-300 mb-3">
+                    <span>HAPPY BIRTHDAY // S2F</span>
+                </div>
+
+                <h2
+                    id="bdayMainHeading"
+                    data-i18n="bdayMainHeading"
+                    class="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-rose-300 bg-clip-text text-transparent leading-tight py-1"
+                >
+                    祝 陳心喬 (20) 生日快樂！
+                </h2>
+
+                <p data-i18n="bdayWishMessage" class="text-sm sm:text-base text-amber-100/90 mt-3 sm:mt-4 leading-relaxed font-medium">
+                    願你新的一歲天天開心、學業進步、心想事成！S2F 全體同學送上最誠摯的祝福 ✨
+                </p>
+
+                <div class="mt-7 sm:mt-8 flex justify-center">
+                    <button
+                        type="button"
+                        id="closeBirthdayCelebrationBtn"
+                        data-i18n="bdayCloseBtn"
+                        class="rounded-2xl bg-[#0e0502]/90 hover:bg-amber-500/20 border border-amber-400/65 hover:border-amber-300 px-7 py-3 text-sm sm:text-base font-bold text-amber-100 hover:text-amber-50 shadow-[0_0_24px_rgba(245,158,11,0.22)] transition-all cursor-pointer"
+                    >
+                        關閉慶祝
                     </button>
                 </div>
             </div>
@@ -1644,9 +1737,15 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026-12-03 (四)",
+                    dutyDateTitle: "2026-12-04 (五)",
                     dutySpecialTitle: "特別提醒",
                     dutySpecialBody: "鍾鎧汶 (39) -- 6天",
+                    bdayPromptTitle: "陳心喬 (20) 生日快樂！",
+                    bdayPromptSubtitle: "今天是陳心喬 (20) 的生日！點擊下方按鈕一起開啟專屬生日慶祝吧！",
+                    bdayStartBtn: "開啟生日慶祝 🎉",
+                    bdayMainHeading: "祝 陳心喬 (20) 生日快樂！",
+                    bdayWishMessage: "願你新的一歲天天開心、學業進步、心想事成！S2F 全體同學送上最誠摯的祝福 ✨",
+                    bdayCloseBtn: "關閉慶祝",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                     lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                     lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
@@ -1660,31 +1759,31 @@
                     systemAccessLabel: "SYSTEM ACCESS",
                     loginHeading: "S2F System Login",
                     usernameLabel: "Username",
-                    usernamePlaceholder: "Enter your username",
+                    usernamePlaceholder: "Enter username",
                     passwordLabel: "Password",
-                    passwordPlaceholder: "Enter your password",
-                    loginBtn: "Login",
+                    passwordPlaceholder: "Enter password",
+                    loginBtn: "Sign In",
                     verifyingBtn: "Verifying...",
                     errMissingFields: "Please enter both username and password.",
-                    errTreatyRequired: "Please read and agree to the Website Information Disclaimer Treaty first.",
+                    errTreatyRequired: "Please read and agree to the Website Information Disclaimer Treaty.",
                     errInvalidCredentials: "Invalid username or password. Please try again.",
-                    errServerConnection: "Unable to connect to the server. Please check Firebase settings or try again later.",
+                    errServerConnection: "Failed to connect to the server. Please check Firebase settings or try again later.",
                     treatyCloseBtn: "Close",
                     treatyAcceptBtn: "I Have Read & Agree",
-                    logoutBtn: "Logout",
-                    noticeAccuracy: "This website's remarks might not be accurate, please ask the teacher for the most accurate information",
-                    noticeWellbeing: "If you feel sad or feeling down, please find help!",
+                    logoutBtn: "Sign Out",
+                    noticeAccuracy: "The remarks on this website may not be completely accurate. Please verify with your teacher for the most accurate information.",
+                    noticeWellbeing: "If you are feeling sad or down, please reach out for help!",
                     cat1: "Official Leave List",
                     cat2: "Homework",
                     cat3: "Schedule / Sub Changes",
                     cat4: "Tests & Quizzes",
                     cat5: "School Activities",
                     cat6: "Class Duty",
-                    cat7: "Countdown Timer & Current Time",
-                    timerBoxTitle: "Timer",
-                    timerBoxDesc: "Quick preset countdown timer (40m / 45m / 1h / 1h20m)",
-                    fullScreenClockBoxTitle: "Full Screen Current Time",
-                    fullScreenClockBoxDesc: "Display live Macao time and day full screen",
+                    cat7: "Countdown & Live Clock",
+                    timerBoxTitle: "Countdown Timer",
+                    timerBoxDesc: "Quick classroom countdown presets (40m / 45m / 1h / 1h20m)",
+                    fullScreenClockBoxTitle: "Full-Screen Clock",
+                    fullScreenClockBoxDesc: "Full-screen live Macau time and date display",
                     exitFullScreenBtn: "Exit Full Screen",
                     exitTimerBtn: "Exit Timer",
                     timerStartBtn: "Start",
@@ -1703,24 +1802,30 @@
                     timerSetBtn: "Set",
                     timerInvalidMsg: "Please enter a duration greater than 0 seconds.",
                     backBtn: "Back to Menu",
-                    selectedDateLabel: "QUERY DATE",
+                    selectedDateLabel: "SELECTED DATE",
                     pastDateLegend: "Past",
                     todayLegend: "Today",
                     hasLeaveShort: "Leave",
                     hasHwShort: "Homework",
-                    hasScShort: "Change",
+                    hasScShort: "Changed",
                     hasTestShort: "Test",
                     hasActShort: "Event",
-                    leaveTag: "Leave",
+                    leaveTag: "Official Leave",
                     noLeaveRecord: "No official leave records on this date.",
-                    noHwRecord: "No homework listed on this date.",
-                    noScRecord: "No schedule or substitute changes on this date.",
+                    noHwRecord: "No homework records on this date.",
+                    noScRecord: "No schedule or substitution changes on this date.",
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-12-03 (Thu)",
+                    dutyDateTitle: "2026-12-04 (Fri)",
                     dutySpecialTitle: "Special Reminder",
                     dutySpecialBody: "鍾鎧汶 (39) -- 6天 (6 Days)",
+                    bdayPromptTitle: "Happy Birthday, 陳心喬 (20)!",
+                    bdayPromptSubtitle: "It's 陳心喬 (20)'s birthday! Click the button below to launch the birthday celebration!",
+                    bdayStartBtn: "Start Birthday Celebration 🎉",
+                    bdayMainHeading: "Happy Birthday to 陳心喬 (20)!",
+                    bdayWishMessage: "Wishing you endless joy, great success in your studies, and all the best in the year ahead! — S2F ✨",
+                    bdayCloseBtn: "Close Celebration",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                     lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                     lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
@@ -1820,7 +1925,7 @@
                     students: ["許思然 (19)", "劉芷琪 (34)", "蔡智晴 (35)", "關芷晴 (41)"]
                 },
                 "2026-12-04": {
-                    students: ["許思然 (19)", "劉芷琪 (34)", "關芷晴 (41)"]
+                    students: ["許思然 (19)", "葉柏豪 (30)", "劉芷琪 (34)", "關芷晴 (41)"]
                 },
                 "2026-12-05": {
                     students: ["許思然 (19)", "蔡智晴 (35)", "關芷晴 (41)"]
@@ -2012,6 +2117,14 @@
                         details: []
                     }
                 ],
+                "2026-12-08": [
+                    {
+                        time: "13:00 ~ 17:00",
+                        title: "橫琴上體育課安排",
+                        isHoliday: false,
+                        details: []
+                    }
+                ],
                 "2026-12-12": [
                     {
                         time: "上午",
@@ -2102,14 +2215,14 @@
                 {
                     roleZh: "總控台",
                     roleEn: "Main Console",
-                    student: "葉柏豪 (30)",
+                    student: "劉承之 (33)",
                     note: ""
                 },
                 {
                     roleZh: "擦黑板",
                     roleEn: "Cleaning Blackboard",
-                    student: "趙文濼 (31)",
-                    note: "原由許思然 (19)做, 但因公假, 先由趙文濼 (31)做"
+                    student: "鄧正謙 (36)",
+                    note: "原由許思然 (19)做, 但因公假, 同時劉芷琪 (34), 蔡智晴(35)公假 先由鄧正謙 (36)做"
                 },
                 {
                     roleZh: "倒垃圾",
@@ -3373,45 +3486,235 @@
                     closeFullScreenClock();
                     closeCountdownTimer();
                     closeTreatyModal();
+                    closeBirthdayCelebration();
                 }
             });
 
-            const loggedInControls = document.getElementById("loggedInControls");
-            const loggedInUserBadge = document.getElementById("loggedInUserBadge");
-            const logoutBtn = document.getElementById("logoutBtn");
+            // ==========================================
+            // ONE-TIME BIRTHDAY CELEBRATION (陳心喬 20)
+            // ==========================================
+            const BDAY_DEVICE_STORAGE_KEY = "s2f_bday_celebrated_chen_xinqiao_20_v1";
+            const birthdayPromptOverlay = document.getElementById("birthdayPromptOverlay");
+            const startBirthdayCelebrationBtn = document.getElementById("startBirthdayCelebrationBtn");
+            const birthdayCelebrationOverlay = document.getElementById("birthdayCelebrationOverlay");
+            const closeBirthdayCelebrationBtn = document.getElementById("closeBirthdayCelebrationBtn");
+            const birthdayConfettiCanvas = document.getElementById("birthdayConfettiCanvas");
 
-            function lockCategoryViewToToday(category) {
-                const { year, month, dateStr } = getMacauTodayParts();
-                if (category === "公假名單") {
-                    leaveCalYear = year;
-                    leaveCalMonth = month;
-                    selectedLeaveDate = dateStr;
-                    renderOfficialLeave();
-                } else if (category === "功課") {
-                    hwCalYear = year;
-                    hwCalMonth = month;
-                    selectedHwDate = dateStr;
-                    renderHomework();
-                } else if (category === "調課/代課情況") {
-                    scCalYear = year;
-                    scCalMonth = month;
-                    selectedScDate = dateStr;
-                    renderScheduleChanges();
-                } else if (category === "測驗") {
-                    testCalYear = year;
-                    testCalMonth = month;
-                    selectedTestDate = dateStr;
-                    renderTests();
-                } else if (category === "學校活動") {
-                    actCalYear = year;
-                    actCalMonth = month;
-                    selectedActDate = dateStr;
-                    renderActivities();
+            let bdayAnimFrameId = null;
+
+            function hasDeviceCelebratedBirthday() {
+                try {
+                    return window.localStorage.getItem(BDAY_DEVICE_STORAGE_KEY) === "true";
+                } catch (err) {
+                    return false;
                 }
             }
 
+            function markDeviceBirthdayCelebrated() {
+                try {
+                    window.localStorage.setItem(BDAY_DEVICE_STORAGE_KEY, "true");
+                } catch (err) {
+                    console.warn("Unable to persist birthday flag:", err);
+                }
+            }
+
+            function playBirthdayMelody() {
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioCtx) return;
+                    const ctx = new AudioCtx();
+                    // Happy Birthday opening phrase notes (Hz)
+                    const melody = [
+                        { freq: 523.25, dur: 0.24, delay: 0.0 },
+                        { freq: 523.25, dur: 0.24, delay: 0.28 },
+                        { freq: 587.33, dur: 0.48, delay: 0.56 },
+                        { freq: 523.25, dur: 0.48, delay: 1.08 },
+                        { freq: 698.46, dur: 0.48, delay: 1.60 },
+                        { freq: 659.25, dur: 0.85, delay: 2.12 }
+                    ];
+                    melody.forEach((n) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = "triangle";
+                        osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.delay);
+                        gain.gain.setValueAtTime(0.001, ctx.currentTime + n.delay);
+                        gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + n.delay + 0.03);
+                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.delay + n.dur);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(ctx.currentTime + n.delay);
+                        osc.stop(ctx.currentTime + n.delay + n.dur + 0.04);
+                    });
+                } catch (err) {
+                    console.warn("Birthday melody skipped:", err);
+                }
+            }
+
+            function startBirthdayConfetti() {
+                if (!birthdayConfettiCanvas) return;
+                const ctx = birthdayConfettiCanvas.getContext("2d");
+                if (!ctx) return;
+
+                const resizeCanvas = () => {
+                    birthdayConfettiCanvas.width = window.innerWidth;
+                    birthdayConfettiCanvas.height = window.innerHeight;
+                };
+                resizeCanvas();
+
+                const colors = ["#fbbf24", "#f59e0b", "#fb7185", "#34d399", "#38bdf8", "#fef08a", "#f472b6"];
+                const confettiPieces = Array.from({ length: 130 }, () => ({
+                    x: Math.random() * birthdayConfettiCanvas.width,
+                    y: Math.random() * birthdayConfettiCanvas.height - birthdayConfettiCanvas.height,
+                    w: 6 + Math.random() * 8,
+                    h: 4 + Math.random() * 6,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    vy: 1.8 + Math.random() * 2.8,
+                    vx: (Math.random() - 0.5) * 1.8,
+                    angle: Math.random() * Math.PI * 2,
+                    vAngle: (Math.random() - 0.5) * 0.12
+                }));
+
+                const fireworks = [];
+                let lastBurst = 0;
+
+                function spawnFirework(w, h) {
+                    const cx = w * (0.18 + Math.random() * 0.64);
+                    const cy = h * (0.15 + Math.random() * 0.42);
+                    const col = colors[Math.floor(Math.random() * colors.length)];
+                    for (let i = 0; i < 36; i++) {
+                        const a = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.15;
+                        const spd = 1.6 + Math.random() * 3.4;
+                        fireworks.push({
+                            x: cx,
+                            y: cy,
+                            vx: Math.cos(a) * spd,
+                            vy: Math.sin(a) * spd,
+                            alpha: 1,
+                            color: col
+                        });
+                    }
+                }
+
+                function renderFrame(now) {
+                    const w = birthdayConfettiCanvas.width;
+                    const h = birthdayConfettiCanvas.height;
+                    ctx.clearRect(0, 0, w, h);
+
+                    if (now - lastBurst > 950) {
+                        spawnFirework(w, h);
+                        lastBurst = now;
+                    }
+
+                    // Draw confetti
+                    confettiPieces.forEach((p) => {
+                        p.x += p.vx + Math.sin(p.angle) * 0.4;
+                        p.y += p.vy;
+                        p.angle += p.vAngle;
+                        if (p.y > h + 20) {
+                            p.y = -15;
+                            p.x = Math.random() * w;
+                        }
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.angle);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+                        ctx.restore();
+                    });
+
+                    // Draw firework sparks
+                    for (let i = fireworks.length - 1; i >= 0; i--) {
+                        const f = fireworks[i];
+                        f.x += f.vx;
+                        f.y += f.vy;
+                        f.vy += 0.035;
+                        f.alpha -= 0.016;
+                        if (f.alpha <= 0) {
+                            fireworks.splice(i, 1);
+                            continue;
+                        }
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, f.alpha);
+                        ctx.fillStyle = f.color;
+                        ctx.beginPath();
+                        ctx.arc(f.x, f.y, 2.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+
+                    bdayAnimFrameId = requestAnimationFrame(renderFrame);
+                }
+
+                bdayAnimFrameId = requestAnimationFrame(renderFrame);
+            }
+
+            function stopBirthdayConfetti() {
+                if (bdayAnimFrameId !== null) {
+                    cancelAnimationFrame(bdayAnimFrameId);
+                    bdayAnimFrameId = null;
+                }
+            }
+
+            function startBirthdayCelebration() {
+                markDeviceBirthdayCelebrated();
+                if (birthdayPromptOverlay) {
+                    birthdayPromptOverlay.classList.add("hidden");
+                    birthdayPromptOverlay.classList.remove("flex");
+                }
+                if (birthdayCelebrationOverlay) {
+                    birthdayCelebrationOverlay.classList.remove("hidden");
+                    birthdayCelebrationOverlay.classList.add("flex");
+                }
+                playBirthdayMelody();
+                startBirthdayConfetti();
+            }
+
+            function closeBirthdayCelebration() {
+                markDeviceBirthdayCelebrated();
+                stopBirthdayConfetti();
+                if (birthdayCelebrationOverlay) {
+                    birthdayCelebrationOverlay.classList.add("hidden");
+                    birthdayCelebrationOverlay.classList.remove("flex");
+                }
+            }
+
+            function initBirthdayCelebrationOnEntry() {
+                if (hasDeviceCelebratedBirthday()) return;
+                if (birthdayPromptOverlay) {
+                    birthdayPromptOverlay.classList.remove("hidden");
+                    birthdayPromptOverlay.classList.add("flex");
+                }
+            }
+
+            startBirthdayCelebrationBtn?.addEventListener("click", startBirthdayCelebration);
+            closeBirthdayCelebrationBtn?.addEventListener("click", closeBirthdayCelebration);
+
+            // ==========================================
+            // NAVIGATION, AUTH & FIRESTORE VERIFICATION
+            // ==========================================
+            const loggedInControls = document.getElementById("loggedInControls");
+            const loggedInUserBadge = document.getElementById("loggedInUserBadge");
+            const logoutBtn = document.getElementById("logoutBtn");
+            const loginForm = document.getElementById("loginForm");
+            const usernameInput = document.getElementById("usernameInput");
+            const passwordInput = document.getElementById("passwordInput");
+            const loginError = document.getElementById("loginError");
+            const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+            function showLoginError(message) {
+                if (!loginError) return;
+                loginError.textContent = message;
+                loginError.classList.remove("hidden");
+            }
+
+            function hideLoginError() {
+                if (!loginError) return;
+                loginError.textContent = "";
+                loginError.classList.add("hidden");
+            }
+
             function switchView(targetKey) {
-                lockCategoryViewToToday(targetKey);
+                if (targetKey !== "login" && !isAuthenticated) return;
 
                 Object.entries(views).forEach(([key, el]) => {
                     if (!el) return;
@@ -3425,22 +3728,62 @@
                         });
                     } else {
                         el.classList.add("hidden", "opacity-0", "translate-y-4");
-                        el.classList.remove("flex");
+                        if (key !== "login") {
+                            el.classList.remove("flex");
+                        }
                     }
                 });
 
-                if (targetKey === "login") {
-                    loggedInControls?.classList.add("hidden");
-                    loggedInControls?.classList.remove("flex");
-                } else {
-                    loggedInControls?.classList.remove("hidden");
-                    loggedInControls?.classList.add("flex");
+                if (loggedInControls) {
+                    if (targetKey === "login") {
+                        loggedInControls.classList.add("hidden");
+                        loggedInControls.classList.remove("flex");
+                    } else {
+                        loggedInControls.classList.remove("hidden");
+                        loggedInControls.classList.add("flex");
+                    }
                 }
             }
 
+            function resetToLoginScreen() {
+                isAuthenticated = false;
+                explicitSubmitAttempted = false;
+                closeFullScreenClock();
+                closeCountdownTimer();
+                closeTreatyModal();
+                hideLoginError();
+
+                if (usernameInput) {
+                    usernameInput.value = "";
+                    usernameInput.setAttribute("readonly", "readonly");
+                }
+                if (passwordInput) {
+                    passwordInput.value = "";
+                    passwordInput.setAttribute("readonly", "readonly");
+                }
+
+                treatyAgreed = false;
+                updateTreatyCheckboxUI();
+                switchView("login");
+            }
+
+            // Unlock readonly inputs on user interaction (blocks silent browser autofill)
+            [usernameInput, passwordInput].forEach((inputEl) => {
+                if (!inputEl) return;
+                const unlockInput = () => inputEl.removeAttribute("readonly");
+                inputEl.addEventListener("focus", unlockInput);
+                inputEl.addEventListener("mousedown", unlockInput);
+                inputEl.addEventListener("touchstart", unlockInput, { passive: true });
+                inputEl.addEventListener("input", hideLoginError);
+            });
+
+            loginSubmitBtn?.addEventListener("click", () => {
+                explicitSubmitAttempted = true;
+            });
+
+            // Category Deck Buttons -> Sub-Views
             document.querySelectorAll(".category-btn").forEach((btn) => {
                 btn.addEventListener("click", () => {
-                    if (!isAuthenticated) return;
                     const category = btn.getAttribute("data-category");
                     if (category && views[category]) {
                         switchView(category);
@@ -3448,6 +3791,7 @@
                 });
             });
 
+            // Back Buttons -> Main Dashboard
             [
                 "backToDashboardBtn",
                 "backFromHwBtn",
@@ -3458,124 +3802,79 @@
                 "backFromTimerHubBtn"
             ].forEach((btnId) => {
                 document.getElementById(btnId)?.addEventListener("click", () => {
-                    if (isAuthenticated) switchView("dashboard");
+                    switchView("dashboard");
                 });
             });
 
-            // ==========================================
-            // LOGIN & CLOUD FIRESTORE AUTHENTICATION
-            // ==========================================
-            const loginForm = document.getElementById("loginForm");
-            const usernameInput = document.getElementById("usernameInput");
-            const passwordInput = document.getElementById("passwordInput");
-            const loginError = document.getElementById("loginError");
-            const loginSubmitBtn = document.getElementById("loginSubmitBtn");
-
-            // Unlock readonly inputs only on explicit human interaction
-            [usernameInput, passwordInput].forEach((input) => {
-                if (!input) return;
-                const unlock = () => {
-                    if (input.hasAttribute("readonly")) {
-                        input.removeAttribute("readonly");
+            // Logout Handler
+            logoutBtn?.addEventListener("click", async () => {
+                try {
+                    if (firebaseAuth && firebaseAuth.currentUser) {
+                        await signOut(firebaseAuth);
                     }
-                };
-                input.addEventListener("pointerdown", unlock);
-                input.addEventListener("focus", unlock);
-                input.addEventListener("keydown", unlock);
+                } catch (err) {
+                    console.warn("Sign out warning:", err);
+                }
+                resetToLoginScreen();
             });
 
-            function showLoginError(msg) {
-                if (!loginError) return;
-                loginError.textContent = msg;
-                loginError.classList.remove("hidden");
+            // Firestore Credential Verification
+            async function ensureFirebaseAuth() {
+                if (!firebaseAuth || firebaseAuth.currentUser) return;
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    await signInWithCustomToken(firebaseAuth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(firebaseAuth);
+                }
             }
 
-            function hideLoginError() {
-                if (!loginError) return;
-                loginError.textContent = "";
-                loginError.classList.add("hidden");
+            function matchesAccountRecord(docId, data, username, password) {
+                if (!data || typeof data !== "object") return false;
+                const storedUser = String(data.username ?? data.user ?? data.name ?? data.account ?? docId ?? "").trim();
+                const storedPass = String(data.password ?? data.pass ?? data.pwd ?? "");
+                return storedUser === username && storedPass === password;
             }
-
-            function resetToLoginScreen() {
-                isAuthenticated = false;
-                explicitSubmitAttempted = false;
-                treatyAgreed = false;
-                updateTreatyCheckboxUI();
-                closeTreatyModal();
-                closeFullScreenClock();
-                closeCountdownTimer();
-                if (usernameInput) {
-                    usernameInput.value = "";
-                    usernameInput.setAttribute("readonly", "readonly");
-                }
-                if (passwordInput) {
-                    passwordInput.value = "";
-                    passwordInput.setAttribute("readonly", "readonly");
-                }
-                hideLoginError();
-                if (firebaseAuth) {
-                    signOut(firebaseAuth).catch(() => {});
-                }
-                switchView("login");
-            }
-
-            logoutBtn?.addEventListener("click", resetToLoginScreen);
-
-            loginSubmitBtn?.addEventListener("pointerdown", () => {
-                explicitSubmitAttempted = true;
-            });
-            loginSubmitBtn?.addEventListener("keydown", (e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                    explicitSubmitAttempted = true;
-                }
-            });
-            [usernameInput, passwordInput].forEach((inp) => {
-                inp?.addEventListener("keydown", (e) => {
-                    if (e.key === "Enter") {
-                        explicitSubmitAttempted = true;
-                    }
-                });
-            });
 
             async function verifyAccountWithFirestore(username, password) {
-                if (!firebaseAuth || !firebaseDb) {
-                    throw new Error("SERVER_NOT_READY");
+                if (!firebaseDb) {
+                    throw new Error("Firestore is not initialized.");
+                }
+                await ensureFirebaseAuth();
+
+                const candidatePaths = [
+                    ["accounts"],
+                    ["users"],
+                    ["Accounts"],
+                    ["Users"],
+                    ["artifacts", appId, "public", "data", "accounts"],
+                    ["artifacts", appId, "public", "data", "users"]
+                ];
+
+                let lastError = null;
+                let anyQuerySucceeded = false;
+
+                for (const segments of candidatePaths) {
+                    try {
+                        const directSnap = await getDoc(doc(firebaseDb, ...segments, username));
+                        anyQuerySucceeded = true;
+                        if (directSnap.exists() && matchesAccountRecord(directSnap.id, directSnap.data(), username, password)) {
+                            return true;
+                        }
+
+                        const colSnap = await getDocs(collection(firebaseDb, ...segments));
+                        anyQuerySucceeded = true;
+                        for (const snap of colSnap.docs) {
+                            if (matchesAccountRecord(snap.id, snap.data(), username, password)) {
+                                return true;
+                            }
+                        }
+                    } catch (err) {
+                        lastError = err;
+                    }
                 }
 
-                if (!firebaseAuth.currentUser) {
-                    if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
-                        await signInWithCustomToken(firebaseAuth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(firebaseAuth);
-                    }
-                }
-
-                // 1. Check artifacts/{appId}/public/data/accounts collection
-                const accountsColRef = collection(firebaseDb, "artifacts", appId, "public", "data", "accounts");
-                const accountsSnap = await getDocs(accountsColRef);
-                let matched = false;
-
-                accountsSnap.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (!data) return;
-                    if (String(data.username || "").trim() === username && String(data.password || "") === password) {
-                        matched = true;
-                    }
-                    if (Object.prototype.hasOwnProperty.call(data, username) && String(data[username]) === password) {
-                        matched = true;
-                    }
-                });
-
-                if (matched) return true;
-
-                // 2. Fallback check on artifacts/{appId} document directly
-                const rootAppDocRef = doc(firebaseDb, "artifacts", appId);
-                const rootAppSnap = await getDoc(rootAppDocRef);
-                if (rootAppSnap.exists()) {
-                    const rootData = rootAppSnap.data();
-                    if (rootData && Object.prototype.hasOwnProperty.call(rootData, username) && String(rootData[username]) === password) {
-                        return true;
-                    }
+                if (!anyQuerySucceeded && lastError) {
+                    throw lastError;
                 }
 
                 return false;
@@ -3642,6 +3941,7 @@
             // Initialize default language & start on Login View
             applyLanguage("zh");
             resetToLoginScreen();
+            initBirthdayCelebrationOnEntry();
         }
 
         // 4. Screen Size Detection & Full-Viewport Stretch Sync
