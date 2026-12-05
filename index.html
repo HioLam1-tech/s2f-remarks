@@ -10,7 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Three.js for 3D Vertical Orbital & Starfield Background -->
+    <!-- Three.js for 3D Vertical Orbital Background -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script>
         tailwind.config = {
@@ -62,18 +62,23 @@
             background: rgba(245, 158, 11, 0.6);
         }
 
-        /* Gentle float animation for Birthday Celebration card elements */
-        @keyframes bdayFloat {
-            0%, 100% { transform: translateY(0px) rotate(-2deg); }
-            50% { transform: translateY(-10px) rotate(2deg); }
+        /* Static non-moving stars for pitch-black full screen clock & timer */
+        .static-starfield {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
         }
-        .bday-float {
-            animation: bdayFloat 3.4s ease-in-out infinite;
+        .static-star {
+            position: absolute;
+            border-radius: 9999px;
+            background-color: #ffffff;
         }
     </style>
 </head>
 <body class="min-h-screen w-full bg-[#090402] text-amber-50 selection:bg-amber-500/30 selection:text-amber-100 relative overflow-x-hidden">
-    <!-- 3D Three.js Vertical Orbital & Starfield Canvas -->
+    <!-- 3D Three.js Vertical Orbital Canvas -->
     <canvas id="solarCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
 
     <!-- Warm Radial Ambient Overlay -->
@@ -90,22 +95,20 @@
                 <span id="schoolStatusDot" class="w-2.5 h-2.5 rounded-full bg-zinc-400 shrink-0 transition-all duration-300"></span>
                 <span id="schoolStatusText" class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100">放學時段</span>
                 <span class="text-amber-500/35 select-none">|</span>
-                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月04日</span>
+                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月05日</span>
                 <span class="text-amber-500/35 select-none">|</span>
                 <span id="macauClockText" class="font-mono text-xs sm:text-sm font-semibold text-amber-300 tabular-nums">08:00:00</span>
             </div>
 
-            <!-- Right: User Badge, Logout, Language Switcher -->
-            <div id="dashboardUserControls" class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
-                <!-- Logged-in Only Controls (Hidden on Login View) -->
-                <div id="loggedInControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
-                    <!-- Logged-in Username Pill -->
+            <!-- Right: User Controls (Post-Login) + Persistent Language Switcher -->
+            <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
+                <div id="dashboardUserControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
                     <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 text-xs sm:text-sm text-amber-200">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                         <span id="loggedInUserBadge" class="font-mono font-medium">School_whiteboard</span>
                     </div>
 
-                    <!-- Logout Button -->
                     <button
                         type="button"
                         id="logoutBtn"
@@ -116,7 +119,7 @@
                     </button>
                 </div>
 
-                <!-- Bilingual Switcher (中 / EN - Available on Login & All Views) -->
+                <!-- Bilingual Switcher (中 / EN) - Available on Login & Dashboard -->
                 <div class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 p-0.5">
                     <button
                         type="button"
@@ -146,10 +149,10 @@
             <section id="loginView" class="w-full max-w-md mx-auto my-auto py-6 transition-all duration-500 ease-out">
                 <div class="rounded-3xl bg-[#160904]/85 backdrop-blur-2xl border border-amber-500/35 p-6 sm:p-8 shadow-[0_0_50px_rgba(245,158,11,0.16)]">
                     <div class="flex items-center justify-between text-xs font-mono tracking-widest text-amber-400/85 mb-2">
-                        <span data-i18n="systemAccessLabel">系統存取</span>
+                        <span data-i18n="loginSystemAccess">系統存取</span>
                         <span>SOLAR-OS // S2F</span>
                     </div>
-                    <h1 data-i18n="loginHeading" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-50 mb-6">
+                    <h1 data-i18n="loginTitle" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-amber-50 mb-6">
                         S2F 系統登入
                     </h1>
 
@@ -159,7 +162,7 @@
                         <input type="password" name="fakepasswordremembered" autocomplete="off" tabindex="-1" class="hidden" />
 
                         <div>
-                            <label for="usernameInput" data-i18n="usernameLabel" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
+                            <label for="usernameInput" data-i18n="loginUsernameLabel" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
                                 用戶名稱
                             </label>
                             <input
@@ -171,12 +174,13 @@
                                 autocapitalize="none"
                                 spellcheck="false"
                                 placeholder="請輸入用戶名稱"
+                                data-i18n-placeholder="loginUsernamePlaceholder"
                                 class="w-full rounded-2xl bg-[#0d0502]/90 border border-amber-500/35 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/25 px-4 py-3 text-sm sm:text-base text-amber-50 placeholder-amber-200/30 transition-all"
                             />
                         </div>
 
                         <div>
-                            <label for="passwordInput" data-i18n="passwordLabel" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
+                            <label for="passwordInput" data-i18n="loginPasswordLabel" class="block text-xs sm:text-sm font-semibold text-amber-200/90 mb-1.5">
                                 密碼
                             </label>
                             <input
@@ -186,6 +190,7 @@
                                 readonly
                                 autocomplete="new-password"
                                 placeholder="請輸入密碼"
+                                data-i18n-placeholder="loginPasswordPlaceholder"
                                 class="w-full rounded-2xl bg-[#0d0502]/90 border border-amber-500/35 focus:border-amber-400 focus:outline-none focus:ring-2 focus:ring-amber-400/25 px-4 py-3 text-sm sm:text-base text-amber-50 placeholder-amber-200/30 transition-all"
                             />
                         </div>
@@ -196,23 +201,29 @@
                                 type="button"
                                 id="treatyAgreeBtn"
                                 aria-pressed="false"
-                                class="w-full rounded-2xl bg-[#0d0502]/85 hover:bg-amber-500/10 border border-amber-500/35 hover:border-amber-400/60 px-4 py-3 flex items-center gap-3 text-left transition-all cursor-pointer"
+                                class="w-full rounded-2xl bg-[#0d0502]/85 hover:bg-amber-500/10 border border-amber-500/35 px-4 py-3 flex items-center gap-3 text-left transition-all cursor-pointer"
                             >
                                 <span
-                                    id="treatyAgreeBox"
+                                    id="treatyCheckIndicator"
                                     class="shrink-0 w-5 h-5 rounded-md border border-amber-400/60 bg-[#1a0b05] flex items-center justify-center transition-all"
                                 >
-                                    <svg id="treatyAgreeCheck" xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-stone-950 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                                    <svg
+                                        id="treatyCheckIcon"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                        class="h-3.5 w-3.5 text-stone-950 hidden"
+                                        viewBox="0 0 20 20"
+                                        fill="currentColor"
+                                    >
+                                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                                     </svg>
                                 </span>
-                                <span class="text-xs sm:text-sm text-amber-100/90 font-medium leading-snug">
+                                <span class="text-xs sm:text-sm font-medium text-amber-100 leading-snug">
                                     <span data-i18n="treatyAgreePrefix">我看完並同意此</span><span
                                         id="openTreatyLink"
                                         role="button"
                                         tabindex="0"
-                                        data-i18n="treatyWord"
-                                        class="text-amber-300 hover:text-amber-200 underline decoration-amber-400/80 underline-offset-4 font-bold mx-0.5 cursor-pointer"
+                                        data-i18n="treatyLinkWord"
+                                        class="underline decoration-amber-400 decoration-2 underline-offset-4 text-amber-300 hover:text-amber-200 font-bold px-0.5 cursor-pointer"
                                     >條約</span>
                                 </span>
                             </button>
@@ -227,7 +238,7 @@
                         <button
                             type="submit"
                             id="loginSubmitBtn"
-                            data-i18n="loginBtn"
+                            data-i18n="loginSubmitBtn"
                             class="w-full rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.99] text-stone-950 font-bold text-sm sm:text-base py-3.5 shadow-[0_0_28px_rgba(245,158,11,0.35)] transition-all cursor-pointer mt-2"
                         >
                             登入
@@ -448,10 +459,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedLeaveDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-04</h3>
+                                <h3 id="selectedLeaveDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-05</h3>
                             </div>
                             <span id="selectedLeaveCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
-                                4 位學生
+                                0 位學生
                             </span>
                         </div>
                         <div id="leaveStudentsContainer" class="flex-1 overflow-y-auto pr-1.5 space-y-2.5"></div>
@@ -530,7 +541,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedHwDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-04</h3>
+                                <h3 id="selectedHwDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-05</h3>
                             </div>
                             <span id="selectedHwCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 科功課
@@ -612,10 +623,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedScDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-04</h3>
+                                <h3 id="selectedScDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-05</h3>
                             </div>
                             <span id="selectedScCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
-                                1 項變動
+                                0 項變動
                             </span>
                         </div>
                         <div id="scItemsContainer" class="flex-1 overflow-y-auto pr-1.5 space-y-2.5"></div>
@@ -694,10 +705,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedTestDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-04</h3>
+                                <h3 id="selectedTestDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-05</h3>
                             </div>
                             <span id="selectedTestCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
-                                1 項測驗
+                                0 項測驗
                             </span>
                         </div>
                         <div id="testItemsContainer" class="flex-1 overflow-y-auto pr-1.5 space-y-2.5"></div>
@@ -777,10 +788,10 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedActDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-04</h3>
+                                <h3 id="selectedActDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-05</h3>
                             </div>
                             <span id="selectedActCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
-                                0 項活動
+                                1 項活動
                             </span>
                         </div>
                         <div id="actItemsContainer" class="flex-1 overflow-y-auto pr-1.5 space-y-2.5"></div>
@@ -788,7 +799,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec02" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-02 21:03</span>
+                    <span data-i18n="lastUpdatedDec05" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-05 08:01</span>
                 </div>
             </section>
 
@@ -819,7 +830,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-04 (五)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-05 (六)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -834,7 +845,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec02" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-02 21:03</span>
+                    <span data-i18n="lastUpdatedDec05" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-05 08:01</span>
                 </div>
             </section>
 
@@ -861,7 +872,7 @@
                     </div>
                 </div>
 
-                <!-- Two Selection Boxes: 1) Countdown Timer, 2) Full Screen Current Time -->
+                <!-- Two Selection Boxes: 1) Timer, 2) Full screen current time -->
                 <div class="flex-1 min-h-0 w-full flex items-stretch justify-center py-2">
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6 w-full h-full">
                         <!-- Box 1: Countdown Timer -->
@@ -914,17 +925,16 @@
 
         <!-- ========================================== -->
         <!-- FULL SCREEN CURRENT TIME OVERLAY VIEW      -->
-        <!-- Pure Black Background + Static Non-Moving Stars -->
         <!-- ========================================== -->
         <section id="fullScreenClockView" class="hidden fixed inset-0 z-40 bg-black flex-col items-center justify-center p-2 sm:p-4 select-none overflow-hidden">
-            <!-- Static Non-Moving Starfield Backdrop -->
-            <div class="static-starfield fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+            <!-- Static Non-Moving Starfield Background -->
+            <div id="fsClockStars" class="static-starfield"></div>
 
             <!-- Top Right Exit Full Screen Button -->
             <button
                 type="button"
                 id="exitFullScreenClockBtn"
-                class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 hover:bg-amber-500/25 border border-amber-500/40 hover:border-amber-400 px-4 py-2 text-xs sm:text-sm font-medium text-amber-200 hover:text-amber-50 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all cursor-pointer"
+                class="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/90 hover:bg-amber-500/25 border border-amber-500/40 hover:border-amber-400 px-4 py-2 text-xs sm:text-sm font-medium text-amber-200 hover:text-amber-50 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all cursor-pointer"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -951,15 +961,14 @@
 
         <!-- ========================================== -->
         <!-- COUNTDOWN TIMER OVERLAY VIEW               -->
-        <!-- Pure Black Background + Static Non-Moving Stars -->
         <!-- ========================================== -->
         <section id="countdownTimerView" class="hidden fixed inset-0 z-40 bg-black flex-col items-center justify-between p-4 sm:p-6 select-none overflow-y-auto">
-            <!-- Static Non-Moving Starfield Backdrop -->
-            <div class="static-starfield fixed inset-0 pointer-events-none z-0 overflow-hidden"></div>
+            <!-- Static Non-Moving Starfield Background -->
+            <div id="timerOverlayStars" class="static-starfield"></div>
 
             <!-- Top Bar: Badge + Exit Button -->
             <div class="relative z-10 w-full flex items-center justify-between gap-3">
-                <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 border border-amber-500/35 px-4 py-2">
+                <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/90 border border-amber-500/35 px-4 py-2">
                     <span id="timerStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                     <span data-i18n="timerBoxTitle" class="font-mono text-xs sm:text-sm font-bold tracking-wider text-amber-200">倒計時</span>
                 </div>
@@ -967,7 +976,7 @@
                 <button
                     type="button"
                     id="exitCountdownTimerBtn"
-                    class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 hover:bg-amber-500/25 border border-amber-500/40 hover:border-amber-400 px-4 py-2 text-xs sm:text-sm font-medium text-amber-200 hover:text-amber-50 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all cursor-pointer"
+                    class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/90 hover:bg-amber-500/25 border border-amber-500/40 hover:border-amber-400 px-4 py-2 text-xs sm:text-sm font-medium text-amber-200 hover:text-amber-50 shadow-[0_0_20px_rgba(245,158,11,0.18)] transition-all cursor-pointer"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -978,7 +987,7 @@
 
             <!-- Main Countdown Display & Controls -->
             <div class="relative z-10 w-full my-auto flex flex-col items-center justify-center text-center py-4 px-2">
-                <!-- Giant Countdown Digits (Responsive Single-Line Fit for MM:SS & HH:MM:SS) -->
+                <!-- Giant Countdown Digits -->
                 <div
                     id="timerDisplayText"
                     class="w-full whitespace-nowrap font-mono font-bold text-amber-50 leading-[0.95] tracking-tighter tabular-nums drop-shadow-[0_0_40px_rgba(245,158,11,0.32)] text-[min(14vw,28vh)] transition-colors duration-300"
@@ -1106,7 +1115,6 @@
                         請選擇結束計時，或延長倒數時間：
                     </p>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <!-- Option 1: Finish Timer -->
                         <button
                             type="button"
                             id="timerFinishBtn"
@@ -1115,7 +1123,6 @@
                         >
                             結束計時
                         </button>
-                        <!-- Option 2: Add 1min / 5min -->
                         <div class="grid grid-cols-2 gap-2.5">
                             <button
                                 type="button"
@@ -1138,7 +1145,7 @@
                 </div>
             </div>
 
-            <div class="relative z-10 h-4"></div>
+            <div class="h-4"></div>
         </section>
 
         <!-- ========================================== -->
@@ -1146,28 +1153,28 @@
         <!-- ========================================== -->
         <div
             id="treatyModal"
-            class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md items-center justify-center p-3 sm:p-5"
             role="dialog"
             aria-modal="true"
             aria-labelledby="treatyModalTitle"
+            class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md items-center justify-center p-3 sm:p-5"
         >
             <div class="w-full max-w-2xl max-h-[88dvh] rounded-3xl bg-[#160904]/95 border border-amber-500/45 shadow-[0_0_60px_rgba(245,158,11,0.22)] flex flex-col overflow-hidden">
                 <!-- Modal Header -->
-                <div class="shrink-0 px-5 sm:px-6 py-4 border-b border-amber-500/25 flex flex-wrap items-center justify-between gap-3">
+                <div class="shrink-0 px-5 sm:px-6 py-4 border-b border-amber-500/25 flex flex-wrap items-center justify-between gap-3 bg-[#1a0b05]/90">
                     <div>
-                        <span class="font-mono text-[11px] tracking-widest uppercase text-amber-400/80">S2F PORTAL // LEGAL</span>
+                        <span class="font-mono text-[11px] tracking-widest uppercase text-amber-400/80">LEGAL // S2F</span>
                         <h2 id="treatyModalTitle" class="text-lg sm:text-xl font-extrabold text-amber-50 mt-0.5">
                             網站資訊免責條約
                         </h2>
                     </div>
 
                     <div class="flex items-center gap-2.5">
-                        <!-- Single-Language Selector inside Treaty Modal (Chinese Only / English Only) -->
-                        <div class="inline-flex items-center rounded-full bg-[#0d0502] border border-amber-500/35 p-0.5">
+                        <!-- Single-Language Switcher Inside Treaty Modal -->
+                        <div class="inline-flex items-center rounded-full bg-[#0d0502]/90 border border-amber-500/35 p-0.5">
                             <button
                                 type="button"
                                 id="treatyLangZhBtn"
-                                class="rounded-full px-3 py-1 text-xs font-bold bg-amber-500 text-stone-950 transition-all cursor-pointer"
+                                class="rounded-full px-3 py-1 text-xs font-bold bg-amber-500 text-stone-950 shadow-[0_0_10px_rgba(245,158,11,0.4)] transition-all cursor-pointer"
                             >
                                 中
                             </button>
@@ -1184,126 +1191,35 @@
                             type="button"
                             id="closeTreatyTopBtn"
                             aria-label="Close"
-                            class="w-8 h-8 rounded-full bg-[#0d0502] hover:bg-amber-500/20 border border-amber-500/35 flex items-center justify-center text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
+                            class="w-8 h-8 rounded-full bg-[#0d0502]/85 hover:bg-amber-500/20 border border-amber-500/35 flex items-center justify-center text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
                         >
-                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
                     </div>
                 </div>
 
-                <!-- Scrollable Treaty Articles Body (Populated in Chinese-only or English-only) -->
-                <div id="treatyModalBody" class="flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-4 text-sm text-amber-100/90 leading-relaxed"></div>
+                <!-- Scrollable Treaty Body -->
+                <div id="treatyModalBody" class="flex-1 overflow-y-auto px-5 sm:px-6 py-5 space-y-4 text-sm leading-relaxed"></div>
 
                 <!-- Modal Footer -->
-                <div class="shrink-0 px-5 sm:px-6 py-4 border-t border-amber-500/25 flex flex-wrap items-center justify-end gap-2.5 bg-[#100602]/80">
+                <div class="shrink-0 px-5 sm:px-6 py-4 border-t border-amber-500/25 bg-[#1a0b05]/90 flex flex-wrap items-center justify-end gap-2.5">
                     <button
                         type="button"
                         id="closeTreatyFooterBtn"
-                        class="rounded-2xl bg-[#1a0b05] hover:bg-amber-500/15 border border-amber-500/35 px-5 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 transition-all cursor-pointer"
+                        class="rounded-2xl bg-[#0d0502]/85 hover:bg-amber-500/15 border border-amber-500/35 px-5 py-2.5 text-xs sm:text-sm font-semibold text-amber-200 hover:text-amber-50 transition-all cursor-pointer"
                     >
                         關閉
                     </button>
                     <button
                         type="button"
-                        id="agreeAndCloseTreatyBtn"
+                        id="acceptTreatyFooterBtn"
                         class="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-bold text-xs sm:text-sm px-5 py-2.5 shadow-[0_0_20px_rgba(245,158,11,0.3)] transition-all cursor-pointer"
                     >
                         我看完並同意
                     </button>
                 </div>
-            </div>
-        </div>
-
-        <!-- ========================================== -->
-        <!-- BIRTHDAY CELEBRATION PROMPT & FULL-SCREEN  -->
-        <!-- For 陳心喬 (20) — Repeatable + Skip Button -->
-        <!-- ========================================== -->
-        <!-- Step 1: Entry Prompt Overlay -->
-        <div
-            id="birthdayPromptOverlay"
-            class="hidden fixed inset-0 z-[60] bg-black/80 backdrop-blur-md items-center justify-center p-4"
-        >
-            <div class="w-full max-w-md rounded-3xl bg-[#1a0b05]/95 border border-amber-400/55 p-6 sm:p-8 text-center shadow-[0_0_65px_rgba(245,158,11,0.3)]">
-                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400/25 to-rose-500/25 border border-amber-400/50 text-4xl mb-4 bday-float">
-                    🎂
-                </div>
-                <div class="font-mono text-[11px] tracking-[0.22em] uppercase text-amber-300/90 mb-1.5">
-                    S2F BIRTHDAY SPECIAL
-                </div>
-                <h2 data-i18n="bdayPromptTitle" class="text-2xl sm:text-3xl font-extrabold text-amber-50 mb-2">
-                    陳心喬 (20) 生日快樂！
-                </h2>
-                <p data-i18n="bdayPromptDesc" class="text-xs sm:text-sm text-amber-200/80 mb-6 leading-relaxed">
-                    今天是陳心喬 (20) 的大日子！點擊下方按鈕開啟專屬生日慶祝，或跳過直接進入網站。
-                </p>
-
-                <div class="space-y-3">
-                    <button
-                        type="button"
-                        id="startBirthdayBtn"
-                        data-i18n="bdayStartBtn"
-                        class="w-full rounded-2xl bg-gradient-to-r from-amber-400 via-orange-400 to-rose-400 hover:from-amber-300 hover:via-orange-300 hover:to-rose-300 active:scale-[0.99] text-stone-950 font-extrabold text-sm sm:text-base py-3.5 shadow-[0_0_32px_rgba(245,158,11,0.45)] transition-all cursor-pointer"
-                    >
-                        開啟生日慶祝 🎉
-                    </button>
-                    <button
-                        type="button"
-                        id="skipBirthdayBtn"
-                        data-i18n="bdaySkipBtn"
-                        class="w-full rounded-2xl bg-[#120703]/90 hover:bg-amber-500/15 border border-amber-500/35 hover:border-amber-400/60 text-amber-200/85 hover:text-amber-50 font-semibold text-xs sm:text-sm py-3 transition-all cursor-pointer"
-                    >
-                        跳過慶祝
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Step 2: Full-Screen Interactive Birthday Celebration -->
-        <div
-            id="birthdayCelebrationOverlay"
-            class="hidden fixed inset-0 z-[70] bg-[#080306]/95 flex-col items-center justify-center p-4 overflow-hidden select-none"
-        >
-            <!-- Fireworks & Confetti Canvas -->
-            <canvas id="birthdayCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
-
-            <!-- Top-Right Exit Button -->
-            <button
-                type="button"
-                id="exitBirthdayTopBtn"
-                class="fixed top-4 right-4 sm:top-6 sm:right-6 z-20 inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 hover:bg-amber-500/25 border border-amber-400/50 px-4 py-2 text-xs sm:text-sm font-semibold text-amber-100 shadow-[0_0_24px_rgba(245,158,11,0.25)] transition-all cursor-pointer"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-                <span data-i18n="bdayExitBtn">關閉慶祝</span>
-            </button>
-
-            <!-- Center Celebration Card -->
-            <div class="relative z-10 w-full max-w-xl rounded-3xl bg-[#19090b]/80 backdrop-blur-xl border border-amber-400/55 p-7 sm:p-10 text-center shadow-[0_0_80px_rgba(245,158,11,0.3)]">
-                <div class="text-5xl sm:text-6xl mb-4 bday-float">🎂✨🎉</div>
-                <div class="inline-flex items-center gap-2 rounded-full bg-amber-500/20 border border-amber-400/50 px-4 py-1 font-mono text-xs font-bold tracking-[0.2em] text-amber-200 mb-3">
-                    HAPPY BIRTHDAY
-                </div>
-                <h2 class="text-3xl sm:text-5xl font-black tracking-tight bg-gradient-to-r from-amber-200 via-yellow-300 to-rose-300 bg-clip-text text-transparent mb-3">
-                    陳心喬 (20)
-                </h2>
-                <p data-i18n="bdayMainWish" class="text-base sm:text-lg font-bold text-amber-100 mb-2">
-                    祝你生日快樂，天天開心，學業進步，心想事成！
-                </p>
-                <p data-i18n="bdaySubWish" class="text-xs sm:text-sm text-amber-200/75 mb-7">
-                    來自 S2F 全體同學的祝福 🎈
-                </p>
-
-                <button
-                    type="button"
-                    id="exitBirthdayMainBtn"
-                    data-i18n="bdayExitBtn"
-                    class="rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-stone-950 font-extrabold text-sm sm:text-base px-8 py-3.5 shadow-[0_0_28px_rgba(245,158,11,0.4)] transition-all cursor-pointer"
-                >
-                    關閉慶祝
-                </button>
             </div>
         </div>
     </div>
@@ -1345,7 +1261,7 @@
 
         const appId = typeof __app_id !== "undefined" && __app_id ? __app_id : "default-app-id";
 
-        // 2. Three.js Vertical Thin-Line Orbital & Starfield Background
+        // 2. Three.js Vertical Thin-Line Orbital Background (No Planets)
         function initSolarCanvas() {
             const canvas = document.getElementById("solarCanvas");
             if (!canvas || typeof THREE === "undefined") return;
@@ -1366,7 +1282,8 @@
                 opacity: 0.28
             });
             const outerOrbitGroup = new THREE.Group();
-            outerOrbitGroup.add(new THREE.Mesh(outerGeo, outerMat));
+            const outerRing = new THREE.Mesh(outerGeo, outerMat);
+            outerOrbitGroup.add(outerRing);
             outerOrbitGroup.rotation.y = 0.22;
             scene.add(outerOrbitGroup);
 
@@ -1378,11 +1295,12 @@
                 opacity: 0.2
             });
             const innerOrbitGroup = new THREE.Group();
-            innerOrbitGroup.add(new THREE.Mesh(innerGeo, innerMat));
+            const innerRing = new THREE.Mesh(innerGeo, innerMat);
+            innerOrbitGroup.add(innerRing);
             innerOrbitGroup.rotation.y = -0.28;
             scene.add(innerOrbitGroup);
 
-            // Procedurally generate soft star & 4-point sparkle star textures
+            // Helper: Procedurally generate soft star & 4-point sparkle star textures
             function createStarTexture(isSparkle) {
                 const texCanvas = document.createElement("canvas");
                 texCanvas.width = 128;
@@ -1401,6 +1319,7 @@
                 if (isSparkle) {
                     ctx.save();
                     ctx.translate(c, c);
+
                     for (let r = 0; r < 2; r++) {
                         ctx.save();
                         ctx.rotate((r * Math.PI) / 2);
@@ -1417,6 +1336,7 @@
                         ctx.fill();
                         ctx.restore();
                     }
+
                     for (let r = 0; r < 2; r++) {
                         ctx.save();
                         ctx.rotate(Math.PI / 4 + (r * Math.PI) / 2);
@@ -1479,7 +1399,7 @@
             const particles = new THREE.Points(particleGeo, particleMat);
             scene.add(particles);
 
-            // Layer 2: Twinkling Sparkle Stars
+            // Layer 2: Multi-Group Twinkling 4-Point Sparkle Stars
             const twinkleLayers = [];
             const layerSpecs = [
                 { count: 24, size: 0.58, speed: 1.4, phase: 0.0, baseOpacity: 0.55 },
@@ -1586,37 +1506,42 @@
             animate(0);
         }
 
-        // 3. Static Non-Moving Starfield Generator for Pure-Black Overlays (Clock & Timer)
+        // 3. Static Non-Moving Starfield Generator for Full Screen Clock & Countdown Timer
         function populateStaticStarfields() {
-            const containers = document.querySelectorAll(".static-starfield");
-            if (!containers.length) return;
+            const containers = [
+                document.getElementById("fsClockStars"),
+                document.getElementById("timerOverlayStars")
+            ];
+            const starColors = ["#ffffff", "#fffbeb", "#fef3c7", "#fde68a", "#e0f2fe"];
 
-            // Deterministic pseudo-random stars so they never move or flicker
-            let seed = 4219;
-            function nextRand() {
-                seed = (seed * 16807) % 2147483647;
-                return (seed - 1) / 2147483646;
-            }
+            containers.forEach((container) => {
+                if (!container) return;
+                container.innerHTML = "";
+                const frag = document.createDocumentFragment();
+                const starCount = 135;
 
-            const starCircles = [];
-            for (let i = 0; i < 150; i++) {
-                const x = (nextRand() * 100).toFixed(2);
-                const y = (nextRand() * 100).toFixed(2);
-                const r = (0.45 + nextRand() * 1.15).toFixed(2);
-                const opacity = (0.28 + nextRand() * 0.7).toFixed(2);
-                const pick = nextRand();
-                const fill = pick > 0.75 ? "#fde68a" : pick > 0.45 ? "#fffbeb" : "#e2e8f0";
-                starCircles.push(`<circle cx="${x}%" cy="${y}%" r="${r}" fill="${fill}" opacity="${opacity}" />`);
-            }
+                for (let i = 0; i < starCount; i++) {
+                    const star = document.createElement("span");
+                    star.className = "static-star";
+                    const size = Math.random() < 0.16 ? 2.4 : Math.random() < 0.48 ? 1.6 : 1;
+                    const left = (Math.random() * 100).toFixed(2);
+                    const top = (Math.random() * 100).toFixed(2);
+                    const opacity = (0.28 + Math.random() * 0.65).toFixed(2);
+                    const color = starColors[Math.floor(Math.random() * starColors.length)];
 
-            const svgMarkup = `
-                <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                    ${starCircles.join("")}
-                </svg>
-            `;
+                    star.style.width = `${size}px`;
+                    star.style.height = `${size}px`;
+                    star.style.left = `${left}%`;
+                    star.style.top = `${top}%`;
+                    star.style.opacity = opacity;
+                    star.style.backgroundColor = color;
+                    if (size >= 2.4) {
+                        star.style.boxShadow = `0 0 6px ${color}`;
+                    }
+                    frag.appendChild(star);
+                }
 
-            containers.forEach((el) => {
-                el.innerHTML = svgMarkup;
+                container.appendChild(frag);
             });
         }
 
@@ -1624,31 +1549,36 @@
         function initPortal() {
             let currentLang = "zh";
             let treatyViewLang = "zh";
+            let hasAgreedToTreaty = false;
             let isAuthenticated = false;
             let explicitSubmitAttempted = false;
-            let hasAgreedToTreaty = false;
+
+            const MIN_CAL_YEAR = 2026;
+            const MIN_CAL_MONTH = 12;
 
             const translations = {
                 zh: {
-                    systemAccessLabel: "系統存取",
-                    loginHeading: "S2F 系統登入",
-                    usernameLabel: "用戶名稱",
-                    passwordLabel: "密碼",
-                    usernamePlaceholder: "請輸入用戶名稱",
-                    passwordPlaceholder: "請輸入密碼",
-                    treatyAgreePrefix: "我看完並同意此",
-                    treatyWord: "條約",
-                    loginBtn: "登入",
-                    verifyingBtn: "驗證中...",
-                    errMissingFields: "請輸入用戶名稱及密碼。",
-                    errMustAgreeTreaty: "請先閱讀並勾選同意此條約後再登入。",
-                    errInvalidCredentials: "用戶名稱或密碼錯誤，請重試。",
-                    errServerConnect: "系統伺服器連線失敗，請檢查 Firebase 設定或稍後再試。",
                     statusInClass: "上課中",
                     statusRecess: "小息",
                     statusLunch: "午飯",
                     statusAfterSchool: "放學時段",
                     logoutBtn: "登出",
+                    loginSystemAccess: "系統存取",
+                    loginTitle: "S2F 系統登入",
+                    loginUsernameLabel: "用戶名稱",
+                    loginUsernamePlaceholder: "請輸入用戶名稱",
+                    loginPasswordLabel: "密碼",
+                    loginPasswordPlaceholder: "請輸入密碼",
+                    loginSubmitBtn: "登入",
+                    loginVerifyingBtn: "驗證中...",
+                    loginErrEmpty: "請輸入用戶名稱及密碼。",
+                    loginErrTreaty: "請先閱讀並同意網站資訊免責條約。",
+                    loginErrInvalid: "用戶名稱或密碼錯誤，請重試。",
+                    loginErrServer: "系統伺服器連線失敗，請檢查 Firebase 設定或稍後再試。",
+                    treatyAgreePrefix: "我看完並同意此",
+                    treatyLinkWord: "條約",
+                    treatyCloseBtn: "關閉",
+                    treatyAcceptBtn: "我看完並同意",
                     noticeAccuracy: "本網站的備註內容未必完全準確，請向老師查詢以獲取最準確的資訊。",
                     noticeWellbeing: "如果你感到難過或情緒低落，請尋求協助！",
                     cat1: "公假名單",
@@ -1695,41 +1625,37 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026-12-04 (五)",
+                    dutyDateTitle: "2026-12-05 (六)",
                     dutySpecialTitle: "特別提醒",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 6天",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 5天",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                     lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                     lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
-                    bdayPromptTitle: "陳心喬 (20) 生日快樂！",
-                    bdayPromptDesc: "今天是陳心喬 (20) 的大日子！點擊下方按鈕開啟專屬生日慶祝，或跳過直接進入網站。",
-                    bdayStartBtn: "開啟生日慶祝 🎉",
-                    bdaySkipBtn: "跳過慶祝",
-                    bdayMainWish: "祝你生日快樂，天天開心，學業進步，心想事成！",
-                    bdaySubWish: "來自 S2F 全體同學的祝福 🎈",
-                    bdayExitBtn: "關閉慶祝",
+                    lastUpdatedDec05: "最後更新時間: 2026-12-05 08:01",
                     weekdays: ["日", "一", "二", "三", "四", "五", "六"]
                 },
                 en: {
-                    systemAccessLabel: "SYSTEM ACCESS",
-                    loginHeading: "S2F Portal Login",
-                    usernameLabel: "Username",
-                    passwordLabel: "Password",
-                    usernamePlaceholder: "Enter username",
-                    passwordPlaceholder: "Enter password",
-                    treatyAgreePrefix: "I have read and agree to this ",
-                    treatyWord: "Treaty",
-                    loginBtn: "Sign In",
-                    verifyingBtn: "Verifying...",
-                    errMissingFields: "Please enter both your username and password.",
-                    errMustAgreeTreaty: "Please read and agree to the Treaty before signing in.",
-                    errInvalidCredentials: "Incorrect username or password. Please try again.",
-                    errServerConnect: "Failed to connect to the server. Please check Firebase settings or try again later.",
                     statusInClass: "In Class",
                     statusRecess: "Recess",
                     statusLunch: "Lunch Break",
                     statusAfterSchool: "After School",
                     logoutBtn: "Logout",
+                    loginSystemAccess: "SYSTEM ACCESS",
+                    loginTitle: "S2F Portal Login",
+                    loginUsernameLabel: "Username",
+                    loginUsernamePlaceholder: "Enter username",
+                    loginPasswordLabel: "Password",
+                    loginPasswordPlaceholder: "Enter password",
+                    loginSubmitBtn: "Sign In",
+                    loginVerifyingBtn: "Verifying...",
+                    loginErrEmpty: "Please enter both username and password.",
+                    loginErrTreaty: "Please read and agree to the Website Information Disclaimer Treaty first.",
+                    loginErrInvalid: "Incorrect username or password. Please try again.",
+                    loginErrServer: "Failed to connect to the server. Please check Firebase configuration or try again later.",
+                    treatyAgreePrefix: "I have read and agree to this ",
+                    treatyLinkWord: "Treaty",
+                    treatyCloseBtn: "Close",
+                    treatyAcceptBtn: "I Have Read & Agree",
                     noticeAccuracy: "This website's remarks might not be accurate, please ask the teacher for the most accurate information",
                     noticeWellbeing: "If you feel sad or feeling down, please find help!",
                     cat1: "Official Leave List",
@@ -1776,32 +1702,26 @@
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-12-04 (Fri)",
+                    dutyDateTitle: "2026-12-05 (Sat)",
                     dutySpecialTitle: "Special Reminder",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 6天 (6 Days)",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 5天 (5 Days)",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                     lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                     lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
-                    bdayPromptTitle: "Happy Birthday, 陳心喬 (20)!",
-                    bdayPromptDesc: "It's 陳心喬 (20)'s special day! Click below to start the birthday celebration, or skip directly to the portal.",
-                    bdayStartBtn: "Start Birthday Celebration 🎉",
-                    bdaySkipBtn: "Skip Celebration",
-                    bdayMainWish: "Wishing you a wonderful birthday filled with joy, success, and everything you wish for!",
-                    bdaySubWish: "Best wishes from everyone in S2F 🎈",
-                    bdayExitBtn: "Exit Celebration",
+                    lastUpdatedDec05: "Last Updated: 2026-12-05 08:01",
                     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
                 }
             };
 
             // ==========================================
-            // WEBSITE INFORMATION DISCLAIMER TREATY DATA
+            // TREATY CONTENT (SINGLE-LANGUAGE TOGGLEABLE)
             // ==========================================
             const treatyContent = {
                 zh: {
                     title: "網站資訊免責條約",
                     closeBtn: "關閉",
-                    agreeBtn: "我看完並同意",
-                    articles: [
+                    acceptBtn: "我看完並同意",
+                    sections: [
                         {
                             heading: "前言",
                             body: "本條約訂立網站訪客使用本網站資訊之條款。一經瀏覽本網站，即視為同意下列各條。"
@@ -1835,8 +1755,8 @@
                 en: {
                     title: "Website Information Disclaimer Treaty",
                     closeBtn: "Close",
-                    agreeBtn: "I Have Read & Agree",
-                    articles: [
+                    acceptBtn: "I Have Read & Agree",
+                    sections: [
                         {
                             heading: "Preamble",
                             body: "This treaty establishes the terms under which visitors may use the information on this website. By accessing this website, you agree to the following articles."
@@ -1870,7 +1790,7 @@
             };
 
             // ==========================================
-            // PORTAL DATA (01 - 06) — DECEMBER 2026 ONWARDS
+            // PORTAL DATA (01 - 06, DECEMBER ONWARDS)
             // ==========================================
 
             // 01. 公假名單
@@ -2077,6 +1997,14 @@
                         details: []
                     }
                 ],
+                "2026-12-05": [
+                    {
+                        time: "12:00",
+                        title: "公布成績表",
+                        isHoliday: false,
+                        details: []
+                    }
+                ],
                 "2026-12-08": [
                     {
                         time: "13:00 ~ 17:00",
@@ -2175,25 +2103,25 @@
                 {
                     roleZh: "總控台",
                     roleEn: "Main Console",
-                    student: "劉承之 (33)",
-                    note: ""
-                },
-                {
-                    roleZh: "擦黑板",
-                    roleEn: "Cleaning Blackboard",
-                    student: "鄧正謙 (36)",
-                    note: "原由許思然 (19)做, 但因公假, 同時劉芷琪 (34), 蔡智晴(35)公假 先由鄧正謙 (36)做"
+                    student: "劉芷琪 (34)",
+                    note: "原由蔡智晴 (35)做, 但因公假, 先由劉芷琪 (34)做"
                 },
                 {
                     roleZh: "倒垃圾",
                     roleEn: "Taking Out Trash",
-                    student: "劉正揚 (32)",
+                    student: "鍾艾縼 (37)",
+                    note: "原由許思然 (19)做, 但因公假, 先由鍾艾縼 (37)做"
+                },
+                {
+                    roleZh: "倒垃圾",
+                    roleEn: "Taking Out Trash",
+                    student: "鍾承宇 (38)",
                     note: ""
                 }
             ];
 
             // ==========================================
-            // LIVE MACAU CLOCK & SCHOOL STATUS LIGHT
+            // LIVE MACAU CLOCK & EXACT STATUS LIGHT RULES
             // ==========================================
             const schoolStatusDot = document.getElementById("schoolStatusDot");
             const schoolStatusText = document.getElementById("schoolStatusText");
@@ -2211,7 +2139,7 @@
                     const hour = macauNow.getUTCHours();
                     const minute = macauNow.getUTCMinutes();
                     const second = macauNow.getUTCSeconds();
-                    const dayOfWeek = macauNow.getUTCDay();
+                    const dayOfWeek = macauNow.getUTCDay(); // 0 = Sun, 1..5 = Mon..Fri, 6 = Sat
 
                     const formattedTime = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
                     const dayNamesZh = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
@@ -2223,8 +2151,12 @@
                                 ? `${year}年${month}月${day}日`
                                 : `${year}-${month}-${day}`;
                     }
-                    if (macauClockText) macauClockText.textContent = formattedTime;
-                    if (fsClockTime) fsClockTime.textContent = formattedTime;
+                    if (macauClockText) {
+                        macauClockText.textContent = formattedTime;
+                    }
+                    if (fsClockTime) {
+                        fsClockTime.textContent = formattedTime;
+                    }
                     if (fsClockDay) {
                         fsClockDay.textContent =
                             currentLang === "zh"
@@ -2234,42 +2166,60 @@
 
                     const totalMins = hour * 60 + minute;
 
-                    let statusKey = "statusInClass";
-                    let dotClasses = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0 transition-all duration-300";
+                    const GREY_DOT = "w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0 transition-all duration-300";
+                    const RED_DOT = "w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] shrink-0 transition-all duration-300";
+                    const YELLOW_DOT = "w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] shrink-0 transition-all duration-300";
+                    const GREEN_DOT = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0 transition-all duration-300";
 
-                    const isRecessMonToSat =
-                        (totalMins >= 8 * 60 + 45 && totalMins < 9 * 60) ||
-                        (totalMins >= 9 * 60 + 40 && totalMins < 9 * 60 + 50) ||
-                        (totalMins >= 10 * 60 + 30 && totalMins < 10 * 60 + 40) ||
-                        (totalMins >= 11 * 60 + 20 && totalMins < 11 * 60 + 35);
+                    const isMorningRecess =
+                        (totalMins >= 8 * 60 + 45 && totalMins < 9 * 60) ||        // 08:45 ~ 09:00
+                        (totalMins >= 9 * 60 + 40 && totalMins < 9 * 60 + 50) ||   // 09:40 ~ 09:50
+                        (totalMins >= 10 * 60 + 30 && totalMins < 10 * 60 + 40) || // 10:30 ~ 10:40
+                        (totalMins >= 11 * 60 + 20 && totalMins < 11 * 60 + 35);   // 11:20 ~ 11:35
+
+                    const isAfternoonRecess =
+                        totalMins >= 14 * 60 + 55 && totalMins < 15 * 60 + 5;      // 14:55 ~ 15:05
+
+                    let statusKey = "statusAfterSchool";
+                    let dotClasses = GREY_DOT;
 
                     if (dayOfWeek === 0) {
+                        // Sundays: 00:00 ~ 23:59 Grey
                         statusKey = "statusAfterSchool";
-                        dotClasses = "w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0 transition-all duration-300";
+                        dotClasses = GREY_DOT;
                     } else if (dayOfWeek === 6) {
+                        // Saturdays
                         if (totalMins >= 12 * 60 + 15) {
+                            // 12:15 ~ 23:59 Grey
                             statusKey = "statusAfterSchool";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0 transition-all duration-300";
-                        } else if (isRecessMonToSat) {
+                            dotClasses = GREY_DOT;
+                        } else if (isMorningRecess) {
+                            // 08:45~09:00, 09:40~09:50, 10:30~10:40, 11:20~11:35 Yellow
                             statusKey = "statusRecess";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] shrink-0 transition-all duration-300";
+                            dotClasses = YELLOW_DOT;
                         } else {
+                            // 00:00~08:45, 09:00~09:40, 09:50~10:30, 10:40~11:20, 11:35~12:15 Green
                             statusKey = "statusInClass";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0 transition-all duration-300";
+                            dotClasses = GREEN_DOT;
                         }
                     } else {
+                        // Mondays to Fridays (1..5)
                         if (totalMins < 8 * 60 + 5 || totalMins >= 15 * 60 + 45) {
+                            // 00:00 ~ 08:05 & 15:45 ~ 23:59 Grey
                             statusKey = "statusAfterSchool";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-zinc-400 shadow-[0_0_8px_rgba(161,161,170,0.65)] shrink-0 transition-all duration-300";
+                            dotClasses = GREY_DOT;
                         } else if (totalMins >= 12 * 60 + 15 && totalMins < 14 * 60 + 15) {
+                            // 12:15 ~ 14:15 Red
                             statusKey = "statusLunch";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_#f43f5e] shrink-0 transition-all duration-300";
-                        } else if (isRecessMonToSat || (totalMins >= 14 * 60 + 55 && totalMins < 15 * 60 + 5)) {
+                            dotClasses = RED_DOT;
+                        } else if (isMorningRecess || isAfternoonRecess) {
+                            // Morning recesses & 14:55 ~ 15:05 Yellow
                             statusKey = "statusRecess";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] shrink-0 transition-all duration-300";
+                            dotClasses = YELLOW_DOT;
                         } else {
+                            // 08:05~08:45, 09:00~09:40, 09:50~10:30, 10:40~11:20, 11:35~12:15, 14:15~14:55, 15:05~15:45 Green
                             statusKey = "statusInClass";
-                            dotClasses = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0 transition-all duration-300";
+                            dotClasses = GREEN_DOT;
                         }
                     }
 
@@ -2284,15 +2234,8 @@
             setInterval(updateMacauTimeAndStatus, 1000);
 
             // ==========================================
-            // SHARED CALENDAR HELPER (MIN MONTH: 2026-12)
+            // SHARED CALENDAR HELPERS (DEC 2026 ONWARDS)
             // ==========================================
-            const MIN_CAL_YEAR = 2026;
-            const MIN_CAL_MONTH = 12;
-
-            function isAtMinMonth(year, month) {
-                return year < MIN_CAL_YEAR || (year === MIN_CAL_YEAR && month <= MIN_CAL_MONTH);
-            }
-
             function getMacauTodayStr() {
                 const macauNow = new Date(Date.now() + 8 * 60 * 60 * 1000);
                 const y = macauNow.getUTCFullYear();
@@ -2302,12 +2245,16 @@
             }
 
             function getClampedTodayParts() {
-                const rawStr = getMacauTodayStr();
-                const [rawYear, rawMonth] = rawStr.split("-").map(Number);
-                if (rawYear < MIN_CAL_YEAR || (rawYear === MIN_CAL_YEAR && rawMonth < MIN_CAL_MONTH)) {
+                const dateStr = getMacauTodayStr();
+                const [year, month] = dateStr.split("-").map(Number);
+                if (year < MIN_CAL_YEAR || (year === MIN_CAL_YEAR && month < MIN_CAL_MONTH)) {
                     return { year: MIN_CAL_YEAR, month: MIN_CAL_MONTH, dateStr: "2026-12-01" };
                 }
-                return { year: rawYear, month: rawMonth, dateStr: rawStr };
+                return { year, month, dateStr };
+            }
+
+            function isAtOrBeforeMinMonth(year, month) {
+                return year < MIN_CAL_YEAR || (year === MIN_CAL_YEAR && month <= MIN_CAL_MONTH);
             }
 
             function buildCalendar({ year, month, selectedDate, dataMap, gridEl, titleEl, weekdayEl, quickMonthsEl, prevBtnEl, onSelect, onQuickMonth }) {
@@ -2322,10 +2269,11 @@
                 }
 
                 if (prevBtnEl) {
-                    const locked = isAtMinMonth(year, month);
+                    const locked = isAtOrBeforeMinMonth(year, month);
                     prevBtnEl.disabled = locked;
                     prevBtnEl.classList.toggle("opacity-30", locked);
-                    prevBtnEl.classList.toggle("pointer-events-none", locked);
+                    prevBtnEl.classList.toggle("cursor-not-allowed", locked);
+                    prevBtnEl.classList.toggle("cursor-pointer", !locked);
                 }
 
                 if (quickMonthsEl) {
@@ -2345,7 +2293,9 @@
                 }
 
                 if (weekdayEl) {
-                    weekdayEl.innerHTML = t.weekdays.map((w) => `<div class="py-1">${w}</div>`).join("");
+                    weekdayEl.innerHTML = t.weekdays
+                        .map((w) => `<div class="py-1">${w}</div>`)
+                        .join("");
                 }
                 if (!gridEl) return;
 
@@ -2466,7 +2416,7 @@
             }
 
             document.getElementById("leavePrevMonthBtn")?.addEventListener("click", () => {
-                if (isAtMinMonth(leaveCalYear, leaveCalMonth)) return;
+                if (isAtOrBeforeMinMonth(leaveCalYear, leaveCalMonth)) return;
                 leaveCalMonth--;
                 if (leaveCalMonth < 1) {
                     leaveCalMonth = 12;
@@ -2568,7 +2518,7 @@
             }
 
             document.getElementById("hwPrevMonthBtn")?.addEventListener("click", () => {
-                if (isAtMinMonth(hwCalYear, hwCalMonth)) return;
+                if (isAtOrBeforeMinMonth(hwCalYear, hwCalMonth)) return;
                 hwCalMonth--;
                 if (hwCalMonth < 1) {
                     hwCalMonth = 12;
@@ -2674,7 +2624,7 @@
             }
 
             document.getElementById("scPrevMonthBtn")?.addEventListener("click", () => {
-                if (isAtMinMonth(scCalYear, scCalMonth)) return;
+                if (isAtOrBeforeMinMonth(scCalYear, scCalMonth)) return;
                 scCalMonth--;
                 if (scCalMonth < 1) {
                     scCalMonth = 12;
@@ -2796,7 +2746,7 @@
             }
 
             document.getElementById("testPrevMonthBtn")?.addEventListener("click", () => {
-                if (isAtMinMonth(testCalYear, testCalMonth)) return;
+                if (isAtOrBeforeMinMonth(testCalYear, testCalMonth)) return;
                 testCalMonth--;
                 if (testCalMonth < 1) {
                     testCalMonth = 12;
@@ -2891,7 +2841,7 @@
             }
 
             document.getElementById("actPrevMonthBtn")?.addEventListener("click", () => {
-                if (isAtMinMonth(actCalYear, actCalMonth)) return;
+                if (isAtOrBeforeMinMonth(actCalYear, actCalMonth)) return;
                 actCalMonth--;
                 if (actCalMonth < 1) {
                     actCalMonth = 12;
@@ -2948,8 +2898,12 @@
             }
 
             // ==========================================
-            // TREATY MODAL CONTROLLER (CHINESE ONLY / ENGLISH ONLY)
+            // TREATY MODAL & AGREEMENT CONTROLLER
             // ==========================================
+            const treatyAgreeBtn = document.getElementById("treatyAgreeBtn");
+            const treatyCheckIndicator = document.getElementById("treatyCheckIndicator");
+            const treatyCheckIcon = document.getElementById("treatyCheckIcon");
+            const openTreatyLink = document.getElementById("openTreatyLink");
             const treatyModal = document.getElementById("treatyModal");
             const treatyModalTitle = document.getElementById("treatyModalTitle");
             const treatyModalBody = document.getElementById("treatyModalBody");
@@ -2957,57 +2911,53 @@
             const treatyLangEnBtn = document.getElementById("treatyLangEnBtn");
             const closeTreatyTopBtn = document.getElementById("closeTreatyTopBtn");
             const closeTreatyFooterBtn = document.getElementById("closeTreatyFooterBtn");
-            const agreeAndCloseTreatyBtn = document.getElementById("agreeAndCloseTreatyBtn");
-            const treatyAgreeBtn = document.getElementById("treatyAgreeBtn");
-            const treatyAgreeBox = document.getElementById("treatyAgreeBox");
-            const treatyAgreeCheck = document.getElementById("treatyAgreeCheck");
-            const openTreatyLink = document.getElementById("openTreatyLink");
+            const acceptTreatyFooterBtn = document.getElementById("acceptTreatyFooterBtn");
 
-            function updateTreatyAgreementUI() {
-                if (!treatyAgreeBtn || !treatyAgreeBox || !treatyAgreeCheck) return;
-                treatyAgreeBtn.setAttribute("aria-pressed", hasAgreedToTreaty ? "true" : "false");
+            function updateTreatyAgreeUI() {
+                if (!treatyAgreeBtn || !treatyCheckIndicator || !treatyCheckIcon) return;
+                treatyAgreeBtn.setAttribute("aria-pressed", String(hasAgreedToTreaty));
                 if (hasAgreedToTreaty) {
-                    treatyAgreeBtn.classList.add("border-amber-400", "bg-amber-500/12");
+                    treatyAgreeBtn.classList.add("border-amber-400", "bg-amber-500/15");
                     treatyAgreeBtn.classList.remove("border-amber-500/35", "bg-[#0d0502]/85");
-                    treatyAgreeBox.classList.add("bg-amber-400", "border-amber-300");
-                    treatyAgreeBox.classList.remove("bg-[#1a0b05]", "border-amber-400/60");
-                    treatyAgreeCheck.classList.remove("hidden");
+                    treatyCheckIndicator.classList.add("bg-amber-400", "border-amber-300");
+                    treatyCheckIndicator.classList.remove("bg-[#1a0b05]", "border-amber-400/60");
+                    treatyCheckIcon.classList.remove("hidden");
                 } else {
-                    treatyAgreeBtn.classList.remove("border-amber-400", "bg-amber-500/12");
+                    treatyAgreeBtn.classList.remove("border-amber-400", "bg-amber-500/15");
                     treatyAgreeBtn.classList.add("border-amber-500/35", "bg-[#0d0502]/85");
-                    treatyAgreeBox.classList.remove("bg-amber-400", "border-amber-300");
-                    treatyAgreeBox.classList.add("bg-[#1a0b05]", "border-amber-400/60");
-                    treatyAgreeCheck.classList.add("hidden");
+                    treatyCheckIndicator.classList.remove("bg-amber-400", "border-amber-300");
+                    treatyCheckIndicator.classList.add("bg-[#1a0b05]", "border-amber-400/60");
+                    treatyCheckIcon.classList.add("hidden");
                 }
             }
 
             function renderTreatyModal(lang) {
                 treatyViewLang = lang;
-                const data = treatyContent[lang] || treatyContent.zh;
+                const docData = treatyContent[lang];
 
-                if (treatyModalTitle) treatyModalTitle.textContent = data.title;
-                if (closeTreatyFooterBtn) closeTreatyFooterBtn.textContent = data.closeBtn;
-                if (agreeAndCloseTreatyBtn) agreeAndCloseTreatyBtn.textContent = data.agreeBtn;
+                if (treatyModalTitle) treatyModalTitle.textContent = docData.title;
+                if (closeTreatyFooterBtn) closeTreatyFooterBtn.textContent = docData.closeBtn;
+                if (acceptTreatyFooterBtn) acceptTreatyFooterBtn.textContent = docData.acceptBtn;
 
                 if (lang === "zh") {
-                    treatyLangZhBtn?.classList.add("bg-amber-500", "text-stone-950");
+                    treatyLangZhBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_10px_rgba(245,158,11,0.4)]");
                     treatyLangZhBtn?.classList.remove("text-amber-200/75");
-                    treatyLangEnBtn?.classList.remove("bg-amber-500", "text-stone-950");
+                    treatyLangEnBtn?.classList.remove("bg-amber-500", "text-stone-950", "shadow-[0_0_10px_rgba(245,158,11,0.4)]");
                     treatyLangEnBtn?.classList.add("text-amber-200/75");
                 } else {
-                    treatyLangEnBtn?.classList.add("bg-amber-500", "text-stone-950");
+                    treatyLangEnBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_10px_rgba(245,158,11,0.4)]");
                     treatyLangEnBtn?.classList.remove("text-amber-200/75");
-                    treatyLangZhBtn?.classList.remove("bg-amber-500", "text-stone-950");
+                    treatyLangZhBtn?.classList.remove("bg-amber-500", "text-stone-950", "shadow-[0_0_10px_rgba(245,158,11,0.4)]");
                     treatyLangZhBtn?.classList.add("text-amber-200/75");
                 }
 
                 if (treatyModalBody) {
-                    treatyModalBody.innerHTML = data.articles
+                    treatyModalBody.innerHTML = docData.sections
                         .map(
-                            (art) => `
-                            <div class="rounded-2xl bg-[#0e0502]/85 border border-amber-500/25 p-4">
-                                <h3 class="text-sm sm:text-base font-bold text-amber-300 mb-1.5">${art.heading}</h3>
-                                <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">${art.body}</p>
+                            (sec) => `
+                            <div class="rounded-2xl bg-[#0e0502]/80 border border-amber-500/25 p-4 space-y-1.5">
+                                <h3 class="text-sm sm:text-base font-bold text-amber-300">${sec.heading}</h3>
+                                <p class="text-xs sm:text-sm text-amber-50/90 leading-relaxed">${sec.body}</p>
                             </div>
                         `
                         )
@@ -3028,12 +2978,9 @@
                 treatyModal.classList.remove("flex");
             }
 
-            treatyAgreeBtn?.addEventListener("click", (e) => {
-                if (e.target === openTreatyLink || openTreatyLink?.contains(e.target)) {
-                    return;
-                }
+            treatyAgreeBtn?.addEventListener("click", () => {
                 hasAgreedToTreaty = !hasAgreedToTreaty;
-                updateTreatyAgreementUI();
+                updateTreatyAgreeUI();
                 if (hasAgreedToTreaty) hideLoginError();
             });
 
@@ -3054,9 +3001,9 @@
             treatyLangEnBtn?.addEventListener("click", () => renderTreatyModal("en"));
             closeTreatyTopBtn?.addEventListener("click", closeTreatyModal);
             closeTreatyFooterBtn?.addEventListener("click", closeTreatyModal);
-            agreeAndCloseTreatyBtn?.addEventListener("click", () => {
+            acceptTreatyFooterBtn?.addEventListener("click", () => {
                 hasAgreedToTreaty = true;
-                updateTreatyAgreementUI();
+                updateTreatyAgreeUI();
                 hideLoginError();
                 closeTreatyModal();
             });
@@ -3065,12 +3012,10 @@
             });
 
             // ==========================================
-            // LANGUAGE SWITCHER (WORKS ON LOGIN & ALL VIEWS)
+            // LANGUAGE SWITCHER (LOGIN + DASHBOARD)
             // ==========================================
             const langZhBtn = document.getElementById("langZhBtn");
             const langEnBtn = document.getElementById("langEnBtn");
-            const usernameInput = document.getElementById("usernameInput");
-            const passwordInput = document.getElementById("passwordInput");
 
             function applyLanguage(lang) {
                 currentLang = lang;
@@ -3083,8 +3028,12 @@
                     }
                 });
 
-                if (usernameInput) usernameInput.placeholder = t.usernamePlaceholder;
-                if (passwordInput) passwordInput.placeholder = t.passwordPlaceholder;
+                document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+                    const key = el.getAttribute("data-i18n-placeholder");
+                    if (t[key]) {
+                        el.setAttribute("placeholder", t[key]);
+                    }
+                });
 
                 if (lang === "zh") {
                     langZhBtn?.classList.add("bg-amber-500", "text-stone-950", "shadow-[0_0_12px_rgba(245,158,11,0.4)]");
@@ -3106,6 +3055,9 @@
                 renderActivities();
                 renderDutyRoster();
                 updateTimerUI();
+                if (treatyModal && !treatyModal.classList.contains("hidden")) {
+                    renderTreatyModal(lang);
+                }
             }
 
             langZhBtn?.addEventListener("click", () => applyLanguage("zh"));
@@ -3399,215 +3351,23 @@
                 closeCountdownTimer();
             });
 
-            timerAdd1MinBtn?.addEventListener("click", () => extendTimer(60));
-            timerAdd5MinBtn?.addEventListener("click", () => extendTimer(300));
+            timerAdd1MinBtn?.addEventListener("click", () => {
+                extendTimer(60);
+            });
 
-            // ==========================================
-            // BIRTHDAY CELEBRATION CONTROLLER — 陳心喬 (20)
-            // ==========================================
-            const birthdayPromptOverlay = document.getElementById("birthdayPromptOverlay");
-            const startBirthdayBtn = document.getElementById("startBirthdayBtn");
-            const skipBirthdayBtn = document.getElementById("skipBirthdayBtn");
-            const birthdayCelebrationOverlay = document.getElementById("birthdayCelebrationOverlay");
-            const exitBirthdayTopBtn = document.getElementById("exitBirthdayTopBtn");
-            const exitBirthdayMainBtn = document.getElementById("exitBirthdayMainBtn");
-            const birthdayCanvas = document.getElementById("birthdayCanvas");
-
-            let bdayAnimFrameId = null;
-            let bdayFireworkTimer = null;
-
-            function playBirthdayMelody() {
-                try {
-                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioCtx) return;
-                    const ctx = new AudioCtx();
-                    // Short cheerful "Happy Birthday" opening phrase
-                    const melody = [
-                        { freq: 392.0, start: 0.0, dur: 0.22 },
-                        { freq: 392.0, start: 0.24, dur: 0.18 },
-                        { freq: 440.0, start: 0.46, dur: 0.36 },
-                        { freq: 392.0, start: 0.86, dur: 0.36 },
-                        { freq: 523.25, start: 1.26, dur: 0.36 },
-                        { freq: 493.88, start: 1.66, dur: 0.65 }
-                    ];
-                    melody.forEach((n) => {
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.type = "triangle";
-                        osc.frequency.setValueAtTime(n.freq, ctx.currentTime + n.start);
-                        gain.gain.setValueAtTime(0.001, ctx.currentTime + n.start);
-                        gain.gain.exponentialRampToValueAtTime(0.16, ctx.currentTime + n.start + 0.03);
-                        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + n.start + n.dur);
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
-                        osc.start(ctx.currentTime + n.start);
-                        osc.stop(ctx.currentTime + n.start + n.dur + 0.05);
-                    });
-                } catch (err) {
-                    console.warn("Birthday melody skipped:", err);
-                }
-            }
-
-            function startBirthdayCanvasAnimation() {
-                if (!birthdayCanvas) return;
-                const ctx = birthdayCanvas.getContext("2d");
-                if (!ctx) return;
-
-                const resizeCanvas = () => {
-                    birthdayCanvas.width = window.innerWidth;
-                    birthdayCanvas.height = window.innerHeight;
-                };
-                resizeCanvas();
-
-                const colors = ["#fbbf24", "#f59e0b", "#fb7185", "#f472b6", "#34d399", "#60a5fa", "#fef08a"];
-                const confetti = [];
-                const sparks = [];
-
-                for (let i = 0; i < 95; i++) {
-                    confetti.push({
-                        x: Math.random() * birthdayCanvas.width,
-                        y: Math.random() * birthdayCanvas.height - birthdayCanvas.height,
-                        w: 6 + Math.random() * 6,
-                        h: 10 + Math.random() * 8,
-                        vx: (Math.random() - 0.5) * 1.8,
-                        vy: 2 + Math.random() * 2.8,
-                        rot: Math.random() * Math.PI * 2,
-                        vRot: (Math.random() - 0.5) * 0.14,
-                        color: colors[Math.floor(Math.random() * colors.length)]
-                    });
-                }
-
-                function launchFirework() {
-                    const cx = birthdayCanvas.width * (0.15 + Math.random() * 0.7);
-                    const cy = birthdayCanvas.height * (0.15 + Math.random() * 0.45);
-                    const color = colors[Math.floor(Math.random() * colors.length)];
-                    for (let i = 0; i < 36; i++) {
-                        const angle = (Math.PI * 2 * i) / 36 + (Math.random() - 0.5) * 0.15;
-                        const speed = 2.2 + Math.random() * 4.5;
-                        sparks.push({
-                            x: cx,
-                            y: cy,
-                            vx: Math.cos(angle) * speed,
-                            vy: Math.sin(angle) * speed,
-                            alpha: 1,
-                            decay: 0.014 + Math.random() * 0.012,
-                            radius: 2 + Math.random() * 2.2,
-                            color
-                        });
-                    }
-                }
-
-                launchFirework();
-                bdayFireworkTimer = setInterval(launchFirework, 1100);
-
-                function loop() {
-                    ctx.clearRect(0, 0, birthdayCanvas.width, birthdayCanvas.height);
-
-                    // Draw confetti
-                    confetti.forEach((c) => {
-                        c.x += c.vx;
-                        c.y += c.vy;
-                        c.rot += c.vRot;
-                        if (c.y > birthdayCanvas.height + 20) {
-                            c.y = -20;
-                            c.x = Math.random() * birthdayCanvas.width;
-                        }
-                        ctx.save();
-                        ctx.translate(c.x, c.y);
-                        ctx.rotate(c.rot);
-                        ctx.fillStyle = c.color;
-                        ctx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
-                        ctx.restore();
-                    });
-
-                    // Draw firework sparks
-                    for (let i = sparks.length - 1; i >= 0; i--) {
-                        const s = sparks[i];
-                        s.x += s.vx;
-                        s.y += s.vy;
-                        s.vy += 0.055;
-                        s.alpha -= s.decay;
-                        if (s.alpha <= 0) {
-                            sparks.splice(i, 1);
-                            continue;
-                        }
-                        ctx.save();
-                        ctx.globalAlpha = Math.max(0, s.alpha);
-                        ctx.fillStyle = s.color;
-                        ctx.beginPath();
-                        ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
-                        ctx.fill();
-                        ctx.restore();
-                    }
-
-                    bdayAnimFrameId = requestAnimationFrame(loop);
-                }
-
-                bdayAnimFrameId = requestAnimationFrame(loop);
-            }
-
-            function stopBirthdayCanvasAnimation() {
-                if (bdayAnimFrameId !== null) {
-                    cancelAnimationFrame(bdayAnimFrameId);
-                    bdayAnimFrameId = null;
-                }
-                if (bdayFireworkTimer !== null) {
-                    clearInterval(bdayFireworkTimer);
-                    bdayFireworkTimer = null;
-                }
-                if (birthdayCanvas) {
-                    const ctx = birthdayCanvas.getContext("2d");
-                    ctx?.clearRect(0, 0, birthdayCanvas.width, birthdayCanvas.height);
-                }
-            }
-
-            function showBirthdayPrompt() {
-                if (!birthdayPromptOverlay) return;
-                birthdayPromptOverlay.classList.remove("hidden");
-                birthdayPromptOverlay.classList.add("flex");
-            }
-
-            function closeBirthdayPrompt() {
-                if (!birthdayPromptOverlay) return;
-                birthdayPromptOverlay.classList.add("hidden");
-                birthdayPromptOverlay.classList.remove("flex");
-            }
-
-            function openBirthdayCelebration() {
-                closeBirthdayPrompt();
-                if (!birthdayCelebrationOverlay) return;
-                birthdayCelebrationOverlay.classList.remove("hidden");
-                birthdayCelebrationOverlay.classList.add("flex");
-                playBirthdayMelody();
-                startBirthdayCanvasAnimation();
-            }
-
-            function closeBirthdayCelebration() {
-                stopBirthdayCanvasAnimation();
-                if (!birthdayCelebrationOverlay) return;
-                birthdayCelebrationOverlay.classList.add("hidden");
-                birthdayCelebrationOverlay.classList.remove("flex");
-            }
-
-            startBirthdayBtn?.addEventListener("click", openBirthdayCelebration);
-            skipBirthdayBtn?.addEventListener("click", closeBirthdayPrompt);
-            exitBirthdayTopBtn?.addEventListener("click", closeBirthdayCelebration);
-            exitBirthdayMainBtn?.addEventListener("click", closeBirthdayCelebration);
+            timerAdd5MinBtn?.addEventListener("click", () => {
+                extendTimer(300);
+            });
 
             document.addEventListener("keydown", (e) => {
                 if (e.key === "Escape") {
+                    closeTreatyModal();
                     closeFullScreenClock();
                     closeCountdownTimer();
-                    closeTreatyModal();
-                    closeBirthdayPrompt();
-                    closeBirthdayCelebration();
                 }
             });
 
-            // ==========================================
-            // VIEW SWITCHING & CATEGORY NAVIGATION
-            // ==========================================
-            const loggedInControls = document.getElementById("loggedInControls");
+            const dashboardUserControls = document.getElementById("dashboardUserControls");
             const loggedInUserBadge = document.getElementById("loggedInUserBadge");
             const logoutBtn = document.getElementById("logoutBtn");
 
@@ -3661,13 +3421,12 @@
                     }
                 });
 
-                // Keep language switcher always visible; toggle only logged-in user badge & logout
                 if (targetKey === "login") {
-                    loggedInControls?.classList.add("hidden");
-                    loggedInControls?.classList.remove("flex");
+                    dashboardUserControls?.classList.add("hidden");
+                    dashboardUserControls?.classList.remove("flex");
                 } else {
-                    loggedInControls?.classList.remove("hidden");
-                    loggedInControls?.classList.add("flex");
+                    dashboardUserControls?.classList.remove("hidden");
+                    dashboardUserControls?.classList.add("flex");
                 }
             }
 
@@ -3699,6 +3458,8 @@
             // LOGIN & CLOUD FIRESTORE AUTHENTICATION
             // ==========================================
             const loginForm = document.getElementById("loginForm");
+            const usernameInput = document.getElementById("usernameInput");
+            const passwordInput = document.getElementById("passwordInput");
             const loginError = document.getElementById("loginError");
             const loginSubmitBtn = document.getElementById("loginSubmitBtn");
 
@@ -3731,10 +3492,10 @@
                 isAuthenticated = false;
                 explicitSubmitAttempted = false;
                 hasAgreedToTreaty = false;
-                updateTreatyAgreementUI();
+                updateTreatyAgreeUI();
+                closeTreatyModal();
                 closeFullScreenClock();
                 closeCountdownTimer();
-                closeTreatyModal();
                 if (usernameInput) {
                     usernameInput.value = "";
                     usernameInput.setAttribute("readonly", "readonly");
@@ -3790,9 +3551,11 @@
                 accountsSnap.forEach((docSnap) => {
                     const data = docSnap.data();
                     if (!data) return;
+                    // Format A: { username: "...", password: "..." }
                     if (String(data.username || "").trim() === username && String(data.password || "") === password) {
                         matched = true;
                     }
+                    // Format B: { [username]: password }
                     if (Object.prototype.hasOwnProperty.call(data, username) && String(data[username]) === password) {
                         matched = true;
                     }
@@ -3826,18 +3589,18 @@
                 const password = passwordInput?.value || "";
 
                 if (!username || !password) {
-                    showLoginError(t.errMissingFields);
+                    showLoginError(t.loginErrEmpty);
                     return;
                 }
 
                 if (!hasAgreedToTreaty) {
-                    showLoginError(t.errMustAgreeTreaty);
+                    showLoginError(t.loginErrTreaty);
                     return;
                 }
 
                 if (loginSubmitBtn) {
                     loginSubmitBtn.disabled = true;
-                    loginSubmitBtn.textContent = t.verifyingBtn;
+                    loginSubmitBtn.textContent = t.loginVerifyingBtn;
                 }
 
                 try {
@@ -3858,23 +3621,22 @@
                         renderDutyRoster();
                         switchView("dashboard");
                     } else {
-                        showLoginError(t.errInvalidCredentials);
+                        showLoginError(t.loginErrInvalid);
                     }
                 } catch (err) {
                     console.error("Login error:", err);
-                    showLoginError(t.errServerConnect);
+                    showLoginError(t.loginErrServer);
                 } finally {
                     if (loginSubmitBtn) {
                         loginSubmitBtn.disabled = false;
-                        loginSubmitBtn.textContent = translations[currentLang].loginBtn;
+                        loginSubmitBtn.textContent = translations[currentLang].loginSubmitBtn;
                     }
                 }
             });
 
-            // Initialize portal state and show repeatable birthday prompt on website entry
+            // Initialize portal state
             applyLanguage("zh");
             resetToLoginScreen();
-            showBirthdayPrompt();
         }
 
         // 5. Screen Size Detection & Full-Viewport Stretch Sync
