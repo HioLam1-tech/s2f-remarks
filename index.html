@@ -147,7 +147,7 @@
                     id="portalVersionBadge"
                     class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
                 >
-                    v.2.0
+                    v.2.1
                 </div>
 
                 <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
@@ -617,7 +617,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
+                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 13:58</span>
                 </div>
             </section>
 
@@ -864,7 +864,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
+                    <span data-i18n="lastUpdatedDec09_1358" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 13:58</span>
                 </div>
             </section>
 
@@ -910,7 +910,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
+                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 13:58</span>
                 </div>
             </section>
 
@@ -955,7 +955,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
+                    <span data-i18n="lastUpdatedDec09_1358" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 13:58</span>
                 </div>
             </section>
 
@@ -1657,7 +1657,7 @@
 
         // 4. Main Portal Controller
         function initPortal() {
-            const PORTAL_VERSION = "2.0";
+            const PORTAL_VERSION = "2.1";
             const portalVersionBadge = document.getElementById("portalVersionBadge");
             if (portalVersionBadge) {
                 portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
@@ -1755,7 +1755,8 @@
                     lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
                     lastUpdatedDec05: "最後更新時間: 2026-12-05 08:01",
                     lastUpdatedDec07: "最後更新時間: 2026-12-07 12:26",
-                    lastUpdatedDec09: "最後更新時間: 2026-12-09 10:32",
+                    lastUpdatedDec09: "最後更新時間: 2026-12-09 13:58",
+                    lastUpdatedDec09_1358: "最後更新時間: 2026-12-09 13:58",
                     lockActivated: "已啟用鎖定模式",
                     lockDeactivated: "已解除鎖定模式",
                     weekdays: ["日", "一", "二", "三", "四", "五", "六"]
@@ -1840,7 +1841,8 @@
                     lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
                     lastUpdatedDec05: "Last Updated: 2026-12-05 08:01",
                     lastUpdatedDec07: "Last Updated: 2026-12-07 12:26",
-                    lastUpdatedDec09: "Last Updated: 2026-12-09 10:32",
+                    lastUpdatedDec09: "Last Updated: 2026-12-09 13:58",
+                    lastUpdatedDec09_1358: "Last Updated: 2026-12-09 13:58",
                     lockActivated: "Lock mode activated",
                     lockDeactivated: "Lock mode deactivated",
                     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -2299,14 +2301,6 @@
                         details: []
                     }
                 ],
-                "2026-12-09": [
-                    {
-                        time: "全天",
-                        title: "去澳門大學上課",
-                        isHoliday: false,
-                        details: []
-                    }
-                ],
                 "2026-12-12": [
                     {
                         time: "上午",
@@ -2325,14 +2319,6 @@
                     {
                         time: "當日",
                         title: "交聖誕壁報",
-                        isHoliday: false,
-                        details: []
-                    }
-                ],
-                "2026-12-16": [
-                    {
-                        time: "全天",
-                        title: "去澳門大學上課",
                         isHoliday: false,
                         details: []
                     }
