@@ -42,6 +42,14 @@
             overflow: hidden;
         }
 
+        /* Lock scrolling when Ctrl + L screen lock mode is active */
+        html.screen-locked,
+        body.screen-locked {
+            overflow: hidden !important;
+            touch-action: none !important;
+            user-select: none !important;
+        }
+
         /* Prevent browser yellow/blue autofill background from overriding dark solar inputs */
         input:-webkit-autofill,
         input:-webkit-autofill:hover,
@@ -92,26 +100,26 @@
     <!-- Warm Radial Ambient Overlay -->
     <div class="fixed inset-0 pointer-events-none z-0 bg-[radial-gradient(circle_at_50%_35%,rgba(245,158,11,0.11)_0%,rgba(120,53,15,0.06)_45%,rgba(9,4,2,0.88)_100%)]"></div>
 
-    <!-- Screen Lock Interaction Shield (Active only when Ctrl+L lock mode is enabled) -->
+    <!-- Screen Lock Interaction Shield (Active when Ctrl + L Lock Mode is ON) -->
     <div
         id="screenLockOverlay"
         aria-hidden="true"
-        class="hidden fixed inset-0 z-[90] bg-transparent cursor-not-allowed select-none touch-none"
+        class="hidden fixed inset-0 z-[9990] bg-transparent cursor-not-allowed select-none"
     ></div>
 
-    <!-- Top Pop-Up Toast Notification for Ctrl+L Lock Mode -->
+    <!-- Top Pop-Up Toast Notification for Ctrl + L Lock Mode -->
     <div
         id="lockModeToast"
         role="status"
-        aria-live="polite"
-        class="fixed top-4 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 pointer-events-none z-[100] transition-all duration-300 ease-out"
+        aria-live="assertive"
+        class="pointer-events-none fixed top-5 left-1/2 -translate-x-1/2 -translate-y-4 opacity-0 z-[10000] transition-all duration-300 ease-out"
     >
         <div
-            id="lockModeToastInner"
-            class="inline-flex items-center gap-2.5 rounded-full bg-[#1a0b05]/95 backdrop-blur-xl border border-amber-400/60 px-5 py-2.5 shadow-[0_0_32px_rgba(245,158,11,0.35)]"
+            id="lockModeToastPill"
+            class="inline-flex items-center gap-2.5 rounded-full bg-[#1a0b05]/95 backdrop-blur-xl border border-amber-400/70 px-5 py-2.5 shadow-[0_0_30px_rgba(245,158,11,0.35)]"
         >
             <span id="lockModeToastDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-            <span id="lockModeToastText" class="text-xs sm:text-sm font-bold tracking-wide text-amber-100 whitespace-nowrap">
+            <span id="lockModeToastText" class="text-xs sm:text-sm font-bold tracking-wide text-amber-50 whitespace-nowrap">
                 已啟用鎖定模式
             </span>
         </div>
@@ -128,9 +136,9 @@
                 <span id="schoolStatusDot" class="w-2.5 h-2.5 rounded-full bg-zinc-400 shrink-0 transition-all duration-300"></span>
                 <span id="schoolStatusText" class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100">放學時段</span>
                 <span class="text-amber-500/35 select-none">|</span>
-                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月07日</span>
+                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月09日</span>
                 <span class="text-amber-500/35 select-none">|</span>
-                <span id="macauClockText" class="font-mono text-xs sm:text-sm font-semibold text-amber-300 tabular-nums">08:00:00</span>
+                <span id="macauClockText" class="font-mono text-xs sm:text-sm font-semibold text-amber-300 tabular-nums">10:32:00</span>
             </div>
 
             <!-- Right: User Controls (Post-Login) + Persistent Language Switcher -->
@@ -492,7 +500,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedLeaveDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-07</h3>
+                                <h3 id="selectedLeaveDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-09</h3>
                             </div>
                             <span id="selectedLeaveCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 位學生
@@ -574,7 +582,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedHwDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-07</h3>
+                                <h3 id="selectedHwDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-09</h3>
                             </div>
                             <span id="selectedHwCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 科功課
@@ -585,7 +593,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec07" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-07 12:26</span>
+                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
                 </div>
             </section>
 
@@ -656,7 +664,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedScDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-07</h3>
+                                <h3 id="selectedScDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-09</h3>
                             </div>
                             <span id="selectedScCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 項變動
@@ -738,7 +746,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedTestDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-07</h3>
+                                <h3 id="selectedTestDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-09</h3>
                             </div>
                             <span id="selectedTestCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 項測驗
@@ -821,7 +829,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 mb-3.5 border-b border-amber-500/20">
                             <div>
                                 <span data-i18n="selectedDateLabel" class="text-xs font-mono tracking-wider text-amber-300/65">查詢日期</span>
-                                <h3 id="selectedActDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-07</h3>
+                                <h3 id="selectedActDateTitle" class="font-mono text-lg sm:text-xl font-bold text-amber-50 mt-0.5">2026-12-09</h3>
                             </div>
                             <span id="selectedActCountBadge" class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-emerald-300">
                                 0 項活動
@@ -832,7 +840,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec05" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-05 08:01</span>
+                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
                 </div>
             </section>
 
@@ -863,7 +871,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-08 (二)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-10 (四)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -878,7 +886,7 @@
                 </div>
 
                 <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                    <span data-i18n="lastUpdatedDec07" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-07 12:26</span>
+                    <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 10:32</span>
                 </div>
             </section>
 
@@ -1585,8 +1593,8 @@
             let hasAgreedToTreaty = false;
             let isAuthenticated = false;
             let explicitSubmitAttempted = false;
-            let isLockModeActive = false;
-            let lockToastTimeoutId = null;
+            let isScreenLocked = false;
+            let lockToastTimerId = null;
 
             const MIN_CAL_YEAR = 2026;
             const MIN_CAL_MONTH = 12;
@@ -1660,14 +1668,15 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026-12-08 (二)",
+                    dutyDateTitle: "2026-12-10 (四)",
                     dutySpecialTitle: "特別提醒",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 4天",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 3天",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                     lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                     lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
                     lastUpdatedDec05: "最後更新時間: 2026-12-05 08:01",
                     lastUpdatedDec07: "最後更新時間: 2026-12-07 12:26",
+                    lastUpdatedDec09: "最後更新時間: 2026-12-09 10:32",
                     lockActivated: "已啟用鎖定模式",
                     lockDeactivated: "已解除鎖定模式",
                     weekdays: ["日", "一", "二", "三", "四", "五", "六"]
@@ -1740,14 +1749,15 @@
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-12-08 (Tue)",
+                    dutyDateTitle: "2026-12-10 (Thu)",
                     dutySpecialTitle: "Special Reminder",
-                    dutySpecialBody: "鍾鎧汶 (39) -- 4天 (4 Days)",
+                    dutySpecialBody: "鍾鎧汶 (39) -- 3天 (3 Days)",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                     lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                     lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
                     lastUpdatedDec05: "Last Updated: 2026-12-05 08:01",
                     lastUpdatedDec07: "Last Updated: 2026-12-07 12:26",
+                    lastUpdatedDec09: "Last Updated: 2026-12-09 10:32",
                     lockActivated: "Lock mode activated",
                     lockDeactivated: "Lock mode deactivated",
                     weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -1759,97 +1769,84 @@
             // ==========================================
             const screenLockOverlay = document.getElementById("screenLockOverlay");
             const lockModeToast = document.getElementById("lockModeToast");
-            const lockModeToastInner = document.getElementById("lockModeToastInner");
+            const lockModeToastPill = document.getElementById("lockModeToastPill");
             const lockModeToastDot = document.getElementById("lockModeToastDot");
             const lockModeToastText = document.getElementById("lockModeToastText");
 
             function showLockModeToast(activated) {
-                if (!lockModeToast || !lockModeToastText || !lockModeToastInner || !lockModeToastDot) return;
+                if (!lockModeToast || !lockModeToastText || !lockModeToastPill || !lockModeToastDot) return;
                 const t = translations[currentLang];
                 lockModeToastText.textContent = activated ? t.lockActivated : t.lockDeactivated;
 
                 if (activated) {
-                    lockModeToastInner.className = "inline-flex items-center gap-2.5 rounded-full bg-[#1a0b05]/95 backdrop-blur-xl border border-rose-400/70 px-5 py-2.5 shadow-[0_0_32px_rgba(244,63,94,0.35)]";
-                    lockModeToastDot.className = "w-2.5 h-2.5 rounded-full bg-rose-400 shadow-[0_0_10px_#fb7185] shrink-0";
-                    lockModeToastText.className = "text-xs sm:text-sm font-bold tracking-wide text-rose-100 whitespace-nowrap";
+                    lockModeToastPill.className = "inline-flex items-center gap-2.5 rounded-full bg-[#1a0b05]/95 backdrop-blur-xl border border-amber-400/80 px-5 py-2.5 shadow-[0_0_32px_rgba(245,158,11,0.4)]";
+                    lockModeToastDot.className = "w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24] shrink-0";
                 } else {
-                    lockModeToastInner.className = "inline-flex items-center gap-2.5 rounded-full bg-[#1a0b05]/95 backdrop-blur-xl border border-emerald-400/70 px-5 py-2.5 shadow-[0_0_32px_rgba(16,185,129,0.35)]";
+                    lockModeToastPill.className = "inline-flex items-center gap-2.5 rounded-full bg-[#061812]/95 backdrop-blur-xl border border-emerald-400/75 px-5 py-2.5 shadow-[0_0_32px_rgba(52,211,153,0.35)]";
                     lockModeToastDot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] shrink-0";
-                    lockModeToastText.className = "text-xs sm:text-sm font-bold tracking-wide text-emerald-100 whitespace-nowrap";
                 }
 
                 lockModeToast.classList.remove("opacity-0", "-translate-y-4");
                 lockModeToast.classList.add("opacity-100", "translate-y-0");
 
-                if (lockToastTimeoutId !== null) {
-                    clearTimeout(lockToastTimeoutId);
+                if (lockToastTimerId !== null) {
+                    clearTimeout(lockToastTimerId);
                 }
-                lockToastTimeoutId = setTimeout(() => {
-                    lockModeToast.classList.remove("opacity-100", "translate-y-0");
+                lockToastTimerId = setTimeout(() => {
                     lockModeToast.classList.add("opacity-0", "-translate-y-4");
-                    lockToastTimeoutId = null;
+                    lockModeToast.classList.remove("opacity-100", "translate-y-0");
+                    lockToastTimerId = null;
                 }, 2600);
             }
 
             function toggleScreenLockMode() {
-                isLockModeActive = !isLockModeActive;
-                if (isLockModeActive) {
+                isScreenLocked = !isScreenLocked;
+
+                if (isScreenLocked) {
                     if (document.activeElement && typeof document.activeElement.blur === "function") {
                         document.activeElement.blur();
                     }
                     screenLockOverlay?.classList.remove("hidden");
+                    document.documentElement.classList.add("screen-locked");
+                    document.body.classList.add("screen-locked");
                 } else {
                     screenLockOverlay?.classList.add("hidden");
+                    document.documentElement.classList.remove("screen-locked");
+                    document.body.classList.remove("screen-locked");
                 }
-                showLockModeToast(isLockModeActive);
+
+                showLockModeToast(isScreenLocked);
             }
 
-            // Capture-phase keyboard interceptor: Ctrl + L toggles lock; all other keys are blocked when locked
-            window.addEventListener(
-                "keydown",
-                (e) => {
-                    const isCtrlL = e.ctrlKey && !e.altKey && !e.metaKey && (e.key === "l" || e.key === "L" || e.code === "KeyL");
-                    if (isCtrlL) {
-                        e.preventDefault();
-                        e.stopImmediatePropagation();
-                        if (!e.repeat) {
-                            toggleScreenLockMode();
-                        }
+            // Capture-phase listener: allows Ctrl + L to toggle lock, blocks all other keys/buttons while locked
+            window.addEventListener("keydown", (e) => {
+                const isCtrlL = e.ctrlKey && !e.altKey && !e.metaKey && (e.key === "l" || e.key === "L" || e.code === "KeyL");
+                if (isCtrlL) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                    toggleScreenLockMode();
+                    return;
+                }
+
+                if (isScreenLocked) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                }
+            }, true);
+
+            // Block pointer, mouse, touch, wheel, and submit interactions in capture phase when locked
+            ["pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "contextmenu", "touchstart", "touchmove", "touchend", "wheel", "keyup", "keypress", "submit"].forEach((evtName) => {
+                window.addEventListener(evtName, (e) => {
+                    if (!isScreenLocked) return;
+                    if (evtName === "keyup" && (e.key === "l" || e.key === "L" || e.code === "KeyL" || e.key === "Control")) {
                         return;
                     }
-                    if (isLockModeActive) {
-                        e.preventDefault();
-                        e.stopImmediatePropagation();
-                    }
-                },
-                true
-            );
-
-            ["keyup", "keypress"].forEach((evtName) => {
-                window.addEventListener(
-                    evtName,
-                    (e) => {
-                        if (isLockModeActive) {
-                            e.preventDefault();
-                            e.stopImmediatePropagation();
-                        }
-                    },
-                    true
-                );
-            });
-
-            // Block pointer, mouse, touch, wheel, and contextmenu interactions when locked
-            ["click", "dblclick", "mousedown", "mouseup", "pointerdown", "pointerup", "touchstart", "touchmove", "touchend", "wheel", "contextmenu"].forEach((evtName) => {
-                window.addEventListener(
-                    evtName,
-                    (e) => {
-                        if (isLockModeActive) {
-                            e.preventDefault();
-                            e.stopImmediatePropagation();
-                        }
-                    },
-                    { capture: true, passive: false }
-                );
+                    e.preventDefault();
+                    e.stopPropagation();
+                    e.stopImmediatePropagation();
+                }, { capture: true, passive: false });
             });
 
             // ==========================================
@@ -1875,7 +1872,7 @@
                         },
                         {
                             heading: "第三條 — 禁止駭客行為",
-                            body: "訪客不得对本網站或其系統進行駭客攻擊、破解、惡意爬取或任何干擾行為。嚴禁任何未經授權之存取嘗試。"
+                            body: "訪客不得對本網站或其系統進行駭客攻擊、破解、惡意爬取或任何干擾行為。嚴禁任何未經授權之存取嘗試。"
                         },
                         {
                             heading: "第四條 — 禁止濫用內容",
@@ -2020,6 +2017,22 @@
                                     "Logbook -- K230 -- 第五課 (二) \"用數字作判斷\""
                                 ]
                             }
+                        ]
+                    }
+                ],
+                "2026-12-11": [
+                    {
+                        subject: "英文",
+                        items: [
+                            "English R+S Oral Presentation"
+                        ]
+                    }
+                ],
+                "2026-12-18": [
+                    {
+                        subject: "英文",
+                        items: [
+                            "English R+S Oral Presentation"
                         ]
                     }
                 ]
@@ -2203,6 +2216,14 @@
                         details: []
                     }
                 ],
+                "2026-12-09": [
+                    {
+                        time: "全天",
+                        title: "去澳門大學上課",
+                        isHoliday: false,
+                        details: []
+                    }
+                ],
                 "2026-12-12": [
                     {
                         time: "上午",
@@ -2279,6 +2300,28 @@
                             "後備: 葉柏豪 (30)"
                         ]
                     }
+                ],
+                "2027-01-09": [
+                    {
+                        time: "當日",
+                        title: "第二期學費自動轉賬",
+                        isHoliday: false,
+                        details: []
+                    }
+                ],
+                "2027-01-18": [{ time: "全天 (2027-01-18 ~ 2027-01-23)", title: "國防教育營", isHoliday: false, details: [] }],
+                "2027-01-19": [{ time: "全天 (2027-01-18 ~ 2027-01-23)", title: "國防教育營", isHoliday: false, details: [] }],
+                "2027-01-20": [{ time: "全天 (2027-01-18 ~ 2027-01-23)", title: "國防教育營", isHoliday: false, details: [] }],
+                "2027-01-21": [{ time: "全天 (2027-01-18 ~ 2027-01-23)", title: "國防教育營", isHoliday: false, details: [] }],
+                "2027-01-22": [{ time: "全天 (2027-01-18 ~ 2027-01-23)", title: "國防教育營", isHoliday: false, details: [] }],
+                "2027-01-23": [{ time: "全天 (2027-01-18 ~ 2027-01-23)", title: "國防教育營", isHoliday: false, details: [] }],
+                "2027-01-26": [
+                    {
+                        time: "全天",
+                        title: "橫琴上體育課",
+                        isHoliday: false,
+                        details: []
+                    }
                 ]
             };
 
@@ -2293,19 +2336,19 @@
                 {
                     roleZh: "總控台",
                     roleEn: "Main Console",
-                    student: "蔡智晴 (35)",
+                    student: "關芷晴 (41)",
                     note: ""
                 },
                 {
                     roleZh: "擦黑板",
                     roleEn: "Erasing Blackboard",
-                    student: "許思然 (19)",
+                    student: "關藹琳 (42)",
                     note: ""
                 },
                 {
                     roleZh: "倒垃圾",
                     roleEn: "Taking Out Trash",
-                    student: "鍾鎧濰 (40)",
+                    student: "王梓悠 (1)",
                     note: ""
                 }
             ];
@@ -2623,7 +2666,7 @@
                 renderOfficialLeave();
             });
 
-            // 02. Homework Renderer
+            // 02. Homework Renderer (Supports both grouped half-classes and direct subject item lists)
             let hwCalYear = initialToday.year;
             let hwCalMonth = initialToday.month;
             let selectedHwDate = initialToday.dateStr;
@@ -2664,18 +2707,11 @@
                         container.innerHTML = `<div class="rounded-2xl bg-[#0e0502]/60 border border-amber-500/20 p-6 text-sm text-amber-200/60 text-center">${translations[currentLang].noHwRecord}</div>`;
                     } else {
                         container.innerHTML = list
-                            .map((hw) => `
-                                <div class="space-y-3">
-                                    <div class="flex items-center justify-between gap-2 px-1">
-                                        <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/45 px-3.5 py-1 text-xs sm:text-sm font-bold text-amber-200">
-                                            ${hw.subject}
-                                        </span>
-                                    </div>
-                                    ${
-                                        hw.groups && hw.groups.length > 0
-                                            ? hw.groups
-                                                  .map(
-                                                      (grp) => `
+                            .map((hw) => {
+                                const groupsHtml = Array.isArray(hw.groups) && hw.groups.length > 0
+                                    ? hw.groups
+                                        .map(
+                                            (grp) => `
                                             <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-2.5">
                                                 <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-500/20">
                                                     <h4 class="text-sm sm:text-base font-bold text-amber-300">${grp.groupName}</h4>
@@ -2700,33 +2736,42 @@
                                                 </div>
                                             </div>
                                         `
-                                                  )
-                                                  .join("")
-                                            : ""
-                                    }
-                                    ${
-                                        hw.items && hw.items.length > 0
-                                            ? `
-                                            <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-2">
-                                                ${hw.items
-                                                    .map((rawItem, idx) => {
-                                                        const cleaned = rawItem.replace(/^\s*\d+\.\s*/, "");
-                                                        return `
-                                                            <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2.5 flex items-start gap-3">
-                                                                <span class="shrink-0 w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300 mt-0.5">
-                                                                    ${idx + 1}
-                                                                </span>
-                                                                <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${cleaned}</span>
-                                                            </div>
-                                                        `;
-                                                    })
-                                                    .join("")}
-                                            </div>
-                                        `
-                                            : ""
-                                    }
-                                </div>
-                            `)
+                                        )
+                                        .join("")
+                                    : "";
+
+                                const directItemsHtml = Array.isArray(hw.items) && hw.items.length > 0
+                                    ? `
+                                        <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-2">
+                                            ${hw.items
+                                                .map((rawItem, idx) => {
+                                                    const cleaned = rawItem.replace(/^\s*\d+\.\s*/, "");
+                                                    return `
+                                                        <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2.5 flex items-start gap-3">
+                                                            <span class="shrink-0 w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300 mt-0.5">
+                                                                ${idx + 1}
+                                                            </span>
+                                                            <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${cleaned}</span>
+                                                        </div>
+                                                    `;
+                                                })
+                                                .join("")}
+                                        </div>
+                                    `
+                                    : "";
+
+                                return `
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between gap-2 px-1">
+                                            <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/45 px-3.5 py-1 text-xs sm:text-sm font-bold text-amber-200">
+                                                ${hw.subject}
+                                            </span>
+                                        </div>
+                                        ${groupsHtml}
+                                        ${directItemsHtml}
+                                    </div>
+                                `;
+                            })
                             .join("");
                     }
                 }
@@ -3262,6 +3307,10 @@
                     langZhBtn?.classList.add("text-amber-200/75");
                 }
 
+                if (lockModeToastText) {
+                    lockModeToastText.textContent = isScreenLocked ? t.lockActivated : t.lockDeactivated;
+                }
+
                 updateMacauTimeAndStatus();
                 renderOfficialLeave();
                 renderHomework();
@@ -3575,7 +3624,7 @@
             });
 
             document.addEventListener("keydown", (e) => {
-                if (isLockModeActive) return;
+                if (isScreenLocked) return;
                 if (e.key === "Escape") {
                     closeTreatyModal();
                     closeFullScreenClock();
