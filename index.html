@@ -132,17 +132,24 @@
         <!-- ========================================== -->
         <header class="shrink-0 w-full flex flex-wrap items-center justify-between gap-3">
             <!-- Left: School Status Light + Macau Date & Live Clock -->
-            <div class="inline-flex items-center gap-2.5 sm:gap-3 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 sm:px-4 py-2 shadow-[0_0_24px_rgba(245,158,11,0.12)]">
+            <div class="inline-flex flex-wrap items-center gap-2 sm:gap-3 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 sm:px-4 py-2 shadow-[0_0_24px_rgba(245,158,11,0.12)]">
                 <span id="schoolStatusDot" class="w-2.5 h-2.5 rounded-full bg-zinc-400 shrink-0 transition-all duration-300"></span>
-                <span id="schoolStatusText" class="text-xs sm:text-sm font-semibold tracking-wide text-amber-100">放學時段</span>
-                <span class="text-amber-500/35 select-none">|</span>
-                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85">2026年12月09日</span>
-                <span class="text-amber-500/35 select-none">|</span>
-                <span id="macauClockText" class="font-mono text-xs sm:text-sm font-semibold text-amber-300 tabular-nums">10:32:00</span>
+                <span id="schoolStatusText" class="text-xs sm:text-sm font-bold text-amber-100 whitespace-nowrap">上課中</span>
+                <span class="h-3.5 w-px bg-amber-500/30"></span>
+                <span id="macauDateText" class="font-mono text-xs sm:text-sm text-amber-200/85 whitespace-nowrap">----年--月--日</span>
+                <span id="macauClockText" class="font-mono text-xs sm:text-sm font-bold text-amber-300 tabular-nums whitespace-nowrap">--:--:--</span>
             </div>
 
-            <!-- Right: User Controls (Post-Login) + Persistent Language Switcher -->
+            <!-- Right: Version Badge + User Controls (Post-Login) + Persistent Language Switcher -->
             <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+                <!-- Portal Version Badge (Visible on Login & Post-Login, Next to Username) -->
+                <div
+                    id="portalVersionBadge"
+                    class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
+                >
+                    v.2.0
+                </div>
+
                 <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
                 <div id="dashboardUserControls" class="hidden items-center gap-2 sm:gap-2.5 flex-wrap">
                     <div class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 text-xs sm:text-sm text-amber-200">
@@ -888,7 +895,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                         <div>
                             <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-10 (四)</h3>
+                            <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-09 (星期三)</h3>
                         </div>
                         <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                             S2F
@@ -1650,6 +1657,12 @@
 
         // 4. Main Portal Controller
         function initPortal() {
+            const PORTAL_VERSION = "2.0";
+            const portalVersionBadge = document.getElementById("portalVersionBadge");
+            if (portalVersionBadge) {
+                portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
+            }
+
             let currentLang = "zh";
             let treatyViewLang = "zh";
             let hasAgreedToTreaty = false;
@@ -1734,7 +1747,7 @@
                     noTestRecord: "此日期沒有測驗安排。",
                     noActRecord: "此日期沒有學校活動或假期。",
                     dutyScheduleLabel: "值日安排日期",
-                    dutyDateTitle: "2026-12-10 (四)",
+                    dutyDateTitle: "2026-12-09 (星期三)",
                     dutySpecialTitle: "特別提醒",
                     dutySpecialBody: "鍾鎧汶 (39) -- 3天",
                     lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
@@ -1819,7 +1832,7 @@
                     noTestRecord: "No tests scheduled on this date.",
                     noActRecord: "No school activities or holidays on this date.",
                     dutyScheduleLabel: "DUTY ROSTER DATE",
-                    dutyDateTitle: "2026-12-10 (Thu)",
+                    dutyDateTitle: "2026-12-09 (Wednesday)",
                     dutySpecialTitle: "Special Reminder",
                     dutySpecialBody: "鍾鎧汶 (39) -- 3天 (3 Days)",
                     lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
