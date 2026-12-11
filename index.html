@@ -147,7 +147,7 @@
                         id="portalVersionBadge"
                         class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
                     >
-                        v.3.0.0
+                        v.4.0.0
                     </div>
 
                     <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
@@ -156,6 +156,15 @@
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                             <span id="loggedInUserBadge" class="font-mono font-medium">School_whiteboard</span>
                         </div>
+
+                        <button
+                            type="button"
+                            id="openAccountBtn"
+                            data-i18n="accountBtn"
+                            class="hidden rounded-full bg-[#1a0b05]/85 hover:bg-amber-500/20 backdrop-blur-xl border border-amber-500/30 hover:border-amber-400/70 px-3.5 py-1.5 text-xs sm:text-sm font-medium text-amber-100 hover:text-amber-50 transition-all cursor-pointer"
+                        >
+                            帳戶
+                        </button>
 
                         <button
                             type="button"
@@ -465,6 +474,8 @@
                             </div>
                             <h3 data-i18n="cat9" class="text-lg sm:text-xl font-bold text-amber-50 group-hover:text-amber-200 transition-colors">人數統計</h3>
                         </button>
+
+
                     </div>
                 </section>
 
@@ -1119,6 +1130,66 @@
                         <span class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide"><span data-i18n="lastUpdatedLabel">最後更新時間</span>: 2026-12-10 15:30</span>
                     </div>
                 </section>
+
+                <section id="accountView" class="hidden opacity-0 translate-y-4 transition-all duration-500 ease-out flex-1 min-h-0 w-full flex-col mt-2.5 sm:mt-3.5">
+                    <div class="shrink-0 w-full flex flex-wrap items-center justify-between gap-3 mb-2.5 sm:mb-3">
+                        <button type="button" id="backFromAccountBtn" class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/80 hover:bg-amber-500/20 backdrop-blur-md border border-amber-500/35 hover:border-amber-400/70 px-5 py-2.5 text-base sm:text-lg font-medium text-amber-200 hover:text-amber-50 transition-all cursor-pointer">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
+                            <span data-i18n="backBtn">返回主選單</span>
+                        </button>
+                        <div class="flex items-center gap-2.5">
+                            <span class="font-mono text-xs sm:text-sm tracking-widest text-amber-400/80">👤</span>
+                            <span class="text-amber-500/40">/</span>
+                            <h2 data-i18n="accountTitle" class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide text-amber-100">帳戶</h2>
+                        </div>
+                    </div>
+                    <div class="shrink-0 flex flex-wrap gap-2 sm:gap-3 mb-3 sm:mb-4">
+                        <button type="button" data-acct-tab="password" data-i18n="acctTabPassword" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">更改密碼</button>
+                        <button type="button" data-acct-tab="send" data-i18n="acctTabSend" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">發送訊息</button>
+                        <button type="button" data-acct-tab="sent" data-i18n="acctTabSent" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">已發送訊息</button>
+                        <button type="button" data-acct-tab="inbox" data-i18n="acctTabInbox" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">收件箱</button>
+                    </div>
+                    <div class="flex-1 min-h-0 flex flex-col overflow-hidden pb-2">
+                        <div data-acct-panel="password" class="hidden rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 p-5 sm:p-8 lg:p-10 shadow-[0_0_35px_rgba(245,158,11,0.14)] flex-col flex-1 min-h-0 w-full overflow-y-auto">
+                            <h3 data-i18n="acctTabPassword" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50 mb-4">更改密碼</h3>
+                            <form id="changePwForm" class="flex flex-col gap-3 sm:gap-4 w-full flex-1" autocomplete="off">
+                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="pwOldLabel">舊密碼</label>
+                                <input type="password" id="pwOldInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35" autocomplete="off" />
+                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="pwNewLabel">新密碼</label>
+                                <input type="password" id="pwNewInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35" autocomplete="new-password" />
+                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="pwRepeatLabel">重複新密碼</label>
+                                <input type="password" id="pwRepeatInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35" autocomplete="new-password" />
+                                <p id="pwMsg" class="hidden text-lg sm:text-xl"></p>
+                                <div><button type="submit" id="pwSubmitBtn" data-i18n="pwSubmitBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 px-8 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl font-bold text-stone-950 shadow-[0_0_14px_rgba(245,158,11,0.35)] transition-all cursor-pointer disabled:opacity-50">確認更改</button></div>
+                            </form>
+                        </div>
+                        <div data-acct-panel="send" class="hidden rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 p-5 sm:p-8 lg:p-10 shadow-[0_0_35px_rgba(245,158,11,0.14)] flex-col flex-1 min-h-0 w-full overflow-y-auto">
+                            <h3 data-i18n="acctTabSend" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50 mb-4">發送訊息</h3>
+                            <form id="sendMsgForm" class="flex flex-col gap-3 flex-1 min-h-0 w-full" autocomplete="off">
+                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="msgTopicLabel">主題</label>
+                                <select id="msgTopicSelect" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35"></select>
+                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="msgBodyLabel">內容</label>
+                                <textarea id="msgBodyInput" rows="6" maxlength="3000" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35 resize-none flex-1 min-h-[12rem]"></textarea>
+                                <p id="sendMsgStatus" class="hidden text-lg sm:text-xl"></p>
+                                <div><button type="submit" id="sendMsgBtn" data-i18n="msgSendBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 px-8 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl font-bold text-stone-950 shadow-[0_0_14px_rgba(245,158,11,0.35)] transition-all cursor-pointer disabled:opacity-50">發送</button></div>
+                            </form>
+                        </div>
+                        <div data-acct-panel="sent" class="hidden flex-col gap-3 flex-1 min-h-0 w-full">
+                            <div class="shrink-0 flex items-center justify-between gap-2 mb-1">
+                                <h3 data-i18n="acctTabSent" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50">已發送訊息</h3>
+                                <button type="button" id="refreshSentBtn" data-i18n="refreshBtn" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">重新整理</button>
+                            </div>
+                            <div id="sentMsgList" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 pr-1"></div>
+                        </div>
+                        <div data-acct-panel="inbox" class="hidden flex-col gap-3 flex-1 min-h-0 w-full">
+                            <div class="shrink-0 flex items-center justify-between gap-2 mb-1">
+                                <h3 data-i18n="acctTabInbox" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50">收件箱</h3>
+                                <button type="button" id="refreshInboxBtn" data-i18n="refreshBtn" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">重新整理</button>
+                            </div>
+                            <div id="inboxMsgList" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 pr-1"></div>
+                        </div>
+                    </div>
+                </section>
             </main>
 
             <!-- ========================================== -->
@@ -1428,7 +1499,7 @@
         <script type="module">
             import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
             import { getAuth, signInAnonymously, signInWithCustomToken, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-            import { getFirestore, collection, doc, getDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+            import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, addDoc, query, where, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
             // 1. Firebase Configuration (Supports injected __firebase_config or direct Secondary-remarks config)
             const FALLBACK_FIREBASE_CONFIG = {
@@ -1745,7 +1816,7 @@
 
             // 4. Main Portal Controller
             function initPortal() {
-                const PORTAL_VERSION = "3.0.0";
+                const PORTAL_VERSION = "4.0.0";
                 const portalVersionBadge = document.getElementById("portalVersionBadge");
                 if (portalVersionBadge) {
                     portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
@@ -1764,6 +1835,60 @@
 
                 const translations = {
                     zh: {
+                        accountBtn: "帳戶",
+                        accountTitle: "帳戶",
+                        acctTabPassword: "更改密碼",
+                        acctTabSend: "發送訊息",
+                        acctTabSent: "已發送訊息",
+                        acctTabInbox: "收件箱",
+                        pwOldLabel: "舊密碼",
+                        pwNewLabel: "新密碼",
+                        pwRepeatLabel: "重複新密碼",
+                        pwSubmitBtn: "確認更改",
+                        pwErrEmpty: "請填寫所有欄位，新密碼不可為空。",
+                        pwErrMismatch: "兩次輸入的新密碼不一致。",
+                        pwErrSame: "新密碼不可與舊密碼相同。",
+                        pwErrOld: "舊密碼不正確。",
+                        pwErrServer: "更改失敗，請稍後再試。",
+                        pwSuccess: "密碼已成功更改。",
+                        msgTopicLabel: "主題",
+                        msgBodyLabel: "內容",
+                        msgSendBtn: "發送",
+                        msgErrEmpty: "請輸入訊息內容。",
+                        msgErrServer: "發送失敗，請稍後再試。",
+                        msgSent: "訊息已發送。",
+                        refreshBtn: "重新整理",
+                        loadingText: "載入中...",
+                        noMessages: "暫時沒有訊息。",
+                        msgDeleteBtn: "刪除",
+                        msgDeleteConfirm: "確定刪除此訊息？（只會從你的帳戶中移除，對方仍可看到）",
+                        msgDeleteErr: "刪除失敗，請稍後再試。",
+                        loadErr: "載入失敗，請稍後再試。",
+                        topic_bug: "回報錯誤",
+                        topic_idea: "提供意見",
+                        topic_leave: "回報公假時間",
+                        topic_question: "詢問班級問題",
+                        topic_info: "提供班級資訊",
+                        topic_test: "回報測驗/考試日期",
+                        status_found: "找到錯誤",
+                        status_notFound: "找不到錯誤",
+                        status_adopted: "採納意見",
+                        status_rejected: "不採納意見",
+                        status_recorded: "已記錄",
+                        status_notRecorded: "未記錄",
+                        role_students: "學生",
+                        role_teachers: "老師",
+                        role_developer: "開發者",
+                        role_guest: "訪客",
+                        msgFrom: "發送者",
+                        msgReply: "回覆",
+                        msgNoReply: "尚未回覆",
+                        replyTitlePh: "回覆標題",
+                        replyTextPh: "回覆內容（選填）",
+                        replyStatusNone: "（未設定狀態）",
+                        replySaveBtn: "儲存回覆",
+                        replySaved: "已儲存。",
+                        replyErr: "儲存失敗。",
                         statusInClass: "上課中",
                         statusRecess: "小息",
                         statusLunch: "午飯",
@@ -1852,6 +1977,60 @@
                         weekdays: ["日", "一", "二", "三", "四", "五", "六"]
                     },
                     en: {
+                        accountBtn: "Account",
+                        accountTitle: "Account",
+                        acctTabPassword: "Change Password",
+                        acctTabSend: "Send Message",
+                        acctTabSent: "Sent Messages",
+                        acctTabInbox: "Inbox",
+                        pwOldLabel: "Old password",
+                        pwNewLabel: "New password",
+                        pwRepeatLabel: "Repeat new password",
+                        pwSubmitBtn: "Confirm",
+                        pwErrEmpty: "Please fill in all fields; the new password cannot be empty.",
+                        pwErrMismatch: "The new passwords do not match.",
+                        pwErrSame: "The new password must differ from the old one.",
+                        pwErrOld: "The old password is incorrect.",
+                        pwErrServer: "Failed to change password. Please try again later.",
+                        pwSuccess: "Password changed successfully.",
+                        msgTopicLabel: "Topic",
+                        msgBodyLabel: "Message",
+                        msgSendBtn: "Send",
+                        msgErrEmpty: "Please enter a message.",
+                        msgErrServer: "Failed to send. Please try again later.",
+                        msgSent: "Message sent.",
+                        refreshBtn: "Refresh",
+                        loadingText: "Loading...",
+                        noMessages: "No messages yet.",
+                        msgDeleteBtn: "Delete",
+                        msgDeleteConfirm: "Delete this message? (It is removed from your account only; the other party can still see it.)",
+                        msgDeleteErr: "Delete failed. Please try again later.",
+                        loadErr: "Failed to load. Please try again later.",
+                        topic_bug: "Report a Bug",
+                        topic_idea: "Give Feedback",
+                        topic_leave: "Report Official Leave",
+                        topic_question: "Class Question",
+                        topic_info: "Class Information",
+                        topic_test: "Report Test/Exam Date",
+                        status_found: "Bug Found",
+                        status_notFound: "Bug Not Found",
+                        status_adopted: "Idea Adopted",
+                        status_rejected: "Idea Not Adopted",
+                        status_recorded: "Recorded",
+                        status_notRecorded: "Not Recorded",
+                        role_students: "Student",
+                        role_teachers: "Teacher",
+                        role_developer: "Developer",
+                        role_guest: "Guest",
+                        msgFrom: "From",
+                        msgReply: "Reply",
+                        msgNoReply: "No reply yet",
+                        replyTitlePh: "Reply title",
+                        replyTextPh: "Reply text (optional)",
+                        replyStatusNone: "(no status)",
+                        replySaveBtn: "Save Reply",
+                        replySaved: "Saved.",
+                        replyErr: "Failed to save.",
                         statusInClass: "In Class",
                         statusRecess: "Recess",
                         statusLunch: "Lunch Break",
@@ -3807,7 +3986,8 @@
                     "今日總覽": document.getElementById("todaySummaryView"),
                     "計時器與全屏時間": document.getElementById("timerClockHubView"),
                     "人數統計": document.getElementById("headcountHubView"),
-                    "聖誕攤位": document.getElementById("xmasBoothView")
+                    "聖誕攤位": document.getElementById("xmasBoothView"),
+                    account: document.getElementById("accountView")
                 };
 
                 const fullScreenClockView = document.getElementById("fullScreenClockView");
@@ -4172,6 +4352,9 @@
                         appShell?.classList.remove("overflow-hidden");
                     }
                     syncViewportBounds();
+                    if (typeof updateAccountEntryVisibility === "function") {
+                        try { updateAccountEntryVisibility(); } catch (_) {}
+                    }
                 }
 
                 document.querySelectorAll(".category-btn").forEach((btn) => {
@@ -4244,6 +4427,10 @@
 
                 function resetToLoginScreen() {
                     isAuthenticated = false;
+                    currentUsername = null;
+                    currentRole = null;
+                    currentAccountSource = null;
+                    updateAccountEntryVisibility();
                     explicitSubmitAttempted = false;
                     hasAgreedToTreaty = false;
                     updateTreatyAgreeUI();
@@ -4283,6 +4470,409 @@
                     });
                 });
 
+                // ==========================================
+                // ROLE-BASED ACCOUNT FEATURES (password / messages / inbox)
+                // ==========================================
+                let currentUsername = null;
+                let currentRole = null; // "developer" | "teachers" | "students" | "guest" | null
+                let currentAccountSource = null; // { type: "root"|"accounts", docId, field }
+                const ROLE_PRIORITY = ["developer", "teachers", "students", "guest"];
+                const TOPICS_BY_ROLE = {
+                    students: ["bug", "idea", "leave", "question"],
+                    teachers: ["bug", "idea", "info", "leave", "test"]
+                };
+                const STATUS_BY_TOPIC = {
+                    bug: ["found", "notFound"],
+                    idea: ["adopted", "rejected"],
+                    leave: ["recorded", "notRecorded"],
+                    test: ["recorded", "notRecorded"]
+                };
+                const messagesColRef = () => collection(firebaseDb, "artifacts", appId, "messages");
+                const openAccountBtn = document.getElementById("openAccountBtn");
+                let activeAcctTab = "password";
+
+                const ROLE_KEY_ALIASES = {
+                    developer: ["developer", "developers", "dev", "devs"],
+                    teachers: ["teachers", "teacher"],
+                    students: ["students", "student"],
+                    guest: ["guest", "guests"]
+                };
+                const normName = (v) => String(v == null ? "" : v).replace(/[\s\u200b\u3000]+/g, "").toLowerCase();
+                function roleListToArray(v) {
+                    if (Array.isArray(v)) return v;
+                    if (typeof v === "string") return v.split(/[,，;\n]/);
+                    if (v && typeof v === "object") return Object.keys(v).concat(Object.values(v).filter((x) => typeof x === "string"));
+                    return [];
+                }
+                function determineRole(rootData, username, extraDatas) {
+                    const me = normName(username);
+                    if (!me) return null;
+                    const sources = [rootData].concat(extraDatas || []).filter((d) => d && typeof d === "object");
+                    for (const role of ROLE_PRIORITY) {
+                        for (const data of sources) {
+                            for (const [key, val] of Object.entries(data)) {
+                                if (!ROLE_KEY_ALIASES[role].includes(normName(key))) continue;
+                                if (roleListToArray(val).some((u) => normName(u) === me)) return role;
+                            }
+                        }
+                    }
+                    // explicit role field on an accounts doc, e.g. { username, password, role: "student" }
+                    for (const data of sources) {
+                        if (normName(data.username) !== me || !data.role) continue;
+                        const r = normName(data.role);
+                        for (const role of ROLE_PRIORITY) if (ROLE_KEY_ALIASES[role].includes(r)) return role;
+                    }
+                    return null;
+                }
+
+                function allowedAcctTabs() {
+                    if (currentRole === "developer") return ["password", "inbox"];
+                    if (currentRole === "students" || currentRole === "teachers") return ["password", "send", "sent"];
+                    return [];
+                }
+
+                function updateAccountEntryVisibility() {
+                    const tabs = allowedAcctTabs();
+                    const show = !!(isAuthenticated && tabs.length);
+                    openAccountBtn?.classList.toggle("hidden", !show);
+                    document.querySelectorAll("[data-acct-tab]").forEach((b) => {
+                        b.classList.toggle("hidden", !tabs.includes(b.getAttribute("data-acct-tab")));
+                    });
+                }
+
+                function tr(key) {
+                    const t = translations[currentLang] || translations.zh;
+                    return t[key] || translations.zh[key] || key;
+                }
+
+                function el(tag, cls, text) {
+                    const e = document.createElement(tag);
+                    if (cls) e.className = cls;
+                    if (text !== undefined && text !== null) e.textContent = String(text);
+                    return e;
+                }
+
+                function showMsg(node, text, ok) {
+                    if (!node) return;
+                    node.textContent = text;
+                    node.classList.remove("hidden", "text-rose-300", "text-emerald-300");
+                    node.classList.add(ok ? "text-emerald-300" : "text-rose-300");
+                }
+
+                function fmtTime(ms) {
+                    if (!ms) return "";
+                    try {
+                        return new Date(ms).toLocaleString(currentLang === "en" ? "en-GB" : "zh-HK", { timeZone: "Asia/Macau", hour12: false });
+                    } catch (_) { return new Date(ms).toISOString(); }
+                }
+
+                function tsToMs(v) {
+                    if (!v) return 0;
+                    if (typeof v === "number") return v;
+                    if (typeof v.toMillis === "function") return v.toMillis();
+                    return 0;
+                }
+
+                function switchAcctTab(tab) {
+                    const tabs = allowedAcctTabs();
+                    if (!tabs.includes(tab)) tab = tabs[0];
+                    if (!tab) return;
+                    activeAcctTab = tab;
+                    document.querySelectorAll("[data-acct-tab]").forEach((b) => {
+                        const on = b.getAttribute("data-acct-tab") === tab;
+                        b.classList.toggle("bg-amber-500", on);
+                        b.classList.toggle("text-stone-950", on);
+                        b.classList.toggle("text-amber-200", !on);
+                        b.classList.toggle("bg-[#1a0b05]/80", !on);
+                    });
+                    document.querySelectorAll("[data-acct-panel]").forEach((p) => {
+                        const on = p.getAttribute("data-acct-panel") === tab;
+                        p.classList.toggle("hidden", !on);
+                        if (p.classList.contains("flex-col")) p.classList.toggle("flex", on);
+                    });
+                    if (tab === "send") populateTopicSelect();
+                    if (tab === "sent") loadSentMessages();
+                    if (tab === "inbox") loadInbox();
+                }
+
+                document.querySelectorAll("[data-acct-tab]").forEach((b) => {
+                    b.addEventListener("click", () => switchAcctTab(b.getAttribute("data-acct-tab")));
+                });
+
+                function openAccountView() {
+                    if (!isAuthenticated || !allowedAcctTabs().length) return;
+                    switchView("account");
+                    switchAcctTab(allowedAcctTabs().includes(activeAcctTab) ? activeAcctTab : allowedAcctTabs()[0]);
+                }
+                openAccountBtn?.addEventListener("click", openAccountView);
+                document.getElementById("backFromAccountBtn")?.addEventListener("click", () => {
+                    if (isAuthenticated) switchView("dashboard");
+                });
+
+                // ---- Change password ----
+                const changePwForm = document.getElementById("changePwForm");
+                changePwForm?.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const msg = document.getElementById("pwMsg");
+                    const btn = document.getElementById("pwSubmitBtn");
+                    const oldPw = document.getElementById("pwOldInput").value;
+                    const newPw = document.getElementById("pwNewInput").value;
+                    const rep = document.getElementById("pwRepeatInput").value;
+                    if (!currentUsername || !currentAccountSource || !allowedAcctTabs().includes("password")) return;
+                    if (!oldPw || !newPw || !rep) return showMsg(msg, tr("pwErrEmpty"), false);
+                    if (newPw !== rep) return showMsg(msg, tr("pwErrMismatch"), false);
+                    if (newPw === oldPw) return showMsg(msg, tr("pwErrSame"), false);
+                    btn.disabled = true;
+                    try {
+                        const src = currentAccountSource;
+                        const ref = src.type === "accounts"
+                            ? doc(firebaseDb, "artifacts", appId, "public", "data", "accounts", src.docId)
+                            : doc(firebaseDb, "artifacts", appId);
+                        const snap = await getDoc(ref);
+                        const data = snap.exists() ? snap.data() : null;
+                        if (!data || String(data[src.field]) !== oldPw) {
+                            showMsg(msg, tr("pwErrOld"), false);
+                            return;
+                        }
+                        await updateDoc(ref, { [src.field]: newPw });
+                        changePwForm.reset();
+                        showMsg(msg, tr("pwSuccess"), true);
+                    } catch (err) {
+                        console.error("Change password error:", err);
+                        showMsg(msg, tr("pwErrServer"), false);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                });
+
+                // ---- Send message ----
+                function populateTopicSelect() {
+                    const sel = document.getElementById("msgTopicSelect");
+                    if (!sel) return;
+                    const prev = sel.value;
+                    sel.replaceChildren();
+                    (TOPICS_BY_ROLE[currentRole] || []).forEach((k) => {
+                        const o = el("option", "bg-[#160904]", tr("topic_" + k));
+                        o.value = k;
+                        sel.appendChild(o);
+                    });
+                    if (prev && [...sel.options].some((o) => o.value === prev)) sel.value = prev;
+                }
+
+                document.getElementById("sendMsgForm")?.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const status = document.getElementById("sendMsgStatus");
+                    const btn = document.getElementById("sendMsgBtn");
+                    const topic = document.getElementById("msgTopicSelect").value;
+                    const bodyEl = document.getElementById("msgBodyInput");
+                    const body = bodyEl.value.trim();
+                    if (!(TOPICS_BY_ROLE[currentRole] || []).includes(topic)) return;
+                    if (!body) return showMsg(status, tr("msgErrEmpty"), false);
+                    btn.disabled = true;
+                    try {
+                        await addDoc(messagesColRef(), {
+                            from: currentUsername,
+                            role: currentRole,
+                            topic,
+                            body,
+                            createdAt: serverTimestamp(),
+                            createdAtMs: Date.now(),
+                            status: null,
+                            replyTitle: "",
+                            replyText: "",
+                            repliedAt: null
+                        });
+                        bodyEl.value = "";
+                        showMsg(status, tr("msgSent"), true);
+                    } catch (err) {
+                        console.error("Send message error:", err);
+                        showMsg(status, tr("msgErrServer"), false);
+                    } finally {
+                        btn.disabled = false;
+                    }
+                });
+
+                // ---- Rendering helpers ----
+                const MSG_CARD = "w-full rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/35 p-5 sm:p-7 lg:p-8 shadow-[0_0_24px_rgba(245,158,11,0.1)] flex flex-col gap-3 sm:gap-4 text-lg sm:text-xl";
+                const CHIP = "inline-flex items-center rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 text-base sm:text-lg font-semibold text-amber-200";
+
+                function renderMsgHeader(m, showSender) {
+                    const head = el("div", "flex flex-wrap items-center gap-2");
+                    head.appendChild(el("span", CHIP, tr("topic_" + m.topic)));
+                    if (showSender) {
+                        head.appendChild(el("span", "font-mono text-lg sm:text-xl text-amber-100", m.from || "?"));
+                        head.appendChild(el("span", "text-base sm:text-lg text-amber-300/70", tr("role_" + m.role)));
+                    }
+                    head.appendChild(el("span", "ml-auto text-base sm:text-lg font-mono text-amber-200/60", fmtTime(m.createdAtMs || tsToMs(m.createdAt))));
+                    return head;
+                }
+
+                function renderReplyBlock(m) {
+                    const box = el("div", "rounded-2xl bg-[#160904]/80 border border-amber-500/20 p-4 sm:p-5 text-lg sm:text-xl flex flex-col gap-2");
+                    const hasReply = m.status || m.replyTitle || m.replyText;
+                    if (!hasReply) {
+                        box.appendChild(el("span", "text-amber-200/50 italic", tr("msgNoReply")));
+                        return box;
+                    }
+                    const top = el("div", "flex flex-wrap items-center gap-2");
+                    top.appendChild(el("span", "text-base sm:text-lg text-amber-300/70", tr("msgReply")));
+                    if (m.status) top.appendChild(el("span", "inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-1 text-base sm:text-lg font-semibold text-emerald-200", tr("status_" + m.status)));
+                    const rMs = tsToMs(m.repliedAt);
+                    if (rMs) top.appendChild(el("span", "ml-auto text-base sm:text-lg font-mono text-amber-200/50", fmtTime(rMs)));
+                    box.appendChild(top);
+                    if (m.replyTitle) box.appendChild(el("p", "font-bold text-amber-50", m.replyTitle));
+                    if (m.replyText) box.appendChild(el("p", "text-amber-100/90 whitespace-pre-wrap break-words", m.replyText));
+                    return box;
+                }
+
+                async function fetchMessages(onlyMine) {
+                    const q = onlyMine ? query(messagesColRef(), where("from", "==", currentUsername)) : messagesColRef();
+                    const snap = await getDocs(q);
+                    const list = [];
+                    snap.forEach((d) => {
+                        const data = d.data() || {};
+                        if (Array.isArray(data.hiddenFor) && data.hiddenFor.includes(currentUsername)) return;
+                        list.push({ id: d.id, ...data });
+                    });
+                    list.sort((a, b) => (b.createdAtMs || tsToMs(b.createdAt)) - (a.createdAtMs || tsToMs(a.createdAt)));
+                    return list;
+                }
+
+                function renderDeleteBtn(m, card, reload) {
+                    const btn = el("button", "self-end rounded-full bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/50 hover:border-rose-300 px-6 py-2.5 text-lg sm:text-xl font-bold text-rose-200 transition-all cursor-pointer disabled:opacity-50", tr("msgDeleteBtn"));
+                    btn.type = "button";
+                    btn.addEventListener("click", async () => {
+                        if (!currentUsername || !confirm(tr("msgDeleteConfirm"))) return;
+                        btn.disabled = true;
+                        try {
+                            await updateDoc(doc(firebaseDb, "artifacts", appId, "messages", m.id), {
+                                hiddenFor: arrayUnion(currentUsername)
+                            });
+                            card.remove();
+                            reload();
+                        } catch (err) {
+                            console.error("Delete message error:", err);
+                            alert(tr("msgDeleteErr"));
+                            btn.disabled = false;
+                        }
+                    });
+                    return btn;
+                }
+
+                async function loadSentMessages() {
+                    const box = document.getElementById("sentMsgList");
+                    if (!box || !currentUsername) return;
+                    box.replaceChildren(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("loadingText")));
+                    try {
+                        const list = await fetchMessages(true);
+                        box.replaceChildren();
+                        if (!list.length) box.appendChild(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("noMessages")));
+                        list.forEach((m) => {
+                            const card = el("div", MSG_CARD);
+                            card.appendChild(renderMsgHeader(m, false));
+                            card.appendChild(el("p", "text-xl sm:text-2xl text-amber-50 whitespace-pre-wrap break-words", m.body || ""));
+                            card.appendChild(renderReplyBlock(m));
+                            card.appendChild(renderDeleteBtn(m, card, loadSentMessages));
+                            box.appendChild(card);
+                        });
+                    } catch (err) {
+                        console.error("Load sent messages error:", err);
+                        box.replaceChildren(el("p", "text-xl sm:text-2xl text-rose-300", tr("loadErr")));
+                    }
+                }
+
+                const INPUT_CLS = "w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl text-amber-50 placeholder-amber-200/35";
+
+                function renderReplyEditor(m) {
+                    const wrap = el("div", "flex flex-col gap-2 border-t border-amber-500/20 pt-3");
+                    const statuses = STATUS_BY_TOPIC[m.topic];
+                    let sel = null, titleIn = null;
+                    if (statuses) {
+                        sel = el("select", INPUT_CLS);
+                        const none = el("option", "bg-[#160904]", tr("replyStatusNone"));
+                        none.value = "";
+                        sel.appendChild(none);
+                        statuses.forEach((s) => {
+                            const o = el("option", "bg-[#160904]", tr("status_" + s));
+                            o.value = s;
+                            sel.appendChild(o);
+                        });
+                        sel.value = statuses.includes(m.status) ? m.status : "";
+                        wrap.appendChild(sel);
+                    } else {
+                        titleIn = el("input", INPUT_CLS);
+                        titleIn.type = "text";
+                        titleIn.placeholder = tr("replyTitlePh");
+                        titleIn.value = m.replyTitle || "";
+                        wrap.appendChild(titleIn);
+                    }
+                    const ta = el("textarea", INPUT_CLS + " resize-y");
+                    ta.rows = 3;
+                    ta.placeholder = tr("replyTextPh");
+                    ta.value = m.replyText || "";
+                    wrap.appendChild(ta);
+                    const row = el("div", "flex items-center gap-3");
+                    const btn = el("button", "rounded-full bg-amber-500 hover:bg-amber-400 px-6 py-2.5 sm:py-3 text-lg sm:text-xl font-bold text-stone-950 transition-all cursor-pointer disabled:opacity-50", tr("replySaveBtn"));
+                    btn.type = "button";
+                    const note = el("span", "hidden text-base sm:text-lg");
+                    row.append(btn, note);
+                    wrap.appendChild(row);
+                    btn.addEventListener("click", async () => {
+                        if (currentRole !== "developer") return;
+                        btn.disabled = true;
+                        try {
+                            await updateDoc(doc(firebaseDb, "artifacts", appId, "messages", m.id), {
+                                status: sel ? (sel.value || null) : null,
+                                replyTitle: titleIn ? titleIn.value.trim() : "",
+                                replyText: ta.value.trim(),
+                                repliedAt: serverTimestamp()
+                            });
+                            showMsg(note, tr("replySaved"), true);
+                            loadInbox();
+                        } catch (err) {
+                            console.error("Save reply error:", err);
+                            showMsg(note, tr("replyErr"), false);
+                        } finally {
+                            btn.disabled = false;
+                        }
+                    });
+                    return wrap;
+                }
+
+                async function loadInbox() {
+                    const box = document.getElementById("inboxMsgList");
+                    if (!box || currentRole !== "developer") return;
+                    box.replaceChildren(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("loadingText")));
+                    try {
+                        const list = await fetchMessages(false);
+                        box.replaceChildren();
+                        if (!list.length) box.appendChild(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("noMessages")));
+                        list.forEach((m) => {
+                            const card = el("div", MSG_CARD);
+                            card.appendChild(renderMsgHeader(m, true));
+                            card.appendChild(el("p", "text-xl sm:text-2xl text-amber-50 whitespace-pre-wrap break-words", m.body || ""));
+                            card.appendChild(renderReplyBlock(m));
+                            card.appendChild(renderReplyEditor(m));
+                            card.appendChild(renderDeleteBtn(m, card, loadInbox));
+                            box.appendChild(card);
+                        });
+                    } catch (err) {
+                        console.error("Load inbox error:", err);
+                        box.replaceChildren(el("p", "text-xl sm:text-2xl text-rose-300", tr("loadErr")));
+                    }
+                }
+
+                document.getElementById("refreshSentBtn")?.addEventListener("click", loadSentMessages);
+                document.getElementById("refreshInboxBtn")?.addEventListener("click", loadInbox);
+
+                // Re-render dynamic (JS-built) account content when language changes
+                [langZhBtn, langEnBtn].forEach((b) => b?.addEventListener("click", () => {
+                    if (views.account?.classList.contains("hidden")) return;
+                    if (activeAcctTab === "send") populateTopicSelect();
+                    if (activeAcctTab === "sent") loadSentMessages();
+                    if (activeAcctTab === "inbox") loadInbox();
+                }));
+
                 async function verifyAccountWithFirestore(username, password) {
                     if (!firebaseAuth || !firebaseDb) {
                         throw new Error("SERVER_NOT_READY");
@@ -4302,32 +4892,55 @@
                     const accountsSnap = await getDocs(accountsColRef);
                     let matched = false;
 
+                    let matchedSource = null;
+                    const accountDatas = [];
                     accountsSnap.forEach((docSnap) => {
                         const data = docSnap.data();
-                        if (!data) return;
+                        if (data) accountDatas.push(data);
+                        if (!data || matched) return;
                         // Format A: { username: "...", password: "..." }
                         if (String(data.username || "").trim() === username && String(data.password || "") === password) {
                             matched = true;
+                            matchedSource = { type: "accounts", docId: docSnap.id, field: "password" };
                         }
                         // Format B: { [username]: password }
-                        if (Object.prototype.hasOwnProperty.call(data, username) && String(data[username]) === password) {
+                        else if (Object.prototype.hasOwnProperty.call(data, username) && String(data[username]) === password) {
                             matched = true;
+                            matchedSource = { type: "accounts", docId: docSnap.id, field: username };
                         }
                     });
 
-                    if (matched) return true;
-
-                    // 2. Fallback check on artifacts/{appId} document directly
+                    // 2. Root document artifacts/{appId} (passwords fallback + role arrays)
                     const rootAppDocRef = doc(firebaseDb, "artifacts", appId);
-                    const rootAppSnap = await getDoc(rootAppDocRef);
-                    if (rootAppSnap.exists()) {
-                        const rootData = rootAppSnap.data();
-                        if (rootData && Object.prototype.hasOwnProperty.call(rootData, username) && String(rootData[username]) === password) {
-                            return true;
-                        }
+                    let rootData = null;
+                    try {
+                        const rootAppSnap = await getDoc(rootAppDocRef);
+                        if (rootAppSnap.exists()) rootData = rootAppSnap.data() || null;
+                    } catch (err) {
+                        if (!matched) throw err;
+                        console.warn("Role lookup failed:", err);
                     }
 
-                    return false;
+                    if (!matched && rootData && Object.prototype.hasOwnProperty.call(rootData, username) && String(rootData[username]) === password) {
+                        matched = true;
+                        matchedSource = { type: "root", docId: null, field: username };
+                    }
+
+                    if (!matched) return false;
+                    currentUsername = username;
+                    let roleRoot = rootData;
+                    let role = determineRole(roleRoot, username, accountDatas);
+                    if (!role && appId !== "default-app-id") {
+                        try {
+                            const alt = await getDoc(doc(firebaseDb, "artifacts", "default-app-id"));
+                            if (alt.exists()) { roleRoot = alt.data(); role = determineRole(roleRoot, username, accountDatas); }
+                        } catch (err) { console.warn("Role lookup (default-app-id) failed:", err); }
+                    }
+                    console.log("[S2F] login user:", JSON.stringify(username), "appId:", appId, "detected role:", role,
+                        "role arrays:", roleRoot ? Object.fromEntries(Object.entries(roleRoot).filter(([k, v]) => Array.isArray(v))) : null);
+                    currentRole = role;
+                    currentAccountSource = matchedSource;
+                    return true;
                 }
 
                 loginForm?.addEventListener("submit", async (e) => {
@@ -4364,6 +4977,7 @@
                             if (loggedInUserBadge) {
                                 loggedInUserBadge.textContent = username;
                             }
+                            updateAccountEntryVisibility();
                             if (passwordInput) {
                                 passwordInput.value = "";
                             }
