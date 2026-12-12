@@ -91,6 +91,40 @@
                 border-radius: 9999px;
                 background-color: #ffffff;
             }
+                    /* patch5: fluid account view */
+            #accountView.acc-fluid{--acc:clamp(13px,min(1.45vw,2.25vh),28px);font-size:var(--acc);}
+            #accountView .acc-body{min-height:0;}
+            #accountView .acc-minh{min-height:5em;}
+            #accountView [data-acct-panel]{flex:1 1 auto;min-height:0;}
+            #accountView svg.h-4{height:1em;width:1em;}
+            #accountView .acc-t-xs{font-size:calc(var(--acc) * 0.78);line-height:1.35;}
+            #accountView .acc-t-sm{font-size:calc(var(--acc) * 0.86);line-height:1.35;}
+            #accountView .acc-t-base{font-size:calc(var(--acc) * 0.94);line-height:1.35;}
+            #accountView .acc-t-lg{font-size:calc(var(--acc) * 1.0);line-height:1.35;}
+            #accountView .acc-t-xl{font-size:calc(var(--acc) * 1.08);line-height:1.35;}
+            #accountView .acc-t-2xl{font-size:calc(var(--acc) * 1.18);line-height:1.35;}
+            #accountView .acc-t-3xl{font-size:calc(var(--acc) * 1.4);line-height:1.35;}
+            #accountView .acc-t-4xl{font-size:calc(var(--acc) * 1.6);line-height:1.35;}
+            #accountView .acc-gap-2{gap:calc(var(--acc) * 0.340);}
+            #accountView .acc-gap-2_5{gap:calc(var(--acc) * 0.425);}
+            #accountView .acc-gap-3{gap:calc(var(--acc) * 0.510);}
+            #accountView .acc-gap-4{gap:calc(var(--acc) * 0.680);}
+            #accountView .acc-mb-1{margin-bottom:calc(var(--acc) * 0.170);}
+            #accountView .acc-mb-3{margin-bottom:calc(var(--acc) * 0.510);}
+            #accountView .acc-mb-4{margin-bottom:calc(var(--acc) * 0.680);}
+            #accountView.acc-mt-3_5{margin-top:0.625rem}@media (min-width:640px){#accountView.acc-mt-3_5{margin-top:0.875rem};}
+            #accountView .acc-p-10{padding:calc(var(--acc) * 1.700);}
+            #accountView .acc-p-5{padding:calc(var(--acc) * 0.850);}
+            #accountView .acc-p-8{padding:calc(var(--acc) * 1.360);}
+            #accountView .acc-pt-3{padding-top:calc(var(--acc) * 0.510);}
+            #accountView .acc-px-3_5{padding-left:calc(var(--acc) * 0.595);padding-right:calc(var(--acc) * 0.595);}
+            #accountView .acc-px-5{padding-left:calc(var(--acc) * 0.850);padding-right:calc(var(--acc) * 0.850);}
+            #accountView .acc-px-6{padding-left:calc(var(--acc) * 1.020);padding-right:calc(var(--acc) * 1.020);}
+            #accountView .acc-px-8{padding-left:calc(var(--acc) * 1.360);padding-right:calc(var(--acc) * 1.360);}
+            #accountView .acc-py-1{padding-top:calc(var(--acc) * 0.170);padding-bottom:calc(var(--acc) * 0.170);}
+            #accountView .acc-py-2_5{padding-top:calc(var(--acc) * 0.425);padding-bottom:calc(var(--acc) * 0.425);}
+            #accountView .acc-py-3{padding-top:calc(var(--acc) * 0.510);padding-bottom:calc(var(--acc) * 0.510);}
+            #accountView .acc-py-4{padding-top:calc(var(--acc) * 0.680);padding-bottom:calc(var(--acc) * 0.680);}
         </style>
     </head>
     <body class="min-h-[100dvh] w-full bg-[#090402] text-amber-50 selection:bg-amber-500/30 selection:text-amber-100 relative overflow-x-clip">
@@ -147,7 +181,7 @@
                         id="portalVersionBadge"
                         class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
                     >
-                        v.4.0.0
+                        v.5.0.1
                     </div>
 
                     <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
@@ -557,7 +591,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec07" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-07 12:26</span>
+                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -639,7 +673,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec09" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 13:58</span>
+                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -803,7 +837,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedNov30" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-11-30 19:31</span>
+                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -886,7 +920,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec09_1358" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-09 13:58</span>
+                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -917,7 +951,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                             <div>
                                 <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                                <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-10 (星期四)</h3>
+                                <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-14 (星期一)</h3>
                             </div>
                             <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                                 S2F
@@ -932,7 +966,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec10_0814" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-10 08:14</span>
+                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -1067,7 +1101,7 @@
                         </div>
                     </div>
                     <div class="flex-1 min-h-0 w-full flex items-stretch justify-center py-2">
-                        <div class="grid grid-cols-1 grid-rows-2 gap-4 sm:gap-6 w-full h-full">
+                        <div class="grid grid-cols-1 grid-rows-1 gap-4 sm:gap-6 w-full h-full">
                             <button type="button" id="openXmasBoothBtn" class="group relative rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 p-8 sm:p-10 text-left shadow-[0_0_35px_rgba(245,158,11,0.14)] transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] hover:bg-amber-500/18 hover:border-amber-400 hover:shadow-[0_0_45px_rgba(245,158,11,0.32)] hover:-translate-y-0.5 cursor-pointer">
                                 <div class="flex items-center justify-between">
                                     <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/45 flex items-center justify-center text-amber-300 text-2xl">🎪</span>
@@ -1078,20 +1112,10 @@
                                     <p data-i18n="xmasBoothDesc" class="text-xs sm:text-sm text-amber-200/75 mt-2">製作網站 / 製作實物 / 看攤位</p>
                                 </div>
                             </button>
-                            <button type="button" id="xmasPosterBtn" class="group relative rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 p-8 sm:p-10 text-left shadow-[0_0_35px_rgba(245,158,11,0.14)] transition-all duration-300 flex flex-col justify-between h-full min-h-[220px] cursor-default">
-                                <div class="flex items-center justify-between">
-                                    <span class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-400/45 flex items-center justify-center text-amber-300 text-2xl">📜</span>
-                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400/40"></span>
-                                </div>
-                                <div class="mt-6">
-                                    <h3 data-i18n="xmasPosterTitle" class="text-2xl sm:text-3xl font-bold text-amber-50 transition-colors">聖誕壁報</h3>
-                                    <p data-i18n="comingSoon" class="text-xs sm:text-sm text-amber-200/75 mt-2">即將推出</p>
-                                </div>
-                            </button>
                         </div>
                     </div>
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide"><span data-i18n="lastUpdatedLabel">最後更新時間</span>: 2026-12-10 15:30</span>
+                        <span class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide"><span data-i18n="lastUpdatedLabel">最後更新時間</span>: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -1131,62 +1155,62 @@
                     </div>
                 </section>
 
-                <section id="accountView" class="hidden opacity-0 translate-y-4 transition-all duration-500 ease-out flex-1 min-h-0 w-full flex-col mt-2.5 sm:mt-3.5">
-                    <div class="shrink-0 w-full flex flex-wrap items-center justify-between gap-3 mb-2.5 sm:mb-3">
-                        <button type="button" id="backFromAccountBtn" class="inline-flex items-center gap-2 rounded-full bg-[#1a0b05]/80 hover:bg-amber-500/20 backdrop-blur-md border border-amber-500/35 hover:border-amber-400/70 px-5 py-2.5 text-base sm:text-lg font-medium text-amber-200 hover:text-amber-50 transition-all cursor-pointer">
+                <section id="accountView" class="acc-fluid hidden opacity-0 translate-y-4 transition-all duration-500 ease-out flex-1 min-h-0 w-full flex-col acc-mt-3_5">
+                    <div class="shrink-0 w-full flex flex-wrap items-center justify-between acc-gap-3 acc-mb-3">
+                        <button type="button" id="backFromAccountBtn" class="inline-flex items-center rounded-full bg-[#1a0b05]/80 hover:bg-amber-500/20 backdrop-blur-md border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 hover:text-amber-50 transition-all cursor-pointer acc-t-lg acc-gap-2 acc-px-5 acc-py-2_5">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" /></svg>
                             <span data-i18n="backBtn">返回主選單</span>
                         </button>
-                        <div class="flex items-center gap-2.5">
-                            <span class="font-mono text-xs sm:text-sm tracking-widest text-amber-400/80">👤</span>
+                        <div class="flex items-center acc-gap-2_5">
+                            <span class="font-mono tracking-widest text-amber-400/80 acc-t-sm">👤</span>
                             <span class="text-amber-500/40">/</span>
-                            <h2 data-i18n="accountTitle" class="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide text-amber-100">帳戶</h2>
+                            <h2 data-i18n="accountTitle" class="font-bold tracking-wide text-amber-100 acc-t-4xl">帳戶</h2>
                         </div>
                     </div>
-                    <div class="shrink-0 flex flex-wrap gap-2 sm:gap-3 mb-3 sm:mb-4">
-                        <button type="button" data-acct-tab="password" data-i18n="acctTabPassword" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">更改密碼</button>
-                        <button type="button" data-acct-tab="send" data-i18n="acctTabSend" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">發送訊息</button>
-                        <button type="button" data-acct-tab="sent" data-i18n="acctTabSent" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">已發送訊息</button>
-                        <button type="button" data-acct-tab="inbox" data-i18n="acctTabInbox" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">收件箱</button>
+                    <div class="shrink-0 flex flex-wrap acc-gap-3 acc-mb-4">
+                        <button type="button" data-acct-tab="password" data-i18n="acctTabPassword" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 transition-all cursor-pointer acc-t-xl acc-px-6 acc-py-2_5">更改密碼</button>
+                        <button type="button" data-acct-tab="send" data-i18n="acctTabSend" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 transition-all cursor-pointer acc-t-xl acc-px-6 acc-py-2_5">發送訊息</button>
+                        <button type="button" data-acct-tab="sent" data-i18n="acctTabSent" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 transition-all cursor-pointer acc-t-xl acc-px-6 acc-py-2_5">已發送訊息</button>
+                        <button type="button" data-acct-tab="inbox" data-i18n="acctTabInbox" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 transition-all cursor-pointer acc-t-xl acc-px-6 acc-py-2_5">收件箱</button>
                     </div>
-                    <div class="flex-1 min-h-0 flex flex-col overflow-hidden pb-2">
-                        <div data-acct-panel="password" class="hidden rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 p-5 sm:p-8 lg:p-10 shadow-[0_0_35px_rgba(245,158,11,0.14)] flex-col flex-1 min-h-0 w-full overflow-y-auto">
-                            <h3 data-i18n="acctTabPassword" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50 mb-4">更改密碼</h3>
-                            <form id="changePwForm" class="flex flex-col gap-3 sm:gap-4 w-full flex-1" autocomplete="off">
-                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="pwOldLabel">舊密碼</label>
-                                <input type="password" id="pwOldInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35" autocomplete="off" />
-                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="pwNewLabel">新密碼</label>
-                                <input type="password" id="pwNewInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35" autocomplete="new-password" />
-                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="pwRepeatLabel">重複新密碼</label>
-                                <input type="password" id="pwRepeatInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35" autocomplete="new-password" />
-                                <p id="pwMsg" class="hidden text-lg sm:text-xl"></p>
-                                <div><button type="submit" id="pwSubmitBtn" data-i18n="pwSubmitBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 px-8 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl font-bold text-stone-950 shadow-[0_0_14px_rgba(245,158,11,0.35)] transition-all cursor-pointer disabled:opacity-50">確認更改</button></div>
+                    <div class="flex-1 min-h-0 flex flex-col overflow-hidden acc-body pb-2">
+                        <div data-acct-panel="password" class="hidden rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.14)] flex-col flex-1 min-h-0 w-full overflow-y-auto acc-p-10">
+                            <h3 data-i18n="acctTabPassword" class="font-bold text-amber-50 acc-t-4xl acc-mb-4">更改密碼</h3>
+                            <form id="changePwForm" class="flex flex-col w-full flex-1 acc-gap-4" autocomplete="off">
+                                <label class="text-amber-200/80 acc-t-2xl" data-i18n="pwOldLabel">舊密碼</label>
+                                <input type="password" id="pwOldInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-amber-50 placeholder-amber-200/35 acc-t-2xl acc-px-5 acc-py-4" autocomplete="off" />
+                                <label class="text-amber-200/80 acc-t-2xl" data-i18n="pwNewLabel">新密碼</label>
+                                <input type="password" id="pwNewInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-amber-50 placeholder-amber-200/35 acc-t-2xl acc-px-5 acc-py-4" autocomplete="new-password" />
+                                <label class="text-amber-200/80 acc-t-2xl" data-i18n="pwRepeatLabel">重複新密碼</label>
+                                <input type="password" id="pwRepeatInput" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-amber-50 placeholder-amber-200/35 acc-t-2xl acc-px-5 acc-py-4" autocomplete="new-password" />
+                                <p id="pwMsg" class="hidden acc-t-xl"></p>
+                                <div><button type="submit" id="pwSubmitBtn" data-i18n="pwSubmitBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 font-bold text-stone-950 shadow-[0_0_14px_rgba(245,158,11,0.35)] transition-all cursor-pointer disabled:opacity-50 acc-t-2xl acc-px-8 acc-py-4">確認更改</button></div>
                             </form>
                         </div>
-                        <div data-acct-panel="send" class="hidden rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 p-5 sm:p-8 lg:p-10 shadow-[0_0_35px_rgba(245,158,11,0.14)] flex-col flex-1 min-h-0 w-full overflow-y-auto">
-                            <h3 data-i18n="acctTabSend" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50 mb-4">發送訊息</h3>
-                            <form id="sendMsgForm" class="flex flex-col gap-3 flex-1 min-h-0 w-full" autocomplete="off">
-                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="msgTopicLabel">主題</label>
-                                <select id="msgTopicSelect" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35"></select>
-                                <label class="text-lg sm:text-xl lg:text-2xl text-amber-200/80" data-i18n="msgBodyLabel">內容</label>
-                                <textarea id="msgBodyInput" rows="6" maxlength="3000" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl text-amber-50 placeholder-amber-200/35 resize-none flex-1 min-h-[12rem]"></textarea>
-                                <p id="sendMsgStatus" class="hidden text-lg sm:text-xl"></p>
-                                <div><button type="submit" id="sendMsgBtn" data-i18n="msgSendBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 px-8 py-3 sm:py-4 text-lg sm:text-xl lg:text-2xl font-bold text-stone-950 shadow-[0_0_14px_rgba(245,158,11,0.35)] transition-all cursor-pointer disabled:opacity-50">發送</button></div>
+                        <div data-acct-panel="send" class="hidden rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/40 shadow-[0_0_35px_rgba(245,158,11,0.14)] flex-col flex-1 min-h-0 w-full overflow-y-auto acc-p-10">
+                            <h3 data-i18n="acctTabSend" class="font-bold text-amber-50 acc-t-4xl acc-mb-4">發送訊息</h3>
+                            <form id="sendMsgForm" class="flex flex-col flex-1 min-h-0 w-full acc-gap-3" autocomplete="off">
+                                <label class="text-amber-200/80 acc-t-2xl" data-i18n="msgTopicLabel">主題</label>
+                                <select id="msgTopicSelect" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-amber-50 placeholder-amber-200/35 acc-t-2xl acc-px-5 acc-py-4"></select>
+                                <label class="text-amber-200/80 acc-t-2xl" data-i18n="msgBodyLabel">內容</label>
+                                <textarea id="msgBodyInput" rows="4" maxlength="3000" class="w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-amber-50 placeholder-amber-200/35 resize-none flex-1 acc-minh acc-t-2xl acc-px-5 acc-py-4"></textarea>
+                                <p id="sendMsgStatus" class="hidden acc-t-xl"></p>
+                                <div><button type="submit" id="sendMsgBtn" data-i18n="msgSendBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 font-bold text-stone-950 shadow-[0_0_14px_rgba(245,158,11,0.35)] transition-all cursor-pointer disabled:opacity-50 acc-t-2xl acc-px-8 acc-py-4">發送</button></div>
                             </form>
                         </div>
-                        <div data-acct-panel="sent" class="hidden flex-col gap-3 flex-1 min-h-0 w-full">
-                            <div class="shrink-0 flex items-center justify-between gap-2 mb-1">
-                                <h3 data-i18n="acctTabSent" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50">已發送訊息</h3>
-                                <button type="button" id="refreshSentBtn" data-i18n="refreshBtn" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">重新整理</button>
+                        <div data-acct-panel="sent" class="hidden flex-col flex-1 min-h-0 w-full acc-gap-3">
+                            <div class="shrink-0 flex items-center justify-between acc-gap-2 acc-mb-1">
+                                <h3 data-i18n="acctTabSent" class="font-bold text-amber-50 acc-t-4xl">已發送訊息</h3>
+                                <button type="button" id="refreshSentBtn" data-i18n="refreshBtn" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 transition-all cursor-pointer acc-t-xl acc-px-6 acc-py-2_5">重新整理</button>
                             </div>
-                            <div id="sentMsgList" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 pr-1"></div>
+                            <div id="sentMsgList" class="flex-1 min-h-0 overflow-y-auto flex flex-col pr-1 acc-gap-3"></div>
                         </div>
-                        <div data-acct-panel="inbox" class="hidden flex-col gap-3 flex-1 min-h-0 w-full">
-                            <div class="shrink-0 flex items-center justify-between gap-2 mb-1">
-                                <h3 data-i18n="acctTabInbox" class="text-2xl sm:text-3xl lg:text-4xl font-bold text-amber-50">收件箱</h3>
-                                <button type="button" id="refreshInboxBtn" data-i18n="refreshBtn" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 px-5 sm:px-6 py-2 sm:py-2.5 text-base sm:text-lg lg:text-xl font-medium text-amber-200 transition-all cursor-pointer">重新整理</button>
+                        <div data-acct-panel="inbox" class="hidden flex-col flex-1 min-h-0 w-full acc-gap-3">
+                            <div class="shrink-0 flex items-center justify-between acc-gap-2 acc-mb-1">
+                                <h3 data-i18n="acctTabInbox" class="font-bold text-amber-50 acc-t-4xl">收件箱</h3>
+                                <button type="button" id="refreshInboxBtn" data-i18n="refreshBtn" class="acct-tab rounded-full bg-[#1a0b05]/80 border border-amber-500/35 hover:border-amber-400/70 font-medium text-amber-200 transition-all cursor-pointer acc-t-xl acc-px-6 acc-py-2_5">重新整理</button>
                             </div>
-                            <div id="inboxMsgList" class="flex-1 min-h-0 overflow-y-auto flex flex-col gap-3 pr-1"></div>
+                            <div id="inboxMsgList" class="flex-1 min-h-0 overflow-y-auto flex flex-col pr-1 acc-gap-3"></div>
                         </div>
                     </div>
                 </section>
@@ -1816,7 +1840,7 @@
 
             // 4. Main Portal Controller
             function initPortal() {
-                const PORTAL_VERSION = "4.0.0";
+                const PORTAL_VERSION = "5.0.1";
                 const portalVersionBadge = document.getElementById("portalVersionBadge");
                 if (portalVersionBadge) {
                     portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
@@ -1961,9 +1985,9 @@
                         noTestRecord: "此日期沒有測驗安排。",
                         noActRecord: "此日期沒有學校活動或假期。",
                         dutyScheduleLabel: "值日安排日期",
-                        dutyDateTitle: "2026-12-10 (星期四)",
+                        dutyDateTitle: "2026-12-14 (星期一)",
                         dutySpecialTitle: "特別提醒",
-                        dutySpecialBody: "鍾鎧汶 (39) -- 2天",
+                        dutySpecialBody: "N/A",
                         lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                         lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                         lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
@@ -1972,6 +1996,7 @@
                         lastUpdatedDec09: "最後更新時間: 2026-12-09 13:58",
                         lastUpdatedDec09_1358: "最後更新時間: 2026-12-09 13:58",
                         lastUpdatedDec10_0814: "最後更新時間: 2026-12-10 08:14",
+                        lastUpdatedDec12_1917: "最後更新時間: 2026-12-12 19:17",
                         lockActivated: "已啟用鎖定模式",
                         lockDeactivated: "已解除鎖定模式",
                         weekdays: ["日", "一", "二", "三", "四", "五", "六"]
@@ -2103,9 +2128,9 @@
                         noTestRecord: "No tests scheduled on this date.",
                         noActRecord: "No school activities or holidays on this date.",
                         dutyScheduleLabel: "DUTY ROSTER DATE",
-                        dutyDateTitle: "2026-12-10 (Thursday)",
+                        dutyDateTitle: "2026-12-14 (Monday)",
                         dutySpecialTitle: "Special Reminder",
-                        dutySpecialBody: "鍾鎧汶 (39) -- 2天 (2 Days)",
+                        dutySpecialBody: "N/A",
                         lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                         lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                         lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
@@ -2114,6 +2139,7 @@
                         lastUpdatedDec09: "Last Updated: 2026-12-09 13:58",
                         lastUpdatedDec09_1358: "Last Updated: 2026-12-09 13:58",
                         lastUpdatedDec10_0814: "Last Updated: 2026-12-10 08:14",
+                        lastUpdatedDec12_1917: "Last Updated: 2026-12-12 19:17",
                         lockActivated: "Lock mode activated",
                         lockDeactivated: "Lock mode deactivated",
                         weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -2303,7 +2329,7 @@
                         students: ["許思然 (19)", "葉柏豪 (30)", "蔡智晴 (35)", "關芷晴 (41)"]
                     },
                     "2026-12-07": {
-                        students: ["吳奕恩 (3)", "陳昊廷 (21)", "黃天譽 (24)", "黃浠凱 (27)", "葉柏豪 (30)", "趙文濼 (33)", "鄧正謙 (36)"]
+                        students: ["吳奕恩 (3)", "陳昊廷 (21)", "黃天譽 (24)", "黃浠凱 (27)", "葉柏豪 (30)", "趙文濼 (31)", "鄧正謙 (36)"]
                     },
                     "2026-12-08": {
                         students: ["吳奕恩 (3)", "陳昊廷 (21)", "黃天譽 (24)", "黃浠凱 (27)", "葉柏豪 (30)", "趙文濼 (31)", "鄧正謙 (36)"]
@@ -2313,6 +2339,18 @@
                     },
                     "2026-12-10": {
                         students: ["吳奕恩 (3)", "陳昊廷 (21)", "黃天譽 (24)", "黃浠凱 (27)", "葉柏豪 (30)", "趙文濼 (31)", "鄧正謙 (36)"]
+                    },
+                    "2026-12-12": {
+                        students: ["林建璋 (11)"]
+                    },
+                    "2026-12-15": {
+                        students: ["周琬兒 (9) (第一堂)"]
+                    },
+                    "2026-12-18": {
+                        students: ["周琬兒 (9) (第一堂)", "吳奕恩 (3)", "李澤亨 (7)", "莫梓明 (18)", "黃天譽 (24)", "黃詠彤 (28)", "趙文濼 (31)", "鄧正謙 (36)"]
+                    },
+                    "2026-12-19": {
+                        students: ["吳奕恩 (3)", "李澤亨 (7)", "莫梓明 (18)", "黃天譽 (24)", "黃詠彤 (28)", "趙文濼 (31)", "鄧正謙 (36)"]
                     }
                 };
 
@@ -2376,19 +2414,19 @@
                             ]
                         }
                     ],
-                    "2026-12-11": [
+                    "2026-12-14": [
                         {
-                            subject: "英文",
+                            subject: "其他",
                             items: [
-                                "English R+S Oral Presentation"
+                                "交身份證, 回鄉證及軍訓聲明書"
                             ]
                         }
                     ],
                     "2026-12-18": [
                         {
-                            subject: "英文",
+                            subject: "中文",
                             items: [
-                                "English R+S Oral Presentation"
+                                "交大作文"
                             ]
                         }
                     ]
@@ -2502,7 +2540,34 @@
                             ]
                         }
                     ],
+                    "2026-12-11": [
+                        {
+                            subject: "英文",
+                            title: "English Listening Test",
+                            details: []
+                        },
+                        {
+                            subject: "英文",
+                            title: "English R+S Oral Presentation",
+                            details: []
+                        }
+                    ],
+                    "2026-12-17": [
+                        {
+                            subject: "數學",
+                            title: "數學小測",
+                            details: [
+                                "代數: 9.3 ~ 9.4",
+                                "幾何: 1.8"
+                            ]
+                        }
+                    ],
                     "2026-12-18": [
+                        {
+                            subject: "英文",
+                            title: "English R+S Oral Presentation",
+                            details: []
+                        },
                         {
                             subject: "英文",
                             title: "English GE Test",
@@ -2568,20 +2633,6 @@
                         {
                             time: "13:00 ~ 17:00",
                             title: "橫琴上體育課安排",
-                            isHoliday: false,
-                            details: []
-                        }
-                    ],
-                    "2026-12-12": [
-                        {
-                            time: "上午",
-                            title: "遠足",
-                            isHoliday: false,
-                            details: []
-                        },
-                        {
-                            time: "下午",
-                            title: "BBQ",
                             isHoliday: false,
                             details: []
                         }
@@ -2670,26 +2721,26 @@
                     {
                         roleZh: "掃地",
                         roleEn: "Sweeping",
-                        student: "鍾鎧汶 (39)",
-                        note: ""
+                        student: "沈朗謙 (8)",
+                        note: "補回"
                     },
                     {
                         roleZh: "總控台",
                         roleEn: "Main Console",
-                        student: "朱珠 (2)",
-                        note: ""
+                        student: "周琬兒 (9)",
+                        note: "補回"
                     },
                     {
                         roleZh: "擦黑板",
                         roleEn: "Erasing Blackboard",
-                        student: "李亦涵 (4)",
-                        note: "原由吳奕恩 (3)做, 但因公假, 先由李亦涵 (4)做"
+                        student: "林建壹 (10)",
+                        note: "補回"
                     },
                     {
                         roleZh: "倒垃圾",
                         roleEn: "Taking Out Trash",
-                        student: "李昕瑤 (5)",
-                        note: ""
+                        student: "林建璋 (11)",
+                        note: "補回"
                     }
                 ];
 
@@ -2968,14 +3019,17 @@
                         } else {
                             container.innerHTML = entry.students
                                 .map((rawStudent, idx) => {
-                                    const cleaned = rawStudent.replace(/^\s*\d+\.\s*/, "");
+                                    const cleanedFull = rawStudent.replace(/^\s*\d+\.\s*/, "");
+                                    const noteMatch = cleanedFull.match(/^(.*\(\d+\))\s*\(([^()]+)\)\s*$/);
+                                    const cleaned = noteMatch ? noteMatch[1] : cleanedFull;
+                                    const noteBadge = noteMatch ? `<span class="shrink-0 ml-3 rounded-full bg-amber-500/15 border border-amber-400/50 px-2.5 py-0.5 text-xs font-medium text-amber-200">${noteMatch[2]}</span>` : "";
                                     return `
                                         <div class="rounded-2xl bg-[#120703]/85 hover:bg-amber-500/10 border border-amber-500/30 hover:border-amber-400/60 px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 transition-all">
                                             <div class="flex items-center gap-3 min-w-0">
                                                 <span class="shrink-0 w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300">
                                                     ${idx + 1}
                                                 </span>
-                                                <span class="text-sm sm:text-base font-bold text-amber-50 truncate">${cleaned}</span>
+                                                <span class="text-sm sm:text-base font-bold text-amber-50 truncate">${cleaned}</span>${noteBadge}
                                             </div>
                                             <span class="shrink-0 rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3 py-0.5 text-xs font-medium text-emerald-300">
                                                 ${translations[currentLang].leaveTag}
@@ -4389,7 +4443,6 @@
                 document.getElementById("backFromXmasBoothBtn")?.addEventListener("click", () => {
                     if (isAuthenticated) switchView("人數統計");
                 });
-                // 聖誕壁報: placeholder button (no action yet)
 
                 // ==========================================
                 // LOGIN & CLOUD FIRESTORE AUTHENTICATION
@@ -4693,32 +4746,32 @@
                 });
 
                 // ---- Rendering helpers ----
-                const MSG_CARD = "w-full rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/35 p-5 sm:p-7 lg:p-8 shadow-[0_0_24px_rgba(245,158,11,0.1)] flex flex-col gap-3 sm:gap-4 text-lg sm:text-xl";
-                const CHIP = "inline-flex items-center rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 text-base sm:text-lg font-semibold text-amber-200";
+                const MSG_CARD = "w-full rounded-3xl bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/35 shadow-[0_0_24px_rgba(245,158,11,0.1)] flex flex-col acc-t-xl acc-p-8 acc-gap-4";
+                const CHIP = "inline-flex items-center rounded-full bg-amber-500/15 border border-amber-400/40 font-semibold text-amber-200 acc-t-lg acc-px-3_5 acc-py-1";
 
                 function renderMsgHeader(m, showSender) {
-                    const head = el("div", "flex flex-wrap items-center gap-2");
+                    const head = el("div", "flex flex-wrap items-center acc-gap-2");
                     head.appendChild(el("span", CHIP, tr("topic_" + m.topic)));
                     if (showSender) {
-                        head.appendChild(el("span", "font-mono text-lg sm:text-xl text-amber-100", m.from || "?"));
-                        head.appendChild(el("span", "text-base sm:text-lg text-amber-300/70", tr("role_" + m.role)));
+                        head.appendChild(el("span", "font-mono text-amber-100 acc-t-xl", m.from || "?"));
+                        head.appendChild(el("span", "text-amber-300/70 acc-t-lg", tr("role_" + m.role)));
                     }
-                    head.appendChild(el("span", "ml-auto text-base sm:text-lg font-mono text-amber-200/60", fmtTime(m.createdAtMs || tsToMs(m.createdAt))));
+                    head.appendChild(el("span", "ml-auto font-mono text-amber-200/60 acc-t-lg", fmtTime(m.createdAtMs || tsToMs(m.createdAt))));
                     return head;
                 }
 
                 function renderReplyBlock(m) {
-                    const box = el("div", "rounded-2xl bg-[#160904]/80 border border-amber-500/20 p-4 sm:p-5 text-lg sm:text-xl flex flex-col gap-2");
+                    const box = el("div", "rounded-2xl bg-[#160904]/80 border border-amber-500/20 flex flex-col acc-t-xl acc-p-5 acc-gap-2");
                     const hasReply = m.status || m.replyTitle || m.replyText;
                     if (!hasReply) {
                         box.appendChild(el("span", "text-amber-200/50 italic", tr("msgNoReply")));
                         return box;
                     }
-                    const top = el("div", "flex flex-wrap items-center gap-2");
-                    top.appendChild(el("span", "text-base sm:text-lg text-amber-300/70", tr("msgReply")));
-                    if (m.status) top.appendChild(el("span", "inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/40 px-3.5 py-1 text-base sm:text-lg font-semibold text-emerald-200", tr("status_" + m.status)));
+                    const top = el("div", "flex flex-wrap items-center acc-gap-2");
+                    top.appendChild(el("span", "text-amber-300/70 acc-t-lg", tr("msgReply")));
+                    if (m.status) top.appendChild(el("span", "inline-flex rounded-full bg-emerald-500/15 border border-emerald-400/40 font-semibold text-emerald-200 acc-t-lg acc-px-3_5 acc-py-1", tr("status_" + m.status)));
                     const rMs = tsToMs(m.repliedAt);
-                    if (rMs) top.appendChild(el("span", "ml-auto text-base sm:text-lg font-mono text-amber-200/50", fmtTime(rMs)));
+                    if (rMs) top.appendChild(el("span", "ml-auto font-mono text-amber-200/50 acc-t-lg", fmtTime(rMs)));
                     box.appendChild(top);
                     if (m.replyTitle) box.appendChild(el("p", "font-bold text-amber-50", m.replyTitle));
                     if (m.replyText) box.appendChild(el("p", "text-amber-100/90 whitespace-pre-wrap break-words", m.replyText));
@@ -4739,7 +4792,7 @@
                 }
 
                 function renderDeleteBtn(m, card, reload) {
-                    const btn = el("button", "self-end rounded-full bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/50 hover:border-rose-300 px-6 py-2.5 text-lg sm:text-xl font-bold text-rose-200 transition-all cursor-pointer disabled:opacity-50", tr("msgDeleteBtn"));
+                    const btn = el("button", "self-end rounded-full bg-rose-500/15 hover:bg-rose-500/30 border border-rose-400/50 hover:border-rose-300 font-bold text-rose-200 transition-all cursor-pointer disabled:opacity-50 acc-t-xl acc-px-6 acc-py-2_5", tr("msgDeleteBtn"));
                     btn.type = "button";
                     btn.addEventListener("click", async () => {
                         if (!currentUsername || !confirm(tr("msgDeleteConfirm"))) return;
@@ -4762,29 +4815,29 @@
                 async function loadSentMessages() {
                     const box = document.getElementById("sentMsgList");
                     if (!box || !currentUsername) return;
-                    box.replaceChildren(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("loadingText")));
+                    box.replaceChildren(el("p", "text-amber-200/60 acc-t-2xl", tr("loadingText")));
                     try {
                         const list = await fetchMessages(true);
                         box.replaceChildren();
-                        if (!list.length) box.appendChild(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("noMessages")));
+                        if (!list.length) box.appendChild(el("p", "text-amber-200/60 acc-t-2xl", tr("noMessages")));
                         list.forEach((m) => {
                             const card = el("div", MSG_CARD);
                             card.appendChild(renderMsgHeader(m, false));
-                            card.appendChild(el("p", "text-xl sm:text-2xl text-amber-50 whitespace-pre-wrap break-words", m.body || ""));
+                            card.appendChild(el("p", "text-amber-50 whitespace-pre-wrap break-words acc-t-2xl", m.body || ""));
                             card.appendChild(renderReplyBlock(m));
                             card.appendChild(renderDeleteBtn(m, card, loadSentMessages));
                             box.appendChild(card);
                         });
                     } catch (err) {
                         console.error("Load sent messages error:", err);
-                        box.replaceChildren(el("p", "text-xl sm:text-2xl text-rose-300", tr("loadErr")));
+                        box.replaceChildren(el("p", "text-rose-300 acc-t-2xl", tr("loadErr")));
                     }
                 }
 
-                const INPUT_CLS = "w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none px-4 sm:px-5 py-3 sm:py-4 text-lg sm:text-xl text-amber-50 placeholder-amber-200/35";
+                const INPUT_CLS = "w-full rounded-xl bg-[#160904]/90 border border-amber-500/30 focus:border-amber-400 focus:outline-none text-amber-50 placeholder-amber-200/35 acc-t-xl acc-px-5 acc-py-4";
 
                 function renderReplyEditor(m) {
-                    const wrap = el("div", "flex flex-col gap-2 border-t border-amber-500/20 pt-3");
+                    const wrap = el("div", "flex flex-col border-t border-amber-500/20 acc-gap-2 acc-pt-3");
                     const statuses = STATUS_BY_TOPIC[m.topic];
                     let sel = null, titleIn = null;
                     if (statuses) {
@@ -4807,14 +4860,14 @@
                         wrap.appendChild(titleIn);
                     }
                     const ta = el("textarea", INPUT_CLS + " resize-y");
-                    ta.rows = 3;
+                    ta.rows = 2;
                     ta.placeholder = tr("replyTextPh");
                     ta.value = m.replyText || "";
                     wrap.appendChild(ta);
-                    const row = el("div", "flex items-center gap-3");
-                    const btn = el("button", "rounded-full bg-amber-500 hover:bg-amber-400 px-6 py-2.5 sm:py-3 text-lg sm:text-xl font-bold text-stone-950 transition-all cursor-pointer disabled:opacity-50", tr("replySaveBtn"));
+                    const row = el("div", "flex items-center acc-gap-3");
+                    const btn = el("button", "rounded-full bg-amber-500 hover:bg-amber-400 font-bold text-stone-950 transition-all cursor-pointer disabled:opacity-50 acc-t-xl acc-px-6 acc-py-3", tr("replySaveBtn"));
                     btn.type = "button";
-                    const note = el("span", "hidden text-base sm:text-lg");
+                    const note = el("span", "hidden acc-t-lg");
                     row.append(btn, note);
                     wrap.appendChild(row);
                     btn.addEventListener("click", async () => {
@@ -4842,15 +4895,15 @@
                 async function loadInbox() {
                     const box = document.getElementById("inboxMsgList");
                     if (!box || currentRole !== "developer") return;
-                    box.replaceChildren(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("loadingText")));
+                    box.replaceChildren(el("p", "text-amber-200/60 acc-t-2xl", tr("loadingText")));
                     try {
                         const list = await fetchMessages(false);
                         box.replaceChildren();
-                        if (!list.length) box.appendChild(el("p", "text-xl sm:text-2xl text-amber-200/60", tr("noMessages")));
+                        if (!list.length) box.appendChild(el("p", "text-amber-200/60 acc-t-2xl", tr("noMessages")));
                         list.forEach((m) => {
                             const card = el("div", MSG_CARD);
                             card.appendChild(renderMsgHeader(m, true));
-                            card.appendChild(el("p", "text-xl sm:text-2xl text-amber-50 whitespace-pre-wrap break-words", m.body || ""));
+                            card.appendChild(el("p", "text-amber-50 whitespace-pre-wrap break-words acc-t-2xl", m.body || ""));
                             card.appendChild(renderReplyBlock(m));
                             card.appendChild(renderReplyEditor(m));
                             card.appendChild(renderDeleteBtn(m, card, loadInbox));
@@ -4858,7 +4911,7 @@
                         });
                     } catch (err) {
                         console.error("Load inbox error:", err);
-                        box.replaceChildren(el("p", "text-xl sm:text-2xl text-rose-300", tr("loadErr")));
+                        box.replaceChildren(el("p", "text-rose-300 acc-t-2xl", tr("loadErr")));
                     }
                 }
 
