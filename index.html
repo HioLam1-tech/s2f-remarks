@@ -125,6 +125,26 @@
             #accountView .acc-py-2_5{padding-top:calc(var(--acc) * 0.425);padding-bottom:calc(var(--acc) * 0.425);}
             #accountView .acc-py-3{padding-top:calc(var(--acc) * 0.510);padding-bottom:calc(var(--acc) * 0.510);}
             #accountView .acc-py-4{padding-top:calc(var(--acc) * 0.680);padding-bottom:calc(var(--acc) * 0.680);}
+        /* patch15: account text = other views' sizes; fields fill panel */
+            #accountView .acc-t-xs,#accountView .acc-t-sm,#accountView .acc-t-base,#accountView .acc-t-xl,#accountView .acc-t-2xl,#accountView .acc-t-3xl{font-size:0.75rem;line-height:1rem;}
+            #accountView .acc-t-lg{font-size:0.75rem;line-height:1rem;}
+            #accountView h2.acc-t-4xl{font-size:1.125rem;line-height:1.75rem;}
+            #accountView h3.acc-t-4xl{font-size:1.125rem;line-height:1.75rem;}
+            #accountView #backFromAccountBtn{font-size:0.75rem;line-height:1rem;gap:0.5rem;padding:0.5rem 1rem;}
+            #accountView #backFromAccountBtn svg.h-4{height:1rem;width:1rem;}
+            #accountView .acct-tab{font-size:0.75rem;line-height:1rem;padding:0.5rem 1rem;}
+            @media (min-width:640px){
+              #accountView .acc-t-xs,#accountView .acc-t-sm,#accountView .acc-t-base,#accountView .acc-t-xl,#accountView .acc-t-2xl,#accountView .acc-t-3xl{font-size:0.875rem;line-height:1.25rem;}
+              #accountView h2.acc-t-4xl{font-size:1.5rem;line-height:2rem;}
+              #accountView h3.acc-t-4xl{font-size:1.25rem;line-height:1.75rem;}
+              #accountView #backFromAccountBtn,#accountView .acct-tab{font-size:0.875rem;line-height:1.25rem;}
+            }
+            #accountView [data-acct-panel="password"],#accountView [data-acct-panel="send"]{padding:1.25rem 1.5rem;}
+            #changePwForm{flex:1 1 auto;min-height:0;gap:0.75rem;}
+            #changePwForm input{flex:1 1 0;min-height:3rem;}
+            #sendMsgForm{gap:0.75rem;}
+            #sendMsgForm textarea{flex:1 1 0;min-height:8rem;}
+            #changePwForm button,#sendMsgForm button{padding:0.75rem 2rem;font-size:0.875rem;}
         </style>
     </head>
     <body class="min-h-[100dvh] w-full bg-[#090402] text-amber-50 selection:bg-amber-500/30 selection:text-amber-100 relative overflow-x-clip">
@@ -181,7 +201,7 @@
                         id="portalVersionBadge"
                         class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
                     >
-                        v.5.0.1
+                        v.5.1.3
                     </div>
 
                     <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
@@ -673,7 +693,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
+                        <span data-i18n="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
                     </div>
                 </section>
 
@@ -837,7 +857,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
+                        <span data-i18n="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
                     </div>
                 </section>
 
@@ -951,7 +971,7 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                             <div>
                                 <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                                <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-14 (星期一)</h3>
+                                <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-15 (星期二)</h3>
                             </div>
                             <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
                                 S2F
@@ -966,7 +986,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
+                        <span data-i18n="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
                     </div>
                 </section>
 
@@ -1840,7 +1860,7 @@
 
             // 4. Main Portal Controller
             function initPortal() {
-                const PORTAL_VERSION = "5.0.1";
+                const PORTAL_VERSION = "5.1.3";
                 const portalVersionBadge = document.getElementById("portalVersionBadge");
                 if (portalVersionBadge) {
                     portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
@@ -1985,9 +2005,9 @@
                         noTestRecord: "此日期沒有測驗安排。",
                         noActRecord: "此日期沒有學校活動或假期。",
                         dutyScheduleLabel: "值日安排日期",
-                        dutyDateTitle: "2026-12-14 (星期一)",
+                        dutyDateTitle: "2026-12-15 (星期二)",
                         dutySpecialTitle: "特別提醒",
-                        dutySpecialBody: "N/A",
+                        dutySpecialBody: "---",
                         lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                         lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                         lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
@@ -1997,6 +2017,7 @@
                         lastUpdatedDec09_1358: "最後更新時間: 2026-12-09 13:58",
                         lastUpdatedDec10_0814: "最後更新時間: 2026-12-10 08:14",
                         lastUpdatedDec12_1917: "最後更新時間: 2026-12-12 19:17",
+                        lastUpdatedDec15_0758: "最後更新時間: 2026-12-15 07:58",
                         lockActivated: "已啟用鎖定模式",
                         lockDeactivated: "已解除鎖定模式",
                         weekdays: ["日", "一", "二", "三", "四", "五", "六"]
@@ -2128,9 +2149,9 @@
                         noTestRecord: "No tests scheduled on this date.",
                         noActRecord: "No school activities or holidays on this date.",
                         dutyScheduleLabel: "DUTY ROSTER DATE",
-                        dutyDateTitle: "2026-12-14 (Monday)",
+                        dutyDateTitle: "2026-12-15 (Tuesday)",
                         dutySpecialTitle: "Special Reminder",
-                        dutySpecialBody: "N/A",
+                        dutySpecialBody: "---",
                         lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                         lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                         lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
@@ -2140,6 +2161,7 @@
                         lastUpdatedDec09_1358: "Last Updated: 2026-12-09 13:58",
                         lastUpdatedDec10_0814: "Last Updated: 2026-12-10 08:14",
                         lastUpdatedDec12_1917: "Last Updated: 2026-12-12 19:17",
+                        lastUpdatedDec15_0758: "Last Updated: 2026-12-15 07:58",
                         lockActivated: "Lock mode activated",
                         lockDeactivated: "Lock mode deactivated",
                         weekdays: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
@@ -2422,6 +2444,14 @@
                             ]
                         }
                     ],
+                    "2026-12-15": [
+                        {
+                            subject: "體育",
+                            items: [
+                                "做小猴運動"
+                            ]
+                        }
+                    ],
                     "2026-12-18": [
                         {
                             subject: "中文",
@@ -2549,6 +2579,18 @@
                         {
                             subject: "英文",
                             title: "English R+S Oral Presentation",
+                            details: []
+                        }
+                    ],
+                    "2026-12-15": [
+                        {
+                            subject: "數學AI",
+                            title: "AIGC",
+                            details: []
+                        },
+                        {
+                            subject: "英文",
+                            title: "English Writing Test",
                             details: []
                         }
                     ],
@@ -2721,20 +2763,20 @@
                     {
                         roleZh: "掃地",
                         roleEn: "Sweeping",
-                        student: "沈朗謙 (8)",
-                        note: "補回"
+                        student: "張綺晴 (16)",
+                        note: ""
                     },
                     {
                         roleZh: "總控台",
                         roleEn: "Main Console",
-                        student: "周琬兒 (9)",
-                        note: "補回"
+                        student: "梁旭言 (17)",
+                        note: ""
                     },
                     {
                         roleZh: "擦黑板",
                         roleEn: "Erasing Blackboard",
-                        student: "林建壹 (10)",
-                        note: "補回"
+                        student: "莫梓明 (18)",
+                        note: ""
                     },
                     {
                         roleZh: "倒垃圾",
@@ -3335,63 +3377,52 @@
                         if (list.length === 0) {
                             container.innerHTML = `<div class="rounded-2xl bg-[#0e0502]/60 border border-amber-500/20 p-6 text-sm text-amber-200/60 text-center">${translations[currentLang].noTestRecord}</div>`;
                         } else {
-                            container.innerHTML = list
-                                .map((tst, idx) => `
-                                    <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-3">
-                                        <div class="flex items-center justify-between gap-2.5">
-                                            <div class="flex items-center gap-2.5 min-w-0">
-                                                <span class="shrink-0 w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300">
-                                                    ${idx + 1}
-                                                </span>
-                                                <h4 class="text-sm sm:text-base font-bold text-amber-50 truncate">${tst.title}</h4>
-                                            </div>
-                                            <span class="shrink-0 rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3 py-0.5 text-xs font-medium text-emerald-300">
-                                                ${tst.subject}
+                            const groups = [];
+                            list.forEach((tst) => {
+                                const last = groups[groups.length - 1];
+                                if (last && last.subject === tst.subject) last.tests.push(tst);
+                                else groups.push({ subject: tst.subject, tests: [tst] });
+                            });
+                            const lineHtml = (line) => `
+                                <div class="text-xs sm:text-sm text-amber-100/90 leading-relaxed flex items-start gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+                                    <span>${line}</span>
+                                </div>`;
+                            container.innerHTML = groups
+                                .map((g) => `
+                                    <div class="space-y-3">
+                                        <div class="flex items-center justify-between gap-2 px-1">
+                                            <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/45 px-3.5 py-1 text-xs sm:text-sm font-bold text-amber-200">
+                                                ${g.subject}
                                             </span>
                                         </div>
-                                        ${
-                                            tst.sections && tst.sections.length > 0
-                                                ? `<div class="space-y-2.5 pt-2.5 border-t border-amber-500/20">
-                                                    ${tst.sections
-                                                        .map(
-                                                            (sec) => `
-                                                            <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/25 p-3 space-y-1.5">
+                                        <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-2">
+                                            ${g.tests
+                                                .map((tst, idx) => {
+                                                    const secs = (tst.sections || [])
+                                                        .map((sec) => `
+                                                            <div class="space-y-1">
                                                                 <h5 class="text-xs sm:text-sm font-bold text-amber-300">${sec.heading}</h5>
-                                                                <div class="space-y-1">
-                                                                    ${sec.items
-                                                                        .map(
-                                                                            (item) => `
-                                                                            <div class="text-xs sm:text-sm text-amber-100/90 leading-relaxed flex items-start gap-2 pl-1">
-                                                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                                                                                <span>${item}</span>
-                                                                            </div>
-                                                                        `
-                                                                        )
-                                                                        .join("")}
-                                                                </div>
+                                                                ${(sec.items || []).map(lineHtml).join("")}
+                                                            </div>`)
+                                                        .join("");
+                                                    const dets = (tst.details || []).map(lineHtml).join("");
+                                                    const extra = secs || dets
+                                                        ? `<div class="space-y-1.5 pt-1.5 mt-1.5 border-t border-amber-500/20">${secs}${dets}</div>`
+                                                        : "";
+                                                    return `
+                                                        <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2.5 flex items-start gap-3">
+                                                            <span class="shrink-0 w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300 mt-0.5">
+                                                                ${idx + 1}
+                                                            </span>
+                                                            <div class="min-w-0 flex-1">
+                                                                <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${tst.title}</span>
+                                                                ${extra}
                                                             </div>
-                                                        `
-                                                        )
-                                                        .join("")}
-                                                </div>`
-                                                : ""
-                                        }
-                                        ${
-                                            tst.details && tst.details.length > 0
-                                                ? `<div class="space-y-2 pt-2.5 border-t border-amber-500/20">
-                                                    ${tst.details
-                                                        .map(
-                                                            (line) => `
-                                                            <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2 text-xs sm:text-sm text-amber-100/90 leading-relaxed flex items-start gap-2">
-                                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                                                                <span>${line}</span>
-                                                            </div>
-                                                        `
-                                                        )
-                                                        .join("")}
-                                                </div>`
-                                                : ""
-                                        }
+                                                        </div>`;
+                                                })
+                                                .join("")}
+                                        </div>
                                     </div>
                                 `)
                                 .join("");
@@ -3607,8 +3638,11 @@
                             : `<div class="flex flex-wrap gap-2">
                                 ${leaveStudents
                                     .map((s) => {
-                                        const cleaned = s.replace(/^\s*\d+\.\s*/, "");
-                                        return `<span class="inline-flex items-center rounded-xl bg-[#0c0402]/85 border border-amber-500/25 px-3 py-1.5 text-xs sm:text-sm font-semibold text-amber-50">${cleaned}</span>`;
+                                        const cleanedFull = s.replace(/^\s*\d+\.\s*/, "");
+                                        const noteMatch = cleanedFull.match(/^(.*\(\d+\))\s*\(([^()]+)\)\s*$/);
+                                        const cleaned = noteMatch ? noteMatch[1] : cleanedFull;
+                                        const noteBadge = noteMatch ? `<span class="shrink-0 ml-3 rounded-full bg-amber-500/15 border border-amber-400/50 px-2 py-0.5 text-[10px] sm:text-xs font-medium text-amber-200">${noteMatch[2]}</span>` : "";
+                                        return `<span class="inline-flex items-center rounded-xl bg-[#0c0402]/85 border border-amber-500/25 px-3 py-1.5 text-xs sm:text-sm font-semibold text-amber-50">${cleaned}${noteBadge}</span>`;
                                     })
                                     .join("")}
                             </div>`;
