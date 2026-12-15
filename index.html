@@ -145,6 +145,9 @@
             #sendMsgForm{gap:0.75rem;}
             #sendMsgForm textarea{flex:1 1 0;min-height:8rem;}
             #changePwForm button,#sendMsgForm button{padding:0.75rem 2rem;font-size:0.875rem;}
+        /* patch16: visitor mode */
+            body.visitor-mode .category-btn:not([data-category="功課"]):not([data-category="調課/代課情況"]):not([data-category="測驗"]){visibility:hidden !important;pointer-events:none !important;}
+            body.visitor-mode .category-btn[data-category="公假名單"]{display:none !important;}
         </style>
     </head>
     <body class="min-h-[100dvh] w-full bg-[#090402] text-amber-50 selection:bg-amber-500/30 selection:text-amber-100 relative overflow-x-clip">
@@ -353,6 +356,14 @@
                                 class="w-full rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 active:scale-[0.99] text-stone-950 font-bold text-sm sm:text-base py-3.5 shadow-[0_0_28px_rgba(245,158,11,0.35)] transition-all cursor-pointer mt-2"
                             >
                                 登入
+                            </button>
+                            <button
+                                type="button"
+                                id="visitorLoginBtn"
+                                data-i18n="visitorLoginBtn"
+                                class="w-full rounded-2xl bg-[#0d0502]/85 hover:bg-amber-500/15 active:scale-[0.99] border border-amber-500/50 hover:border-amber-400 text-amber-100 hover:text-amber-50 font-bold text-sm sm:text-base py-3.5 shadow-[0_0_20px_rgba(245,158,11,0.15)] transition-all cursor-pointer"
+                            >
+                                訪客登入（免帳號密碼）
                             </button>
                         </form>
                     </div>
@@ -1870,6 +1881,8 @@
                 let treatyViewLang = "zh";
                 let hasAgreedToTreaty = false;
                 let isAuthenticated = false;
+                let isVisitor = false; // patch16
+                const VISITOR_VIEWS = ["dashboard", "login", "功課", "調課/代課情況", "測驗"];
                 let explicitSubmitAttempted = false;
                 let isScreenLocked = false;
                 let lockToastTimerId = null;
@@ -1880,6 +1893,8 @@
                 const translations = {
                     zh: {
                         accountBtn: "帳戶",
+                        visitorLoginBtn: "訪客登入（免帳號密碼）",
+                        visitorName: "訪客",
                         accountTitle: "帳戶",
                         acctTabPassword: "更改密碼",
                         acctTabSend: "發送訊息",
@@ -2024,6 +2039,8 @@
                     },
                     en: {
                         accountBtn: "Account",
+                        visitorLoginBtn: "Continue as Visitor",
+                        visitorName: "Visitor",
                         accountTitle: "Account",
                         acctTabPassword: "Change Password",
                         acctTabSend: "Send Message",
@@ -4405,6 +4422,7 @@
                 }
 
                 function switchView(targetKey) {
+                    if (isVisitor && !VISITOR_VIEWS.includes(targetKey)) targetKey = "dashboard";
                     // Always lock boxes 01–05 back to today's Macau date whenever entering/re-entering
                     lockCategoryViewToToday(targetKey);
 
@@ -4514,6 +4532,9 @@
 
                 function resetToLoginScreen() {
                     isAuthenticated = false;
+                    isVisitor = false;
+                    document.body.classList.remove("visitor-mode");
+                    loggedInUserBadge?.removeAttribute("data-i18n");
                     currentUsername = null;
                     currentRole = null;
                     currentAccountSource = null;
@@ -4613,6 +4634,7 @@
                 }
 
                 function allowedAcctTabs() {
+                    if (isVisitor) return [];
                     if (currentRole === "developer") return ["password", "inbox"];
                     if (currentRole === "students" || currentRole === "teachers") return ["password", "send", "sent"];
                     return [];
@@ -5060,6 +5082,9 @@
                     try {
                         const isValid = await verifyAccountWithFirestore(username, password);
                         if (isValid) {
+                            isVisitor = false;
+                            document.body.classList.remove("visitor-mode");
+                            loggedInUserBadge?.removeAttribute("data-i18n");
                             isAuthenticated = true;
                             if (loggedInUserBadge) {
                                 loggedInUserBadge.textContent = username;
@@ -5087,6 +5112,52 @@
                             loginSubmitBtn.disabled = false;
                             loginSubmitBtn.textContent = translations[currentLang].loginSubmitBtn;
                         }
+                    }
+                });
+
+                // patch16: visitor login (no username/password)
+                const visitorLoginBtn = document.getElementById("visitorLoginBtn");
+                visitorLoginBtn?.addEventListener("click", async () => {
+                    hideLoginError();
+                    const t = translations[currentLang];
+                    if (!hasAgreedToTreaty) {
+                        showLoginError(t.loginErrTreaty);
+                        return;
+                    }
+                    visitorLoginBtn.disabled = true;
+                    visitorLoginBtn.textContent = t.loginVerifyingBtn;
+                    try {
+                        if (!firebaseAuth || !firebaseDb) throw new Error("SERVER_NOT_READY");
+                        if (!firebaseAuth.currentUser) {
+                            if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                                await signInWithCustomToken(firebaseAuth, __initial_auth_token);
+                            } else {
+                                await signInAnonymously(firebaseAuth);
+                            }
+                        }
+                        isVisitor = true;
+                        currentUsername = null;
+                        currentRole = null;
+                        currentAccountSource = null;
+                        isAuthenticated = true;
+                        document.body.classList.add("visitor-mode");
+                        if (loggedInUserBadge) {
+                            loggedInUserBadge.setAttribute("data-i18n", "visitorName");
+                            loggedInUserBadge.textContent = t.visitorName;
+                        }
+                        if (usernameInput) usernameInput.value = "";
+                        if (passwordInput) passwordInput.value = "";
+                        updateAccountEntryVisibility();
+                        renderHomework();
+                        renderScheduleChanges();
+                        renderTests();
+                        switchView("dashboard");
+                    } catch (err) {
+                        console.error("Visitor login error:", err);
+                        showLoginError(t.loginErrServer);
+                    } finally {
+                        visitorLoginBtn.disabled = false;
+                        visitorLoginBtn.textContent = translations[currentLang].visitorLoginBtn;
                     }
                 });
 
@@ -5122,4 +5193,5 @@
             });
         </script>
     </body>
-    </html>
+    <!-- patch16 -->
+</html>
