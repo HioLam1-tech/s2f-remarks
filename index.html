@@ -3336,7 +3336,7 @@
                                                                 <span class="shrink-0 w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300 mt-0.5">
                                                                     ${idx + 1}
                                                                 </span>
-                                                                <span class="flex-1 min-w-0 text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${escHtml(cleaned)}</span>${schedDelBtn("homework", ei, -1, idx)}
+                                                                ${hwNoteLines(hw, idx) ? `<div class="flex-1 min-w-0"><span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${escHtml(cleaned)}</span><div class="space-y-1.5 pt-1.5 mt-1.5 border-t border-amber-500/20">${hwNoteLines(hw, idx)}</div></div>` : `<span class="flex-1 min-w-0 text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${escHtml(cleaned)}</span>`}${schedDelBtn("homework", ei, -1, idx)}
                                                             </div>
                                                         `;
                                                     })
@@ -3831,7 +3831,7 @@
                 function schedFormHtml(box) {
                     const T = SCHED_T[currentLang] || SCHED_T.zh, m = schedMeta[box], v = m.vals;
                     const inCls = "w-full rounded-xl bg-[#0e0502]/80 border border-amber-500/35 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-amber-50 placeholder-amber-200/35";
-                    const fields = SCHED_FIELDS[box].filter((f) => !f.show || f.show(v)).map((f) => {
+                    const fields = SCHED_MULTI[box] ? schedMultiFields(box, inCls, v) : SCHED_FIELDS[box].filter((f) => !f.show || f.show(v)).map((f) => {
                         const id = `schedF_${box}_${f.k}`;
                         const label = `<label for="${id}" class="text-sm sm:text-base font-bold text-amber-300">${escHtml(currentLang === "zh" ? f.zh : f.en)}${f.req ? ' <span class="text-red-400">*</span>' : ""}</label>`;
                         let input;
@@ -3881,6 +3881,7 @@
                 }
                 function schedBuildAdd(box, v) {
                     const g = (k) => String(v[k] || "").trim();
+                    if (SCHED_MULTI[box]) return schedMultiAdd(box, v);
                     if (box === "leave") return (list) => { list.push(g("note") ? `${g("name")} (${g("note")})` : g("name")); };
                     if (box === "homework") return (list) => {
                         const items = schedLines(v.items);
@@ -3914,9 +3915,20 @@
                         const m = schedMeta[box];
                         if (btn.dataset.schedAdd) { m.open = true; m.vals = box === "substitution" ? { type: "swap" } : {}; m.err = ""; SCHED_BOXES[box].render(); return; }
                         if (btn.dataset.schedCancel) { m.open = false; m.vals = {}; m.err = ""; SCHED_BOXES[box].render(); return; }
+                        if (btn.dataset.schedAddItem) {
+                            container.querySelectorAll("[data-sched-field]").forEach(sync);
+                            const ids = schedMultiIds(m.vals); m.vals.ids = ids.concat([Math.max(...ids) + 1]); SCHED_BOXES[box].render();
+                            const nid = m.vals.ids[m.vals.ids.length - 1]; document.getElementById(`schedF_${box}_it_${nid}`)?.focus(); return;
+                        }
+                        if (btn.dataset.schedRmItem) {
+                            container.querySelectorAll("[data-sched-field]").forEach(sync);
+                            const rid = Number(btn.dataset.schedRmItem);
+                            m.vals.ids = schedMultiIds(m.vals).filter((x) => x !== rid); delete m.vals["it_" + rid]; delete m.vals["nt_" + rid];
+                            SCHED_BOXES[box].render(); return;
+                        }
                         if (btn.dataset.schedSave) {
                             container.querySelectorAll("[data-sched-field]").forEach(sync);
-                            const missing = SCHED_FIELDS[box].some((f) => f.req && (!f.show || f.show(m.vals)) && !String(m.vals[f.k] || "").trim());
+                            const missing = SCHED_MULTI[box] ? schedMultiMissing(box, m.vals) : SCHED_FIELDS[box].some((f) => f.req && (!f.show || f.show(m.vals)) && !String(m.vals[f.k] || "").trim());
                             if (missing) {
                                 m.err = T.errReq;
                                 const p = document.getElementById(`schedMsg_${box}`);
@@ -3939,7 +3951,7 @@
                                 await schedWrite(box, (list) => {
                                     if (box !== "homework") { list.splice(a, 1); return; }
                                     const hw = list[a]; if (!hw) return;
-                                    if (b === -1) { hw.items.splice(c, 1); if (!hw.items.length) delete hw.items; }
+                                    if (b === -1) { hw.items.splice(c, 1); if (Array.isArray(hw.itemNotes)) { hw.itemNotes.splice(c, 1); if (!hw.itemNotes.some((x) => String(x || "").trim())) delete hw.itemNotes; } if (!hw.items.length) delete hw.items; }
                                     else { hw.groups[b].items.splice(c, 1); if (!hw.groups[b].items.length) hw.groups.splice(b, 1); if (!hw.groups.length) delete hw.groups; }
                                     if (!(hw.items && hw.items.length) && !(hw.groups && hw.groups.length)) list.splice(a, 1);
                                 });
@@ -4079,6 +4091,68 @@
                         if (dev !== siteVerLastDev) { siteVerLastDev = dev; if (!dev) siteVerEditing = false; renderVersionBadge(); }
                     } catch (e) {}
                 }, 1000);
+
+                // patch23: repeatable item forms for 02 / 04 / 05
+                const SCHED_MULTI = {
+                    homework: { top: { k: "subject", zh: "科目", en: "Subject", req: true, ph: "中文" }, zh: "功課", en: "Homework" },
+                    tests: { top: { k: "subject", zh: "科目", en: "Subject", req: true, ph: "數學" }, zh: "測驗", en: "Test" },
+                    activities: { top: { k: "time", zh: "時間", en: "Time", ph: "當日" }, zh: "活動", en: "Activity" }
+                };
+                function hwNoteLines(hw, idx) {
+                    const n = Array.isArray(hw.itemNotes) ? hw.itemNotes[idx] : null;
+                    return schedLines(Array.isArray(n) ? n.join("\n") : n).map((line) => `
+                                <div class="text-xs sm:text-sm text-amber-100/90 leading-relaxed flex items-start gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
+                                    <span>${escHtml(line)}</span>
+                                </div>`).join("");
+                }
+                function schedMultiIds(v) { return Array.isArray(v.ids) && v.ids.length ? v.ids.slice() : [0]; }
+                function schedMultiFields(box, inCls, v) {
+                    const M = SCHED_MULTI[box], zh = currentLang === "zh", ids = schedMultiIds(v);
+                    const lab = (id, text, req) => `<label for="${id}" class="text-sm sm:text-base font-bold text-amber-300">${escHtml(text)}${req ? ' <span class="text-red-400">*</span>' : ""}</label>`;
+                    const tid = `schedF_${box}_${M.top.k}`;
+                    let html = `<div class="flex flex-col gap-1.5">${lab(tid, zh ? M.top.zh : M.top.en, M.top.req)}<input type="text" id="${tid}" data-sched-field="${M.top.k}" class="${inCls}" placeholder="${escHtml(M.top.ph || "")}" value="${escHtml(v[M.top.k] || "")}"></div>`;
+                    ids.forEach((id, i) => {
+                        const iid = `schedF_${box}_it_${id}`, nid = `schedF_${box}_nt_${id}`;
+                        const rm = i > 0 ? `<button type="button" data-sched-rm-item="${id}" title="${zh ? "移除" : "Remove"}" class="sched-rm-item shrink-0 w-6 h-6 rounded-full bg-red-950/50 hover:bg-red-500/20 border border-red-500/45 hover:border-red-400/70 text-xs font-bold text-red-300 hover:text-red-200 flex items-center justify-center transition-all cursor-pointer">✕</button>` : "";
+                        html += `<div class="sched-multi-item flex flex-col gap-3" data-item-id="${id}">
+                            <div class="flex flex-col gap-1.5"><div class="flex items-center justify-between gap-2">${lab(iid, (zh ? M.zh + " " : M.en + " ") + (i + 1), true)}${rm}</div>
+                            <input type="text" id="${iid}" data-sched-field="it_${id}" class="${inCls}" value="${escHtml(v["it_" + id] || "")}"></div>
+                            <div class="flex flex-col gap-1.5 ml-5 sm:ml-8 pl-3 border-l-2 border-amber-500/25">${lab(nid, zh ? M.zh + "備註" : M.en + " notes", false)}
+                            <textarea id="${nid}" data-sched-field="nt_${id}" rows="2" class="${inCls}">${escHtml(v["nt_" + id] || "")}</textarea></div>
+                        </div>`;
+                    });
+                    html += `<button type="button" data-sched-add-item="${box}" class="sched-add-item self-start rounded-full bg-amber-500/10 hover:bg-amber-500/20 border border-dashed border-amber-400/50 hover:border-amber-400/80 px-4 py-1.5 text-sm sm:text-base font-bold text-amber-200 hover:text-amber-50 transition-all cursor-pointer">${zh ? "加" + M.zh + " " + (ids.length + 1) + " ＋" : "Add " + M.en.toLowerCase() + " " + (ids.length + 1) + " ＋"}</button>`;
+                    return `<div class="flex flex-col gap-3">${html}</div>`;
+                }
+                function schedMultiMissing(box, v) {
+                    const M = SCHED_MULTI[box];
+                    if (M.top.req && !String(v[M.top.k] || "").trim()) return true;
+                    return schedMultiIds(v).some((id) => !String(v["it_" + id] || "").trim());
+                }
+                function schedMultiAdd(box, v) {
+                    const g = (k) => String(v[k] || "").trim();
+                    const its = schedMultiIds(v).map((id) => ({ name: g("it_" + id), lines: schedLines(v["nt_" + id]) }));
+                    if (box === "homework") return (list) => {
+                        const subject = g("subject");
+                        let ex = list.find((e) => String(e.subject).trim() === subject);
+                        if (!ex) { ex = { subject, items: [] }; list.push(ex); }
+                        if (!Array.isArray(ex.items)) ex.items = [];
+                        const notes = Array.isArray(ex.itemNotes) ? ex.itemNotes.slice() : [];
+                        while (notes.length < ex.items.length) notes.push("");
+                        notes.length = ex.items.length;
+                        its.forEach((it) => { ex.items.push(it.name); notes.push(it.lines.join("\n")); });
+                        if (notes.some((x) => x)) ex.itemNotes = notes; else delete ex.itemNotes;
+                    };
+                    if (box === "tests") return (list) => {
+                        const subject = g("subject");
+                        let last = -1;
+                        list.forEach((e, i) => { if (String(e.subject).trim() === subject) last = i; });
+                        const entries = its.map((it) => ({ subject, title: it.name, details: it.lines }));
+                        if (last >= 0) list.splice(last + 1, 0, ...entries); else list.push(...entries);
+                    };
+                    return (list) => { its.forEach((it) => list.push({ time: g("time") || "當日", title: it.name, isHoliday: false, details: it.lines })); };
+                }
 
                 // 06. Class Duty Renderer
                 function renderDutyRoster() {
