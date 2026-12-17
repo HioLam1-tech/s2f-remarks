@@ -204,7 +204,7 @@
                         id="portalVersionBadge"
                         class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
                     >
-                        v.5.2.3
+                        v.5.3.3
                     </div>
 
                     <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
@@ -583,6 +583,7 @@
                                     </div>
                                     <div id="leaveQuickMonths" class="inline-flex items-center rounded-full bg-[#0e0502]/85 border border-amber-500/25 p-0.5">
                                         <button type="button" data-quick-month="2026-12" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">12月</button>
+                                        <button type="button" data-quick-month="2027-1" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">1月</button>
                                     </div>
                                 </div>
 
@@ -622,7 +623,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
+                        <span id="schedLastUpdated_leave" data-sched-fallback="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -665,6 +666,7 @@
                                     </div>
                                     <div id="hwQuickMonths" class="inline-flex items-center rounded-full bg-[#0e0502]/85 border border-amber-500/25 p-0.5">
                                         <button type="button" data-quick-month="2026-12" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">12月</button>
+                                        <button type="button" data-quick-month="2027-1" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">1月</button>
                                     </div>
                                 </div>
 
@@ -704,7 +706,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
+                        <span id="schedLastUpdated_homework" data-sched-fallback="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
                     </div>
                 </section>
 
@@ -747,6 +749,7 @@
                                     </div>
                                     <div id="scQuickMonths" class="inline-flex items-center rounded-full bg-[#0e0502]/85 border border-amber-500/25 p-0.5">
                                         <button type="button" data-quick-month="2026-12" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">12月</button>
+                                        <button type="button" data-quick-month="2027-1" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">1月</button>
                                     </div>
                                 </div>
 
@@ -786,7 +789,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec07" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-07 12:26</span>
+                        <span id="schedLastUpdated_substitution" data-sched-fallback="lastUpdatedDec07" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-07 12:26</span>
                     </div>
                 </section>
 
@@ -829,6 +832,7 @@
                                     </div>
                                     <div id="testQuickMonths" class="inline-flex items-center rounded-full bg-[#0e0502]/85 border border-amber-500/25 p-0.5">
                                         <button type="button" data-quick-month="2026-12" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">12月</button>
+                                        <button type="button" data-quick-month="2027-1" class="rounded-full px-3 py-1 text-xs font-bold transition-all cursor-pointer">1月</button>
                                     </div>
                                 </div>
 
@@ -868,7 +872,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
+                        <span id="schedLastUpdated_tests" data-sched-fallback="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
                     </div>
                 </section>
 
@@ -951,7 +955,7 @@
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
+                        <span id="schedLastUpdated_activities" data-sched-fallback="lastUpdatedDec12_1917" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-12 19:17</span>
                     </div>
                 </section>
 
@@ -1888,7 +1892,7 @@
 
             // 4. Main Portal Controller
             function initPortal() {
-                const PORTAL_VERSION = "5.2.3";
+                const PORTAL_VERSION = "5.3.3";
                 const portalVersionBadge = document.getElementById("portalVersionBadge");
                 if (portalVersionBadge) {
                     portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
@@ -2485,6 +2489,52 @@
                             subject: "體育",
                             items: [
                                 "做小猴運動"
+                            ]
+                        }
+                    ],
+                    "2026-12-16": [
+                        {
+                            subject: "設科",
+                            groups: [
+                                {
+                                    groupName: "吳sir半班",
+                                    items: [
+                                        "Logbook -- 第二段第四課 \"慣性、摩擦與作用反作用\"",
+                                        "科學學習系統預習 -- 第五課 \"固體壓強與生活應用\""
+                                    ]
+                                },
+                                {
+                                    groupName: "李sir半班",
+                                    items: [
+                                        "Logbook -- 第二段第四課 \"慣性、摩擦與作用反作用\"",
+                                        "科學學習系統預習 -- 第五課 \"固體壓強與生活應用\"",
+                                        "Onshape"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "2027-01-06": [
+                        {
+                            subject: "設科",
+                            groups: [
+                                {
+                                    groupName: "吳sir半班",
+                                    items: [
+                                        "Logbook -- 第二段第五課 \"固體壓強與生活應用\"",
+                                        "科學學習系統預習 -- 第六課 \"液體壓強與液壓原理\"",
+                                        "K230 -- 第六課 \"分揀閘門\"",
+                                        "Logbook -- K230 -- 第六課 \"分揀閘門\"",
+                                        "Week 18 -- 打字"
+                                    ]
+                                },
+                                {
+                                    groupName: "李sir半班",
+                                    items: [
+                                        "Onshape",
+                                        "科學學習系統預習 -- 第六課 \"液體壓強與液壓原理\""
+                                    ]
+                                }
                             ]
                         }
                     ],
@@ -3149,24 +3199,27 @@
                                     const cleanedFull = rawStudent.replace(/^\s*\d+\.\s*/, "");
                                     const noteMatch = cleanedFull.match(/^(.*\(\d+\))\s*\(([^()]+)\)\s*$/);
                                     const cleaned = noteMatch ? noteMatch[1] : cleanedFull;
-                                    const noteBadge = noteMatch ? `<span class="shrink-0 ml-3 rounded-full bg-amber-500/15 border border-amber-400/50 px-2.5 py-0.5 text-xs font-medium text-amber-200">${noteMatch[2]}</span>` : "";
+                                    const noteBadge = noteMatch ? `<span class="shrink-0 ml-3 rounded-full bg-amber-500/15 border border-amber-400/50 px-2.5 py-0.5 text-xs font-medium text-amber-200">${escHtml(noteMatch[2])}</span>` : "";
                                     return `
                                         <div class="rounded-2xl bg-[#120703]/85 hover:bg-amber-500/10 border border-amber-500/30 hover:border-amber-400/60 px-3.5 sm:px-4 py-3 flex items-center justify-between gap-3 transition-all">
                                             <div class="flex items-center gap-3 min-w-0">
                                                 <span class="shrink-0 w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300">
                                                     ${idx + 1}
                                                 </span>
-                                                <span class="text-sm sm:text-base font-bold text-amber-50 truncate">${cleaned}</span>${noteBadge}
+                                                <span class="text-sm sm:text-base font-bold text-amber-50 truncate">${escHtml(cleaned)}</span>${noteBadge}
                                             </div>
+                                            <div class="shrink-0 flex items-center gap-2">
                                             <span class="shrink-0 rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3 py-0.5 text-xs font-medium text-emerald-300">
                                                 ${translations[currentLang].leaveTag}
-                                            </span>
+                                            </span>${schedDelBtn("leave", idx)}
+                                            </div>
                                         </div>
                                     `;
                                 })
                                 .join("");
                         }
                     }
+                    schedAfterRender("leave", container);
                 }
 
                 document.getElementById("leavePrevMonthBtn")?.addEventListener("click", () => {
@@ -3228,14 +3281,14 @@
                             container.innerHTML = `<div class="rounded-2xl bg-[#0e0502]/60 border border-amber-500/20 p-6 text-sm text-amber-200/60 text-center">${translations[currentLang].noHwRecord}</div>`;
                         } else {
                             container.innerHTML = list
-                                .map((hw) => {
+                                .map((hw, ei) => {
                                     const groupsHtml = Array.isArray(hw.groups) && hw.groups.length > 0
                                         ? hw.groups
                                             .map(
-                                                (grp) => `
+                                                (grp, gi) => `
                                                 <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-2.5">
                                                     <div class="flex items-center justify-between gap-2 pb-2 border-b border-amber-500/20">
-                                                        <h4 class="text-sm sm:text-base font-bold text-amber-300">${grp.groupName}</h4>
+                                                        <h4 class="text-sm sm:text-base font-bold text-amber-300">${escHtml(grp.groupName)}</h4>
                                                         <span class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 font-mono text-xs text-emerald-300">
                                                             ${currentLang === "zh" ? `${grp.items.length} 項` : `${grp.items.length}`}
                                                         </span>
@@ -3249,7 +3302,7 @@
                                                                         <span class="shrink-0 w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300 mt-0.5">
                                                                             ${idx + 1}
                                                                         </span>
-                                                                        <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${cleaned}</span>
+                                                                        <span class="flex-1 min-w-0 text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${escHtml(cleaned)}</span>${schedDelBtn("homework", ei, gi, idx)}
                                                                     </div>
                                                                 `;
                                                             })
@@ -3272,7 +3325,7 @@
                                                                 <span class="shrink-0 w-6 h-6 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300 mt-0.5">
                                                                     ${idx + 1}
                                                                 </span>
-                                                                <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${cleaned}</span>
+                                                                <span class="flex-1 min-w-0 text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${escHtml(cleaned)}</span>${schedDelBtn("homework", ei, -1, idx)}
                                                             </div>
                                                         `;
                                                     })
@@ -3285,7 +3338,7 @@
                                         <div class="space-y-3">
                                             <div class="flex items-center justify-between gap-2 px-1">
                                                 <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/45 px-3.5 py-1 text-xs sm:text-sm font-bold text-amber-200">
-                                                    ${hw.subject}
+                                                    ${escHtml(hw.subject)}
                                                 </span>
                                             </div>
                                             ${groupsHtml}
@@ -3296,6 +3349,7 @@
                                 .join("");
                         }
                     }
+                    schedAfterRender("homework", container);
                 }
 
                 document.getElementById("hwPrevMonthBtn")?.addEventListener("click", () => {
@@ -3366,16 +3420,18 @@
                                                         <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300">
                                                             ${idx + 1}
                                                         </span>
-                                                        <span class="text-sm font-bold text-amber-200">${item.period}</span>
+                                                        <span class="text-sm font-bold text-amber-200">${escHtml(item.period)}</span>
                                                     </div>
+                                                    <div class="shrink-0 flex items-center gap-2">
                                                     <span class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3 py-0.5 text-xs font-medium text-emerald-300">
                                                         ${currentLang === "zh" ? "調課" : "Swap"}
-                                                    </span>
+                                                    </span>${schedDelBtn("substitution", idx)}
+                                                    </div>
                                                 </div>
                                                 <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3.5 py-2.5 flex items-center justify-center gap-3 text-sm sm:text-base font-bold">
-                                                    <span class="text-amber-200/75 line-through">${item.fromSubject}</span>
+                                                    <span class="text-amber-200/75 line-through">${escHtml(item.fromSubject)}</span>
                                                     <span class="text-amber-400">→</span>
-                                                    <span class="text-emerald-300">${item.toSubject}</span>
+                                                    <span class="text-emerald-300">${escHtml(item.toSubject)}</span>
                                                 </div>
                                             </div>
                                         `;
@@ -3387,14 +3443,16 @@
                                                     <span class="w-7 h-7 rounded-lg bg-amber-500/20 border border-amber-400/50 flex items-center justify-center font-mono text-xs font-bold text-amber-200">
                                                         ${idx + 1}
                                                     </span>
-                                                    <span class="text-sm font-bold text-amber-200">${item.period}</span>
+                                                    <span class="text-sm font-bold text-amber-200">${escHtml(item.period)}</span>
                                                 </div>
+                                                <div class="shrink-0 flex items-center gap-2">
                                                 <span class="rounded-full bg-amber-500/20 border border-amber-400/45 px-3 py-0.5 text-xs font-medium text-amber-200">
                                                     ${currentLang === "zh" ? "代課" : "Sub"}
-                                                </span>
+                                                </span>${schedDelBtn("substitution", idx)}
+                                                </div>
                                             </div>
                                             <div class="rounded-xl bg-amber-500/10 border border-amber-500/25 px-3.5 py-2.5 text-sm sm:text-base font-bold text-amber-100">
-                                                ${item.note}
+                                                ${escHtml(item.note)}
                                             </div>
                                         </div>
                                     `;
@@ -3402,6 +3460,7 @@
                                 .join("");
                         }
                     }
+                    schedAfterRender("substitution", container);
                 }
 
                 document.getElementById("scPrevMonthBtn")?.addEventListener("click", () => {
@@ -3471,14 +3530,14 @@
                             const lineHtml = (line) => `
                                 <div class="text-xs sm:text-sm text-amber-100/90 leading-relaxed flex items-start gap-2">
                                     <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                                    <span>${line}</span>
+                                    <span>${escHtml(line)}</span>
                                 </div>`;
                             container.innerHTML = groups
                                 .map((g) => `
                                     <div class="space-y-3">
                                         <div class="flex items-center justify-between gap-2 px-1">
                                             <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/45 px-3.5 py-1 text-xs sm:text-sm font-bold text-amber-200">
-                                                ${g.subject}
+                                                ${escHtml(g.subject)}
                                             </span>
                                         </div>
                                         <div class="rounded-2xl bg-[#120703]/85 border border-amber-500/30 p-3.5 sm:p-4 space-y-2">
@@ -3487,7 +3546,7 @@
                                                     const secs = (tst.sections || [])
                                                         .map((sec) => `
                                                             <div class="space-y-1">
-                                                                <h5 class="text-xs sm:text-sm font-bold text-amber-300">${sec.heading}</h5>
+                                                                <h5 class="text-xs sm:text-sm font-bold text-amber-300">${escHtml(sec.heading)}</h5>
                                                                 ${(sec.items || []).map(lineHtml).join("")}
                                                             </div>`)
                                                         .join("");
@@ -3501,9 +3560,9 @@
                                                                 ${idx + 1}
                                                             </span>
                                                             <div class="min-w-0 flex-1">
-                                                                <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${tst.title}</span>
+                                                                <span class="text-xs sm:text-sm text-amber-50/95 leading-relaxed font-medium">${escHtml(tst.title)}</span>
                                                                 ${extra}
-                                                            </div>
+                                                            </div>${schedDelBtn("tests", list.indexOf(tst))}
                                                         </div>`;
                                                 })
                                                 .join("")}
@@ -3513,6 +3572,7 @@
                                 .join("");
                         }
                     }
+                    schedAfterRender("tests", container);
                 }
 
                 document.getElementById("testPrevMonthBtn")?.addEventListener("click", () => {
@@ -3581,11 +3641,13 @@
                                                 <span class="shrink-0 w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-500/40 flex items-center justify-center font-mono text-xs font-bold text-amber-300">
                                                     ${idx + 1}
                                                 </span>
-                                                <h4 class="text-sm sm:text-base font-bold ${act.isHoliday ? "text-emerald-200" : "text-amber-50"}">${act.title}</h4>
+                                                <h4 class="text-sm sm:text-base font-bold ${act.isHoliday ? "text-emerald-200" : "text-amber-50"}">${escHtml(act.title)}</h4>
                                             </div>
+                                            <div class="shrink-0 flex items-center gap-2">
                                             <span class="shrink-0 rounded-full bg-emerald-950/60 border border-emerald-500/40 px-3 py-0.5 font-mono text-xs font-medium text-emerald-300">
-                                                ${act.time}
-                                            </span>
+                                                ${escHtml(act.time)}
+                                            </span>${schedDelBtn("activities", idx)}
+                                            </div>
                                         </div>
                                         ${
                                             act.details && act.details.length > 0
@@ -3595,7 +3657,7 @@
                                                             (d) => `
                                                             <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2 text-xs sm:text-sm text-amber-100/90 flex items-start gap-2">
                                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                                                                <span>${d}</span>
+                                                                <span>${escHtml(d)}</span>
                                                             </div>
                                                         `
                                                         )
@@ -3608,6 +3670,7 @@
                                 .join("");
                         }
                     }
+                    schedAfterRender("activities", container);
                 }
 
                 document.getElementById("actPrevMonthBtn")?.addEventListener("click", () => {
@@ -3627,6 +3690,346 @@
                     }
                     renderActivities();
                 });
+
+                // patch18: live schedules (Firestore artifacts/{appId}/public/data/schedules/{box}) + developer editing
+                const SCHED_BOXES = {
+                    leave: { obj: officialLeaveData, render: () => renderOfficialLeave(), date: () => selectedLeaveDate, cont: "leaveStudentsContainer" },
+                    homework: { obj: homeworkData, render: () => renderHomework(), date: () => selectedHwDate, cont: "hwItemsContainer" },
+                    substitution: { obj: scheduleChangeData, render: () => renderScheduleChanges(), date: () => selectedScDate, cont: "scItemsContainer" },
+                    tests: { obj: testData, render: () => renderTests(), date: () => selectedTestDate, cont: "testItemsContainer" },
+                    activities: { obj: activityData, render: () => renderActivities(), date: () => selectedActDate, cont: "actItemsContainer" }
+                };
+                const SCHED_T = {
+                    zh: { del: "刪除", add: "新增 ＋", save: "儲存", cancel: "取消", req: "* = 必須填寫", errReq: "請填寫所有必須填寫的欄位", errSave: "儲存失敗，請稍後再試", errDel: "刪除失敗，請稍後再試", confirmDel: "確定要刪除此項目？", typeSwap: "調課", typeSub: "代課" },
+                    en: { del: "Delete", add: "Add ＋", save: "Save", cancel: "Cancel", req: "* = Required", errReq: "Please fill in all required fields", errSave: "Save failed, please try again", errDel: "Delete failed, please try again", confirmDel: "Delete this entry?", typeSwap: "Swap", typeSub: "Substitute" }
+                };
+                const SCHED_FIELDS = {
+                    leave: [
+                        { k: "name", zh: "學生姓名及學號", en: "Student name & number", req: true, ph: "周琬兒 (9)" },
+                        { k: "note", zh: "備註", en: "Note", ph: "第一堂" }
+                    ],
+                    homework: [
+                        { k: "subject", zh: "科目", en: "Subject", req: true, ph: "中文" },
+                        { k: "items", zh: "功課（每行一項）", en: "Homework (one per line)", req: true, area: true }
+                    ],
+                    substitution: [
+                        { k: "type", zh: "類型", en: "Type", select: true },
+                        { k: "period", zh: "節數", en: "Period", req: true, ph: "第四堂" },
+                        { k: "fromSubject", zh: "原定科目", en: "Original subject", req: true, ph: "代數", show: (v) => v.type !== "sub" },
+                        { k: "toSubject", zh: "改為科目", en: "New subject", req: true, ph: "中文", show: (v) => v.type !== "sub" },
+                        { k: "note", zh: "代課內容", en: "Substitution details", req: true, show: (v) => v.type === "sub" }
+                    ],
+                    tests: [
+                        { k: "subject", zh: "科目", en: "Subject", req: true, ph: "數學" },
+                        { k: "title", zh: "測驗名稱", en: "Test name", req: true, ph: "數學小測" },
+                        { k: "info", zh: "測驗資料", en: "Test information", area: true }
+                    ],
+                    activities: [
+                        { k: "title", zh: "活動名稱", en: "Activity name", req: true },
+                        { k: "time", zh: "時間", en: "Time", ph: "當日" },
+                        { k: "details", zh: "詳情（每行一項）", en: "Details (one per line)", area: true }
+                    ]
+                };
+                const schedMeta = {};
+                Object.keys(SCHED_BOXES).forEach((b) => { schedMeta[b] = { updatedAt: null, missing: false, seeding: false, open: false, vals: {}, busy: false }; });
+                let schedSyncStarted = false;
+                let schedLastDev = null;
+                const schedClone = (v) => JSON.parse(JSON.stringify(v));
+                const schedLines = (v) => String(v || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean);
+                function schedDocRef(box) { return doc(firebaseDb, "artifacts", appId, "public", "data", "schedules", box); }
+                function schedToDays(box) {
+                    const o = SCHED_BOXES[box].obj, days = {};
+                    Object.keys(o).forEach((k) => { days[k] = box === "leave" ? schedClone(o[k].students || []) : schedClone(o[k]); });
+                    return days;
+                }
+                function schedApplyDays(box, days) {
+                    const o = SCHED_BOXES[box].obj;
+                    Object.keys(o).forEach((k) => delete o[k]);
+                    Object.keys(days || {}).forEach((k) => {
+                        const arr = Array.isArray(days[k]) ? days[k] : [];
+                        if (arr.length === 0) return;
+                        o[k] = box === "leave" ? { students: arr.map(String) } : schedClone(arr);
+                    });
+                }
+                function schedRerender(box) { try { SCHED_BOXES[box].render(); renderTodaySummary(); } catch (e) { console.warn(e); } }
+                function schedApplySnap(box, snap) {
+                    if (!snap.exists()) { schedMeta[box].missing = true; return; }
+                    schedMeta[box].missing = false;
+                    const data = snap.data() || {};
+                    if (data.days && typeof data.days === "object") schedApplyDays(box, data.days);
+                    schedMeta[box].updatedAt = data.updatedAt ? String(data.updatedAt) : null;
+                    schedMeta[box].migrations = Array.isArray(data.migrations) ? data.migrations.map(String) : [];
+                    schedMeta[box].loaded = true;
+                    schedRerender(box);
+                }
+                function startSchedSync() {
+                    if (schedSyncStarted || !firebaseDb || !firebaseAuth?.currentUser) return;
+                    schedSyncStarted = true;
+                    Object.keys(SCHED_BOXES).forEach((box) => {
+                        getDoc(schedDocRef(box)).then((snap) => schedApplySnap(box, snap))
+                            .catch((err) => console.warn("Schedule load failed (" + box + "), using built-in data:", err));
+                        try {
+                            onSnapshot(schedDocRef(box), (snap) => schedApplySnap(box, snap), (err) => console.warn("Schedule listen failed:", err));
+                        } catch (err) { console.warn("Schedule listen failed:", err); }
+                    });
+                }
+                function schedSeedIfNeeded() {
+                    if (!isDutyDeveloper() || !schedSyncStarted) return;
+                    Object.keys(SCHED_BOXES).forEach((box) => {
+                        const m = schedMeta[box];
+                        if (!m.missing || m.seeding) return;
+                        m.seeding = true;
+                        getDoc(schedDocRef(box)).then((snap) => {
+                            if (snap.exists()) { schedApplySnap(box, snap); return; }
+                            return setDoc(schedDocRef(box), { days: schedToDays(box), updatedBy: currentUsername || "", seeded: true, migrations: SCHED_MIGRATIONS.filter((x) => x.box === box).map((x) => x.id) })
+                                .then(() => { m.missing = false; });
+                        }).catch((err) => console.warn("Schedule seed failed:", err)).finally(() => { m.seeding = false; });
+                    });
+                }
+                setInterval(() => {
+                    try {
+                        startSchedSync();
+                        schedSeedIfNeeded();
+                        const dev = isDutyDeveloper();
+                        if (schedLastDev !== null && dev !== schedLastDev) {
+                            Object.keys(SCHED_BOXES).forEach((b) => { if (!dev) schedMeta[b].open = false; SCHED_BOXES[b].render(); });
+                        }
+                        schedLastDev = dev;
+                    } catch (e) {}
+                }, 1000);
+                function schedDelBtn(box, a, b, c) {
+                    if (!isDutyDeveloper()) return "";
+                    const T = SCHED_T[currentLang] || SCHED_T.zh;
+                    return `<button type="button" data-sched-del="${box}" data-a="${a}" data-b="${b ?? ""}" data-c="${c ?? ""}" class="sched-del-btn shrink-0 rounded-full bg-red-950/50 hover:bg-red-500/20 border border-red-500/45 hover:border-red-400/70 px-3 py-0.5 text-xs font-medium text-red-300 hover:text-red-200 transition-all cursor-pointer">${T.del}</button>`;
+                }
+                function schedFormHtml(box) {
+                    const T = SCHED_T[currentLang] || SCHED_T.zh, m = schedMeta[box], v = m.vals;
+                    const inCls = "w-full rounded-xl bg-[#0e0502]/80 border border-amber-500/35 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-amber-50 placeholder-amber-200/35";
+                    const fields = SCHED_FIELDS[box].filter((f) => !f.show || f.show(v)).map((f) => {
+                        const id = `schedF_${box}_${f.k}`;
+                        const label = `<label for="${id}" class="text-sm sm:text-base font-bold text-amber-300">${escHtml(currentLang === "zh" ? f.zh : f.en)}${f.req ? ' <span class="text-red-400">*</span>' : ""}</label>`;
+                        let input;
+                        if (f.select) input = `<select id="${id}" data-sched-field="${f.k}" class="${inCls}"><option value="swap"${v.type !== "sub" ? " selected" : ""}>${T.typeSwap}</option><option value="sub"${v.type === "sub" ? " selected" : ""}>${T.typeSub}</option></select>`;
+                        else if (f.area) input = `<textarea id="${id}" data-sched-field="${f.k}" rows="3" class="${inCls}">${escHtml(v[f.k] || "")}</textarea>`;
+                        else input = `<input type="text" id="${id}" data-sched-field="${f.k}" class="${inCls}" placeholder="${escHtml(f.ph || "")}" value="${escHtml(v[f.k] || "")}">`;
+                        return `<div class="flex flex-col gap-1.5">${label}${input}</div>`;
+                    }).join("");
+                    return `
+                        <div class="sched-form rounded-2xl bg-[#120703]/85 border border-amber-400/45 p-3.5 sm:p-4 space-y-3" data-sched-form="${box}">
+                            ${fields}
+                            <p class="text-xs sm:text-sm text-amber-200/70"><span class="text-red-400">*</span> = ${currentLang === "zh" ? "必須填寫" : "Required"}</p>
+                            <p id="schedMsg_${box}" class="${m.err ? "" : "hidden "}text-sm sm:text-base font-medium text-red-400">${escHtml(m.err || "")}</p>
+                            <div class="flex justify-end gap-3">
+                                <button type="button" data-sched-cancel="${box}" class="rounded-full bg-[#1a0b05]/80 hover:bg-amber-500/20 border border-amber-500/35 hover:border-amber-400/70 px-5 py-2 text-sm sm:text-base font-medium text-amber-200 transition-all cursor-pointer">${T.cancel}</button>
+                                <button type="button" data-sched-save="${box}" ${m.busy ? "disabled" : ""} class="rounded-full bg-amber-500 hover:bg-amber-400 px-6 py-2 text-sm sm:text-base font-bold text-stone-950 shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all cursor-pointer disabled:opacity-60">${T.save}</button>
+                            </div>
+                        </div>`;
+                }
+                function schedAfterRender(box, container) {
+                    const t = translations[currentLang];
+                    const lu = document.getElementById(`schedLastUpdated_${box}`);
+                    if (lu) lu.textContent = schedMeta[box].updatedAt ? `${t.lastUpdatedPrefix}: ${schedMeta[box].updatedAt}` : (t[lu.dataset.schedFallback] || lu.textContent);
+                    if (!container) return;
+                    if (!container.dataset.schedBound) { container.dataset.schedBound = "1"; schedBind(box, container); }
+                    if (!isDutyDeveloper()) return;
+                    const T = SCHED_T[currentLang] || SCHED_T.zh;
+                    const date = SCHED_BOXES[box].date();
+                    const has = box === "leave" ? !!(officialLeaveData[date] && officialLeaveData[date].students.length) : (SCHED_BOXES[box].obj[date] || []).length > 0;
+                    if (!has) container.innerHTML = "";
+                    container.insertAdjacentHTML("beforeend", schedMeta[box].open ? schedFormHtml(box)
+                        : `<button type="button" data-sched-add="${box}" class="sched-add-btn w-full rounded-2xl bg-amber-500/10 hover:bg-amber-500/20 border border-dashed border-amber-400/50 hover:border-amber-400/80 px-4 py-3 text-sm sm:text-base font-bold text-amber-200 hover:text-amber-50 transition-all cursor-pointer">${T.add}</button>`);
+                }
+                async function schedWrite(box, mutate) {
+                    const days = schedToDays(box);
+                    const date = SCHED_BOXES[box].date();
+                    const list = days[date] ? days[date] : (days[date] = []);
+                    mutate(list, date);
+                    if (days[date].length === 0) delete days[date];
+                    const mp = macauParts();
+                    const payload = { days, updatedAt: `${mp.date} ${mp.hm}`, updatedBy: currentUsername || "" };
+                    if (schedMeta[box].migrations && schedMeta[box].migrations.length) payload.migrations = schedMeta[box].migrations.slice();
+                    await setDoc(schedDocRef(box), payload);
+                    schedMeta[box].missing = false;
+                    schedApplyDays(box, payload.days);
+                    schedMeta[box].updatedAt = payload.updatedAt;
+                }
+                function schedBuildAdd(box, v) {
+                    const g = (k) => String(v[k] || "").trim();
+                    if (box === "leave") return (list) => { list.push(g("note") ? `${g("name")} (${g("note")})` : g("name")); };
+                    if (box === "homework") return (list) => {
+                        const items = schedLines(v.items);
+                        const ex = list.find((e) => String(e.subject).trim() === g("subject"));
+                        if (ex) ex.items = (Array.isArray(ex.items) ? ex.items : []).concat(items);
+                        else list.push({ subject: g("subject"), items });
+                    };
+                    if (box === "substitution") return (list) => {
+                        list.push(v.type === "sub" ? { period: g("period"), type: "sub", note: g("note") }
+                            : { period: g("period"), type: "swap", fromSubject: g("fromSubject"), toSubject: g("toSubject") });
+                    };
+                    if (box === "tests") return (list) => {
+                        const entry = { subject: g("subject"), title: g("title"), details: schedLines(v.info) };
+                        let last = -1;
+                        list.forEach((e, i) => { if (String(e.subject).trim() === entry.subject) last = i; });
+                        if (last >= 0) list.splice(last + 1, 0, entry); else list.push(entry);
+                    };
+                    return (list) => { list.push({ time: g("time") || "當日", title: g("title"), isHoliday: false, details: schedLines(v.details) }); };
+                }
+                function schedBind(box, container) {
+                    const sync = (el) => { if (el && el.dataset.schedField) schedMeta[box].vals[el.dataset.schedField] = el.value; };
+                    container.addEventListener("input", (e) => sync(e.target));
+                    container.addEventListener("change", (e) => {
+                        sync(e.target);
+                        if (e.target.dataset.schedField === "type") SCHED_BOXES[box].render();
+                    });
+                    container.addEventListener("click", async (e) => {
+                        const btn = e.target.closest("button");
+                        if (!btn || !container.contains(btn) || !isDutyDeveloper()) return;
+                        const T = SCHED_T[currentLang] || SCHED_T.zh;
+                        const m = schedMeta[box];
+                        if (btn.dataset.schedAdd) { m.open = true; m.vals = box === "substitution" ? { type: "swap" } : {}; m.err = ""; SCHED_BOXES[box].render(); return; }
+                        if (btn.dataset.schedCancel) { m.open = false; m.vals = {}; m.err = ""; SCHED_BOXES[box].render(); return; }
+                        if (btn.dataset.schedSave) {
+                            container.querySelectorAll("[data-sched-field]").forEach(sync);
+                            const missing = SCHED_FIELDS[box].some((f) => f.req && (!f.show || f.show(m.vals)) && !String(m.vals[f.k] || "").trim());
+                            if (missing) {
+                                m.err = T.errReq;
+                                const p = document.getElementById(`schedMsg_${box}`);
+                                if (p) { p.textContent = T.errReq; p.classList.remove("hidden"); }
+                                return;
+                            }
+                            m.err = ""; m.busy = true; btn.disabled = true;
+                            try {
+                                await schedWrite(box, schedBuildAdd(box, m.vals));
+                                m.open = false; m.vals = {};
+                            } catch (err) { console.error("Schedule save error:", err); m.err = T.errSave; }
+                            finally { m.busy = false; schedRerender(box); }
+                            return;
+                        }
+                        if (btn.dataset.schedDel) {
+                            if (!window.confirm(T.confirmDel)) return;
+                            const a = Number(btn.dataset.a), b = btn.dataset.b === "" ? null : Number(btn.dataset.b), c = btn.dataset.c === "" ? null : Number(btn.dataset.c);
+                            btn.disabled = true;
+                            try {
+                                await schedWrite(box, (list) => {
+                                    if (box !== "homework") { list.splice(a, 1); return; }
+                                    const hw = list[a]; if (!hw) return;
+                                    if (b === -1) { hw.items.splice(c, 1); if (!hw.items.length) delete hw.items; }
+                                    else { hw.groups[b].items.splice(c, 1); if (!hw.groups[b].items.length) hw.groups.splice(b, 1); if (!hw.groups.length) delete hw.groups; }
+                                    if (!(hw.items && hw.items.length) && !(hw.groups && hw.groups.length)) list.splice(a, 1);
+                                });
+                            } catch (err) { console.error("Schedule delete error:", err); alert(T.errDel); }
+                            finally { schedRerender(box); }
+                        }
+                    });
+                }
+
+                // patch19: one-time homework migration + live site version (artifacts/{appId}/public/data/config/site)
+                const SCHED_MIGRATIONS = [{ id: "hw_20261216_20270106", box: "homework", days: {
+                    "2026-12-16": schedClone(homeworkData["2026-12-16"]), "2027-01-06": schedClone(homeworkData["2027-01-06"]) } }];
+                let migBusy = false;
+                function schedRunMigrations() {
+                    if (migBusy || !isDutyDeveloper() || !schedSyncStarted) return;
+                    SCHED_MIGRATIONS.forEach((mg) => {
+                        const m = schedMeta[mg.box];
+                        if (!m.loaded || m.missing || (m.migrations || []).includes(mg.id)) return;
+                        migBusy = true;
+                        getDoc(schedDocRef(mg.box)).then((snap) => {
+                            if (!snap.exists()) return;
+                            const data = snap.data() || {};
+                            const done = Array.isArray(data.migrations) ? data.migrations.map(String) : [];
+                            if (done.includes(mg.id)) { m.migrations = done; return; }
+                            const days = (data.days && typeof data.days === "object") ? schedClone(data.days) : {};
+                            Object.keys(mg.days).forEach((date) => {
+                                const list = Array.isArray(days[date]) ? days[date] : (days[date] = []);
+                                mg.days[date].forEach((ne) => {
+                                    let ex = list.find((e) => String(e.subject).trim() === ne.subject);
+                                    if (!ex) { list.push(schedClone(ne)); return; }
+                                    (ne.groups || []).forEach((ng) => {
+                                        const norm = (x) => String(x || "").replace(/\s+/g, "");
+                                        if (!Array.isArray(ex.groups)) ex.groups = [];
+                                        let g = ex.groups.find((x) => norm(x.groupName) === norm(ng.groupName));
+                                        if (!g) { ex.groups.push(schedClone(ng)); return; }
+                                        if (!Array.isArray(g.items)) g.items = [];
+                                        ng.items.forEach((it) => { if (!g.items.includes(it)) g.items.push(it); });
+                                    });
+                                    (ne.items || []).forEach((it) => { if (!Array.isArray(ex.items)) ex.items = []; if (!ex.items.includes(it)) ex.items.push(it); });
+                                });
+                            });
+                            const mp = macauParts();
+                            const payload = { days, updatedAt: `${mp.date} ${mp.hm}`, updatedBy: currentUsername || "", migrations: done.concat([mg.id]) };
+                            return setDoc(schedDocRef(mg.box), payload).then(() => {
+                                m.migrations = payload.migrations; m.updatedAt = payload.updatedAt;
+                                schedApplyDays(mg.box, days); schedRerender(mg.box);
+                            });
+                        }).catch((err) => console.warn("Schedule migration failed:", err)).finally(() => { migBusy = false; });
+                    });
+                }
+                setInterval(() => { try { schedRunMigrations(); } catch (e) {} }, 1000);
+
+                let siteVersion = null, siteVerSyncStarted = false, siteVerEditing = false;
+                function siteCfgRef() { return doc(firebaseDb, "artifacts", appId, "public", "data", "config", "site"); }
+                function renderVersionBadge() {
+                    const el = document.getElementById("portalVersionBadge");
+                    if (!el || siteVerEditing) return;
+                    const v = siteVersion || PORTAL_VERSION;
+                    const dev = isDutyDeveloper();
+                    el.innerHTML = `<span id="portalVersionText">v.${escHtml(v)}</span>` + (dev ? `<button type="button" id="portalVersionEditBtn" title="${currentLang === "zh" ? "更改版本" : "Change version"}" class="ml-1.5 text-amber-300/80 hover:text-amber-100 cursor-pointer">✎</button>` : "");
+                    el.style.cursor = dev ? "pointer" : "";
+                }
+                function openVersionEditor() {
+                    if (!isDutyDeveloper() || siteVerEditing) return;
+                    const el = document.getElementById("portalVersionBadge"); if (!el) return;
+                    siteVerEditing = true;
+                    const zh = currentLang === "zh";
+                    el.style.cursor = "";
+                    el.innerHTML = `<span class="mr-1">v.</span><input id="portalVersionInput" type="text" value="${escHtml(siteVersion || PORTAL_VERSION)}" class="w-20 rounded bg-[#0e0502] border border-amber-500/50 px-1.5 py-0.5 text-amber-50 focus:outline-none focus:border-amber-300">`
+                        + `<button type="button" id="portalVersionSaveBtn" class="ml-1.5 rounded-full bg-amber-500 hover:bg-amber-400 px-2.5 py-0.5 text-stone-950 font-bold cursor-pointer">${zh ? "儲存" : "Save"}</button>`
+                        + `<button type="button" id="portalVersionCancelBtn" class="ml-1 rounded-full border border-amber-500/40 px-2.5 py-0.5 text-amber-200 cursor-pointer">${zh ? "取消" : "Cancel"}</button>`
+                        + `<span id="portalVersionErr" class="ml-1.5 text-red-400 hidden"></span>`;
+                    const inp = document.getElementById("portalVersionInput"); inp.focus(); inp.select();
+                }
+                function closeVersionEditor() { siteVerEditing = false; renderVersionBadge(); }
+                async function saveVersion() {
+                    const inp = document.getElementById("portalVersionInput"); if (!inp) return;
+                    const v = inp.value.trim().replace(/^v\.?/i, "");
+                    const err = document.getElementById("portalVersionErr");
+                    const zh = currentLang === "zh";
+                    if (!/^\d+(\.\d+)*$/.test(v)) { err.textContent = zh ? "格式錯誤（例如 5.3.3）" : "Invalid (e.g. 5.3.3)"; err.classList.remove("hidden"); return; }
+                    const btn = document.getElementById("portalVersionSaveBtn"); btn.disabled = true;
+                    try {
+                        const mp = macauParts();
+                        await setDoc(siteCfgRef(), { version: v, updatedAt: `${mp.date} ${mp.hm}`, updatedBy: currentUsername || "" }, { merge: true });
+                        siteVersion = v; closeVersionEditor();
+                    } catch (e2) { console.error("Version save error:", e2); err.textContent = zh ? "儲存失敗" : "Save failed"; err.classList.remove("hidden"); btn.disabled = false; }
+                }
+                (function bindVersionBadge() {
+                    const el = document.getElementById("portalVersionBadge"); if (!el) return;
+                    el.addEventListener("click", (e) => {
+                        if (!isDutyDeveloper()) return;
+                        const id = e.target.id;
+                        if (id === "portalVersionSaveBtn") { saveVersion(); return; }
+                        if (id === "portalVersionCancelBtn") { closeVersionEditor(); return; }
+                        if (!siteVerEditing) openVersionEditor();
+                    });
+                    el.addEventListener("keydown", (e) => {
+                        if (e.target.id !== "portalVersionInput") return;
+                        if (e.key === "Enter") saveVersion(); else if (e.key === "Escape") closeVersionEditor();
+                    });
+                })();
+                let siteVerLastDev = null;
+                setInterval(() => {
+                    try {
+                        if (!siteVerSyncStarted && firebaseDb && firebaseAuth?.currentUser) {
+                            siteVerSyncStarted = true;
+                            onSnapshot(siteCfgRef(), (snap) => {
+                                const v = snap.exists() ? String((snap.data() || {}).version || "").trim() : "";
+                                siteVersion = v || null; renderVersionBadge();
+                            }, (err) => console.warn("Site config listen failed:", err));
+                        }
+                        const dev = isDutyDeveloper();
+                        if (dev !== siteVerLastDev) { siteVerLastDev = dev; if (!dev) siteVerEditing = false; renderVersionBadge(); }
+                    } catch (e) {}
+                }, 1000);
 
                 // 06. Class Duty Renderer
                 function renderDutyRoster() {
@@ -3788,8 +4191,8 @@
                                         const cleanedFull = s.replace(/^\s*\d+\.\s*/, "");
                                         const noteMatch = cleanedFull.match(/^(.*\(\d+\))\s*\(([^()]+)\)\s*$/);
                                         const cleaned = noteMatch ? noteMatch[1] : cleanedFull;
-                                        const noteBadge = noteMatch ? `<span class="shrink-0 ml-3 rounded-full bg-amber-500/15 border border-amber-400/50 px-2 py-0.5 text-[10px] sm:text-xs font-medium text-amber-200">${noteMatch[2]}</span>` : "";
-                                        return `<span class="inline-flex items-center rounded-xl bg-[#0c0402]/85 border border-amber-500/25 px-3 py-1.5 text-xs sm:text-sm font-semibold text-amber-50">${cleaned}${noteBadge}</span>`;
+                                        const noteBadge = noteMatch ? `<span class="shrink-0 ml-3 rounded-full bg-amber-500/15 border border-amber-400/50 px-2 py-0.5 text-[10px] sm:text-xs font-medium text-amber-200">${escHtml(noteMatch[2])}</span>` : "";
+                                        return `<span class="inline-flex items-center rounded-xl bg-[#0c0402]/85 border border-amber-500/25 px-3 py-1.5 text-xs sm:text-sm font-semibold text-amber-50">${escHtml(cleaned)}${noteBadge}</span>`;
                                     })
                                     .join("")}
                             </div>`;
@@ -3806,14 +4209,14 @@
                                                 .map(
                                                     (g) => `
                                                     <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 p-2.5 space-y-1.5">
-                                                        <div class="text-xs font-bold text-amber-300">${g.groupName}</div>
+                                                        <div class="text-xs font-bold text-amber-300">${escHtml(g.groupName)}</div>
                                                         <ul class="space-y-1">
                                                             ${g.items
                                                                 .map(
                                                                     (item) => `
                                                                     <li class="text-xs sm:text-sm text-amber-50/90 flex items-start gap-2">
                                                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                                                                        <span>${item.replace(/^\s*\d+\.\s*/, "")}</span>
+                                                                        <span>${escHtml(item.replace(/^\s*\d+\.\s*/, ""))}</span>
                                                                     </li>
                                                                 `
                                                                 )
@@ -3832,7 +4235,7 @@
                                                         (item) => `
                                                         <li class="text-xs sm:text-sm text-amber-50/90 flex items-start gap-2">
                                                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 mt-1.5 shrink-0"></span>
-                                                            <span>${item.replace(/^\s*\d+\.\s*/, "")}</span>
+                                                            <span>${escHtml(item.replace(/^\s*\d+\.\s*/, ""))}</span>
                                                         </li>
                                                     `
                                                     )
@@ -3842,7 +4245,7 @@
 
                                         return `
                                             <div class="space-y-1.5">
-                                                <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/40 px-2.5 py-0.5 text-xs font-bold text-amber-200">${hw.subject}</span>
+                                                <span class="inline-block rounded-full bg-amber-500/18 border border-amber-400/40 px-2.5 py-0.5 text-xs font-bold text-amber-200">${escHtml(hw.subject)}</span>
                                                 ${grpHtml}
                                                 ${itemsHtml}
                                             </div>
@@ -3861,19 +4264,19 @@
                                         if (item.type === "swap") {
                                             return `
                                                 <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                                                    <span class="font-bold text-amber-200">${item.period}</span>
+                                                    <span class="font-bold text-amber-200">${escHtml(item.period)}</span>
                                                     <span class="font-bold">
-                                                        <span class="text-amber-200/70 line-through">${item.fromSubject}</span>
+                                                        <span class="text-amber-200/70 line-through">${escHtml(item.fromSubject)}</span>
                                                         <span class="text-amber-400 mx-1.5">→</span>
-                                                        <span class="text-emerald-300">${item.toSubject}</span>
+                                                        <span class="text-emerald-300">${escHtml(item.toSubject)}</span>
                                                     </span>
                                                 </div>
                                             `;
                                         }
                                         return `
                                             <div class="rounded-xl bg-[#0c0402]/85 border border-amber-400/35 px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
-                                                <span class="font-bold text-amber-200">${item.period}</span>
-                                                <span class="font-bold text-amber-100">${item.note}</span>
+                                                <span class="font-bold text-amber-200">${escHtml(item.period)}</span>
+                                                <span class="font-bold text-amber-100">${escHtml(item.note)}</span>
                                             </div>
                                         `;
                                     })
@@ -3890,8 +4293,8 @@
                                         (tst) => `
                                         <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 p-3 space-y-1.5">
                                             <div class="flex items-center justify-between gap-2">
-                                                <span class="text-xs sm:text-sm font-bold text-amber-50">${tst.title}</span>
-                                                <span class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">${tst.subject}</span>
+                                                <span class="text-xs sm:text-sm font-bold text-amber-50">${escHtml(tst.title)}</span>
+                                                <span class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">${escHtml(tst.subject)}</span>
                                             </div>
                                             ${
                                                 tst.sections && tst.sections.length > 0
@@ -3899,10 +4302,10 @@
                                                         .map(
                                                             (sec) => `
                                                             <div class="pt-1 space-y-0.5">
-                                                                <div class="text-xs font-bold text-amber-300">${sec.heading}</div>
+                                                                <div class="text-xs font-bold text-amber-300">${escHtml(sec.heading)}</div>
                                                                 ${sec.items
                                                                     .map(
-                                                                        (line) => `<div class="text-xs text-amber-100/85 pl-2">• ${line}</div>`
+                                                                        (line) => `<div class="text-xs text-amber-100/85 pl-2">• ${escHtml(line)}</div>`
                                                                     )
                                                                     .join("")}
                                                             </div>
@@ -3916,7 +4319,7 @@
                                                     ? `<div class="pt-1 space-y-0.5">
                                                         ${tst.details
                                                             .map(
-                                                                (line) => `<div class="text-xs text-amber-100/85">• ${line}</div>`
+                                                                (line) => `<div class="text-xs text-amber-100/85">• ${escHtml(line)}</div>`
                                                             )
                                                             .join("")}
                                                     </div>`
@@ -3938,15 +4341,15 @@
                                         (act) => `
                                         <div class="rounded-xl ${act.isHoliday ? "bg-emerald-950/30 border-emerald-500/35" : "bg-[#0c0402]/85 border-amber-500/20"} border p-3 space-y-1.5">
                                             <div class="flex flex-wrap items-center justify-between gap-2">
-                                                <span class="text-xs sm:text-sm font-bold ${act.isHoliday ? "text-emerald-200" : "text-amber-50"}">${act.title}</span>
-                                                <span class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">${act.time}</span>
+                                                <span class="text-xs sm:text-sm font-bold ${act.isHoliday ? "text-emerald-200" : "text-amber-50"}">${escHtml(act.title)}</span>
+                                                <span class="rounded-full bg-emerald-950/60 border border-emerald-500/40 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-300">${escHtml(act.time)}</span>
                                             </div>
                                             ${
                                                 act.details && act.details.length > 0
                                                     ? `<div class="pt-1 space-y-0.5">
                                                         ${act.details
                                                             .map(
-                                                                (d) => `<div class="text-xs text-amber-100/85">• ${d}</div>`
+                                                                (d) => `<div class="text-xs text-amber-100/85">• ${escHtml(d)}</div>`
                                                             )
                                                             .join("")}
                                                     </div>`
