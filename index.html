@@ -2899,16 +2899,27 @@
                     return true;
                 }
                 function dutyDocRef() { return doc(firebaseDb, "artifacts", appId, "public", "data", "duty", "current"); }
+                // patch22: listener follows the signed-in user; reattached after sign-out / error
+                let dutyUnsub = null, dutyUid = null;
                 function startDutySync() {
-                    if (dutySyncStarted || !firebaseDb || !firebaseAuth?.currentUser) return;
-                    dutySyncStarted = true;
+                    if (!firebaseDb || !firebaseAuth) return;
+                    const u = firebaseAuth.currentUser;
+                    if (!u) {
+                        if (dutyUnsub) { try { dutyUnsub(); } catch (e) {} }
+                        dutyUnsub = null; dutyUid = null; dutySyncStarted = false;
+                        return;
+                    }
+                    if (dutySyncStarted && dutyUnsub && dutyUid === u.uid) return;
+                    if (dutyUnsub) { try { dutyUnsub(); } catch (e) {} dutyUnsub = null; }
+                    dutySyncStarted = true; dutyUid = u.uid;
                     const rerender = () => { try { renderDutyRoster(); renderTodaySummary(); } catch (e) {} };
                     getDoc(dutyDocRef()).then((snap) => { if (snap.exists() && applyDutyDoc(snap.data())) rerender(); })
                         .catch((err) => console.warn("Duty load failed, using built-in data:", err));
                     try {
-                        onSnapshot(dutyDocRef(), (snap) => { if (snap.exists() && applyDutyDoc(snap.data())) rerender(); },
-                            (err) => console.warn("Duty listen failed:", err));
-                    } catch (err) { console.warn("Duty listen failed:", err); }
+                        const un = onSnapshot(dutyDocRef(), (snap) => { if (snap.exists() && applyDutyDoc(snap.data())) rerender(); },
+                            (err) => { console.warn("Duty listen failed:", err); if (dutyUnsub === un) { dutyUnsub = null; dutySyncStarted = false; } });
+                        dutyUnsub = un;
+                    } catch (err) { console.warn("Duty listen failed:", err); dutySyncStarted = false; }
                 }
                 setInterval(() => {
                     try {
@@ -3762,14 +3773,29 @@
                     schedMeta[box].loaded = true;
                     schedRerender(box);
                 }
+                // patch22: per-box listeners follow the signed-in user; reattached after sign-out / error
+                const schedUnsubs = {};
+                let schedUid = null;
                 function startSchedSync() {
-                    if (schedSyncStarted || !firebaseDb || !firebaseAuth?.currentUser) return;
+                    if (!firebaseDb || !firebaseAuth) return;
+                    const u = firebaseAuth.currentUser;
+                    const boxes = Object.keys(SCHED_BOXES);
+                    const detach = (box) => { if (schedUnsubs[box]) { try { schedUnsubs[box](); } catch (e) {} } delete schedUnsubs[box]; };
+                    if (!u) {
+                        if (schedSyncStarted || schedUid) { boxes.forEach(detach); boxes.forEach((b) => { schedMeta[b].loaded = false; }); }
+                        schedSyncStarted = false; schedUid = null;
+                        return;
+                    }
+                    if (schedUid !== u.uid) { boxes.forEach(detach); boxes.forEach((b) => { schedMeta[b].loaded = false; }); schedUid = u.uid; }
                     schedSyncStarted = true;
-                    Object.keys(SCHED_BOXES).forEach((box) => {
+                    boxes.forEach((box) => {
+                        if (schedUnsubs[box]) return;
                         getDoc(schedDocRef(box)).then((snap) => schedApplySnap(box, snap))
                             .catch((err) => console.warn("Schedule load failed (" + box + "), using built-in data:", err));
                         try {
-                            onSnapshot(schedDocRef(box), (snap) => schedApplySnap(box, snap), (err) => console.warn("Schedule listen failed:", err));
+                            const un = onSnapshot(schedDocRef(box), (snap) => schedApplySnap(box, snap),
+                                (err) => { console.warn("Schedule listen failed:", err); if (schedUnsubs[box] === un) delete schedUnsubs[box]; });
+                            schedUnsubs[box] = un;
                         } catch (err) { console.warn("Schedule listen failed:", err); }
                     });
                 }
@@ -3966,7 +3992,9 @@
                 }
                 setInterval(() => { try { schedRunMigrations(); } catch (e) {} }, 1000);
 
-                let siteVersion = null, siteVerSyncStarted = false, siteVerEditing = false;
+                const SITE_VER_LS = "s2f_site_version_" + appId;
+                let siteVersion = (() => { try { const c = localStorage.getItem(SITE_VER_LS); return c && /^\d+(\.\d+)*$/.test(c) ? c : null; } catch (e) { return null; } })();
+                let siteVerSyncStarted = false, siteVerEditing = false;
                 function siteCfgRef() { return doc(firebaseDb, "artifacts", appId, "public", "data", "config", "site"); }
                 function renderVersionBadge() {
                     const el = document.getElementById("portalVersionBadge");
@@ -3999,7 +4027,7 @@
                     try {
                         const mp = macauParts();
                         await setDoc(siteCfgRef(), { version: v, updatedAt: `${mp.date} ${mp.hm}`, updatedBy: currentUsername || "" }, { merge: true });
-                        siteVersion = v; closeVersionEditor();
+                        siteVersion = v; try { localStorage.setItem(SITE_VER_LS, v); } catch (e3) {} closeVersionEditor();
                     } catch (e2) { console.error("Version save error:", e2); err.textContent = zh ? "儲存失敗" : "Save failed"; err.classList.remove("hidden"); btn.disabled = false; }
                 }
                 (function bindVersionBadge() {
@@ -4016,16 +4044,37 @@
                         if (e.key === "Enter") saveVersion(); else if (e.key === "Escape") closeVersionEditor();
                     });
                 })();
+                // patch21: show Firestore version on page load (before login)
+                let siteVerUnsub = null, siteVerUid = null, siteVerSigning = false;
+                function ensureSiteVerSync() {
+                    if (!firebaseDb || !firebaseAuth) return;
+                    const u = firebaseAuth.currentUser;
+                    if (!u) {
+                        if (siteVerUnsub) { try { siteVerUnsub(); } catch (e) {} siteVerUnsub = null; siteVerSyncStarted = false; }
+                        if (siteVerSigning) return;
+                        siteVerSigning = true;
+                        const p = (typeof __initial_auth_token !== "undefined" && __initial_auth_token)
+                            ? signInWithCustomToken(firebaseAuth, __initial_auth_token) : signInAnonymously(firebaseAuth);
+                        Promise.resolve(p).then(() => ensureSiteVerSync())
+                            .catch((err) => console.warn("Site version auth failed:", err))
+                            .finally(() => { siteVerSigning = false; });
+                        return;
+                    }
+                    if (siteVerSyncStarted && siteVerUid === u.uid) return;
+                    if (siteVerUnsub) { try { siteVerUnsub(); } catch (e) {} siteVerUnsub = null; }
+                    siteVerSyncStarted = true; siteVerUid = u.uid;
+                    siteVerUnsub = onSnapshot(siteCfgRef(), (snap) => {
+                        const v = snap.exists() ? String((snap.data() || {}).version || "").trim() : "";
+                        siteVersion = v || null;
+                        try { if (v) localStorage.setItem(SITE_VER_LS, v); else localStorage.removeItem(SITE_VER_LS); } catch (e) {}
+                        renderVersionBadge();
+                    }, (err) => { console.warn("Site config listen failed:", err); siteVerSyncStarted = false; siteVerUnsub = null; });
+                }
+                try { renderVersionBadge(); ensureSiteVerSync(); } catch (e) {}
                 let siteVerLastDev = null;
                 setInterval(() => {
                     try {
-                        if (!siteVerSyncStarted && firebaseDb && firebaseAuth?.currentUser) {
-                            siteVerSyncStarted = true;
-                            onSnapshot(siteCfgRef(), (snap) => {
-                                const v = snap.exists() ? String((snap.data() || {}).version || "").trim() : "";
-                                siteVersion = v || null; renderVersionBadge();
-                            }, (err) => console.warn("Site config listen failed:", err));
-                        }
+                        ensureSiteVerSync();
                         const dev = isDutyDeveloper();
                         if (dev !== siteVerLastDev) { siteVerLastDev = dev; if (!dev) siteVerEditing = false; renderVersionBadge(); }
                     } catch (e) {}
