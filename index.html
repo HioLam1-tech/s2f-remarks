@@ -204,7 +204,7 @@
                         id="portalVersionBadge"
                         class="inline-flex items-center rounded-full bg-[#1a0b05]/85 backdrop-blur-xl border border-amber-500/30 px-3.5 py-1.5 font-mono text-xs sm:text-sm font-semibold text-amber-300/95 tracking-wide shadow-[0_0_16px_rgba(245,158,11,0.1)]"
                     >
-                        v.5.1.3
+                        v.5.2.3
                     </div>
 
                     <!-- Logged-in User Badge & Logout (Hidden on Login Page) -->
@@ -982,11 +982,14 @@
                         <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-amber-500/25">
                             <div>
                                 <span data-i18n="dutyScheduleLabel" class="text-xs font-mono uppercase tracking-wider text-amber-400/80">值日安排日期</span>
-                                <h3 data-i18n="dutyDateTitle" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-15 (星期二)</h3>
+                                <h3 id="dutyDateTitleEl" class="font-mono text-lg sm:text-2xl font-bold text-amber-50 mt-0.5">2026-12-15 (星期二)</h3>
                             </div>
-                            <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
-                                S2F
-                            </span>
+                            <div class="flex items-center gap-2">
+                                <button type="button" id="dutyEditBtn" data-i18n="dutyEditBtn" class="hidden rounded-full bg-[#1a0b05]/80 hover:bg-amber-500/20 border border-amber-500/35 hover:border-amber-400/70 px-4 py-1.5 text-xs sm:text-sm font-medium text-amber-200 hover:text-amber-50 transition-all cursor-pointer">編輯值日</button>
+                                <span class="rounded-full bg-amber-500/15 border border-amber-400/40 px-3.5 py-1 font-mono text-xs sm:text-sm font-semibold text-amber-200">
+                                    S2F
+                                </span>
+                            </div>
                         </div>
 
                         <!-- Duty Roles Grid -->
@@ -994,10 +997,24 @@
 
                         <!-- Special Reminder Box -->
                         <div id="dutySpecialReminderBox" class="shrink-0 rounded-2xl bg-amber-500/12 border border-amber-400/45 p-4 sm:p-5 shadow-[0_0_24px_rgba(245,158,11,0.14)]"></div>
+
+                        <!-- patch17: Developer duty editor -->
+                        <form id="dutyEditorForm" class="hidden flex-1 min-h-0 overflow-y-auto flex-col gap-4 pr-1" novalidate>
+                            <div id="dutyEditorFields" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4"></div>
+                            <div class="rounded-2xl bg-amber-500/12 border border-amber-400/45 p-4 sm:p-5 flex flex-col gap-2">
+                                <label for="dutyEditSpecial" class="text-sm sm:text-base font-bold text-amber-300"><span data-i18n="dutySpecialTitle">特別提醒</span> <span class="text-red-400">*</span></label>
+                                <textarea id="dutyEditSpecial" rows="3" class="w-full rounded-xl bg-[#0e0502]/80 border border-amber-500/35 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-amber-50 placeholder-amber-200/35"></textarea>
+                            </div>
+                            <p id="dutyEditorMsg" class="hidden text-sm sm:text-base font-medium"></p>
+                            <div class="flex justify-end gap-3">
+                                <button type="button" id="dutyEditCancelBtn" data-i18n="dutyCancelBtn" class="rounded-full bg-[#1a0b05]/80 hover:bg-amber-500/20 border border-amber-500/35 hover:border-amber-400/70 px-5 py-2 text-sm sm:text-base font-medium text-amber-200 transition-all cursor-pointer">取消</button>
+                                <button type="submit" id="dutyEditSaveBtn" data-i18n="dutySaveBtn" class="rounded-full bg-amber-500 hover:bg-amber-400 px-6 py-2 text-sm sm:text-base font-bold text-stone-950 shadow-[0_0_12px_rgba(245,158,11,0.4)] transition-all cursor-pointer disabled:opacity-60">更新</button>
+                            </div>
+                        </form>
                     </div>
 
                     <div class="shrink-0 w-full flex justify-end mt-2 sm:mt-2.5">
-                        <span data-i18n="lastUpdatedDec15_0758" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
+                        <span id="dutyLastUpdatedEl" class="font-mono text-xs sm:text-sm text-amber-200/70 tracking-wide">最後更新時間: 2026-12-15 07:58</span>
                     </div>
                 </section>
 
@@ -1554,7 +1571,7 @@
         <script type="module">
             import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
             import { getAuth, signInAnonymously, signInWithCustomToken, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-            import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, addDoc, query, where, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+            import { getFirestore, collection, doc, getDoc, getDocs, updateDoc, addDoc, setDoc, onSnapshot, query, where, serverTimestamp, arrayUnion } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
             // 1. Firebase Configuration (Supports injected __firebase_config or direct Secondary-remarks config)
             const FALLBACK_FIREBASE_CONFIG = {
@@ -1871,7 +1888,7 @@
 
             // 4. Main Portal Controller
             function initPortal() {
-                const PORTAL_VERSION = "5.1.3";
+                const PORTAL_VERSION = "5.2.3";
                 const portalVersionBadge = document.getElementById("portalVersionBadge");
                 if (portalVersionBadge) {
                     portalVersionBadge.textContent = `v.${PORTAL_VERSION}`;
@@ -2023,6 +2040,7 @@
                         dutyDateTitle: "2026-12-15 (星期二)",
                         dutySpecialTitle: "特別提醒",
                         dutySpecialBody: "---",
+                        dutyEditBtn: "編輯值日", dutySaveBtn: "更新", dutyCancelBtn: "取消", dutyNameLabel: "姓名", dutyRemarkLabel: "備註（選填）", dutyErrSpecialEmpty: "特別提醒不能留空", dutySaveOk: "已更新", dutySaveErr: "更新失敗，請稍後再試", lastUpdatedPrefix: "最後更新時間",
                         lastUpdatedLeave: "最後更新時間: 2026-11-27 22:10",
                         lastUpdatedNov30: "最後更新時間: 2026-11-30 19:31",
                         lastUpdatedDec02: "最後更新時間: 2026-12-02 21:03",
@@ -2169,6 +2187,7 @@
                         dutyDateTitle: "2026-12-15 (Tuesday)",
                         dutySpecialTitle: "Special Reminder",
                         dutySpecialBody: "---",
+                        dutyEditBtn: "Edit Duty", dutySaveBtn: "Update", dutyCancelBtn: "Cancel", dutyNameLabel: "Name", dutyRemarkLabel: "Remarks (optional)", dutyErrSpecialEmpty: "Special Reminder cannot be empty", dutySaveOk: "Updated", dutySaveErr: "Update failed, please try again", lastUpdatedPrefix: "Last Updated",
                         lastUpdatedLeave: "Last Updated: 2026-11-27 22:10",
                         lastUpdatedNov30: "Last Updated: 2026-11-30 19:31",
                         lastUpdatedDec02: "Last Updated: 2026-12-02 21:03",
@@ -2802,6 +2821,55 @@
                         note: "補回"
                     }
                 ];
+                // patch17: live duty state (Firestore artifacts/{appId}/public/data/duty/current)
+                let dutySpecialReminder = "---";
+                let dutyUpdatedAt = "2026-12-15 07:58";
+                let dutySyncStarted = false;
+                let dutyEditorOpen = false;
+                let dutyLastDateStr = null;
+                const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+                function macauParts(ms = Date.now()) {
+                    const d = new Date(ms + 8 * 60 * 60 * 1000);
+                    const p = (n) => String(n).padStart(2, "0");
+                    return { date: `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())}`, hm: `${p(d.getUTCHours())}:${p(d.getUTCMinutes())}`, dow: d.getUTCDay() };
+                }
+                function dutyDateLabel() {
+                    const m = macauParts();
+                    const zh = ["星期日", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六"];
+                    const en = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+                    return `${m.date} (${(currentLang === "zh" ? zh : en)[m.dow]})`;
+                }
+                function isDutyDeveloper() { return !isVisitor && currentRole === "developer"; }
+                function applyDutyDoc(data) {
+                    if (!data || !Array.isArray(data.roles) || data.roles.length === 0) return false;
+                    const mapped = data.roles.map((r) => ({ roleZh: String(r.role || ""), roleEn: String(r.roleEn || ""), student: String(r.name || ""), note: String(r.note || "") }));
+                    dutyRosterRoles.splice(0, dutyRosterRoles.length, ...mapped);
+                    if (typeof data.specialReminder === "string") dutySpecialReminder = data.specialReminder;
+                    if (data.updatedAt) dutyUpdatedAt = String(data.updatedAt);
+                    return true;
+                }
+                function dutyDocRef() { return doc(firebaseDb, "artifacts", appId, "public", "data", "duty", "current"); }
+                function startDutySync() {
+                    if (dutySyncStarted || !firebaseDb || !firebaseAuth?.currentUser) return;
+                    dutySyncStarted = true;
+                    const rerender = () => { try { renderDutyRoster(); renderTodaySummary(); } catch (e) {} };
+                    getDoc(dutyDocRef()).then((snap) => { if (snap.exists() && applyDutyDoc(snap.data())) rerender(); })
+                        .catch((err) => console.warn("Duty load failed, using built-in data:", err));
+                    try {
+                        onSnapshot(dutyDocRef(), (snap) => { if (snap.exists() && applyDutyDoc(snap.data())) rerender(); },
+                            (err) => console.warn("Duty listen failed:", err));
+                    } catch (err) { console.warn("Duty listen failed:", err); }
+                }
+                setInterval(() => {
+                    try {
+                        startDutySync();
+                        const today = macauParts().date;
+                        if (dutyLastDateStr && dutyLastDateStr !== today) { renderDutyRoster(); renderTodaySummary(); }
+                        dutyLastDateStr = today;
+                        document.getElementById("dutyEditBtn")?.classList.toggle("hidden", !isDutyDeveloper() || dutyEditorOpen);
+                        if (dutyEditorOpen && !isDutyDeveloper()) closeDutyEditor();
+                    } catch (e) {}
+                }, 1000);
 
                 // ==========================================
                 // LIVE MACAU CLOCK & EXACT STATUS LIGHT RULES
@@ -3575,11 +3643,11 @@
                                         <span class="text-xs font-mono uppercase tracking-wider text-amber-400/85">
                                             ${currentLang === "zh" ? item.roleZh : `${item.roleZh} (${item.roleEn})`}
                                         </span>
-                                        <h4 class="text-lg sm:text-xl font-bold text-amber-50 mt-1">${item.student}</h4>
+                                        <h4 class="text-lg sm:text-xl font-bold text-amber-50 mt-1">${escHtml(item.student)}</h4>
                                     </div>
                                     ${
-                                        item.note
-                                            ? `<p class="text-xs sm:text-sm text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2 mt-1">${item.note}</p>`
+                                        item.note && item.note.trim()
+                                            ? `<p class="duty-note text-xs sm:text-sm text-amber-300/90 bg-amber-500/10 border border-amber-500/25 rounded-xl px-3 py-2 mt-1">${escHtml(item.note)}</p>`
                                             : ""
                                     }
                                 </div>
@@ -3594,10 +3662,72 @@
                                 <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
                                 <span>${t.dutySpecialTitle}</span>
                             </div>
-                            <p class="text-base sm:text-lg font-bold text-amber-50">${t.dutySpecialBody}</p>
+                            <p class="text-base sm:text-lg font-bold text-amber-50 whitespace-pre-line">${escHtml(dutySpecialReminder)}</p>
                         `;
                     }
+                    const dTitle = document.getElementById("dutyDateTitleEl");
+                    if (dTitle) dTitle.textContent = dutyDateLabel();
+                    const luEl = document.getElementById("dutyLastUpdatedEl");
+                    if (luEl) luEl.textContent = `${t.lastUpdatedPrefix}: ${dutyUpdatedAt}`;
+                    document.getElementById("dutyEditBtn")?.classList.toggle("hidden", !isDutyDeveloper() || dutyEditorOpen);
+                    startDutySync();
                 }
+
+                // patch17: duty editor
+                function openDutyEditor() {
+                    if (!isDutyDeveloper()) return;
+                    const t = translations[currentLang];
+                    const inCls = "w-full rounded-xl bg-[#0e0502]/80 border border-amber-500/35 focus:border-amber-400 focus:outline-none px-3.5 py-2.5 text-sm sm:text-base text-amber-50 placeholder-amber-200/35";
+                    document.getElementById("dutyEditorFields").innerHTML = dutyRosterRoles.map((r, i) => `
+                        <div class="rounded-2xl bg-[#0e0502]/80 border border-amber-500/30 p-4 sm:p-5 flex flex-col gap-2.5">
+                            <span class="text-sm sm:text-base font-bold text-amber-300">${escHtml(r.roleZh)}${currentLang === "zh" ? "" : ` (${escHtml(r.roleEn)})`}:</span>
+                            <input type="text" id="dutyEditName${i}" class="${inCls}" placeholder="${escHtml(t.dutyNameLabel)}" value="${escHtml(r.student)}">
+                            <input type="text" id="dutyEditNote${i}" class="${inCls}" placeholder="${escHtml(t.dutyRemarkLabel)}" value="${escHtml(r.note)}">
+                        </div>`).join("");
+                    document.getElementById("dutyEditSpecial").value = dutySpecialReminder;
+                    document.getElementById("dutyEditorMsg").classList.add("hidden");
+                    document.getElementById("dutyRolesGrid").classList.add("hidden");
+                    document.getElementById("dutySpecialReminderBox").classList.add("hidden");
+                    const f = document.getElementById("dutyEditorForm"); f.classList.remove("hidden"); f.classList.add("flex");
+                    dutyEditorOpen = true;
+                    document.getElementById("dutyEditBtn")?.classList.add("hidden");
+                }
+                function closeDutyEditor() {
+                    dutyEditorOpen = false;
+                    const f = document.getElementById("dutyEditorForm"); f.classList.add("hidden"); f.classList.remove("flex");
+                    document.getElementById("dutyRolesGrid").classList.remove("hidden");
+                    document.getElementById("dutySpecialReminderBox").classList.remove("hidden");
+                    renderDutyRoster();
+                }
+                document.getElementById("dutyEditBtn")?.addEventListener("click", openDutyEditor);
+                document.getElementById("dutyEditCancelBtn")?.addEventListener("click", closeDutyEditor);
+                document.getElementById("dutyEditorForm")?.addEventListener("submit", async (e) => {
+                    e.preventDefault();
+                    const t = translations[currentLang];
+                    const msg = document.getElementById("dutyEditorMsg");
+                    const show = (text, ok) => { msg.textContent = text; msg.className = "text-sm sm:text-base font-medium " + (ok ? "text-emerald-400" : "text-red-400"); };
+                    if (!isDutyDeveloper()) return;
+                    const special = document.getElementById("dutyEditSpecial").value;
+                    if (!special.trim()) { show(t.dutyErrSpecialEmpty, false); return; }
+                    const roles = dutyRosterRoles.map((r, i) => ({
+                        role: r.roleZh, roleEn: r.roleEn,
+                        name: document.getElementById(`dutyEditName${i}`).value.trim(),
+                        note: document.getElementById(`dutyEditNote${i}`).value.trim()
+                    }));
+                    const m = macauParts();
+                    const payload = { roles, specialReminder: special.trim(), updatedAt: `${m.date} ${m.hm}`, updatedBy: currentUsername || "" };
+                    const btn = document.getElementById("dutyEditSaveBtn");
+                    btn.disabled = true;
+                    try {
+                        await setDoc(dutyDocRef(), payload);
+                        applyDutyDoc(payload);
+                        closeDutyEditor();
+                        renderTodaySummary();
+                    } catch (err) {
+                        console.error("Duty save error:", err);
+                        show(t.dutySaveErr, false);
+                    } finally { btn.disabled = false; }
+                });
 
                 // 07. Today's Summary Renderer (Aggregates Modules 01 - 06 for Today's Macau Date)
                 function renderTodaySummary() {
@@ -3831,7 +3961,7 @@
                     // 06. 值日 (4 Tasks + Special Reminder)
                     const sec06Body = `
                         <div class="space-y-2.5">
-                            <div class="text-xs font-mono text-amber-300/80">${t.dutyDateTitle}</div>
+                            <div class="text-xs font-mono text-amber-300/80">${dutyDateLabel()}</div>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                 ${dutyRosterRoles
                                     .map(
@@ -3839,11 +3969,11 @@
                                         <div class="rounded-xl bg-[#0c0402]/85 border border-amber-500/20 px-3 py-2 flex flex-col gap-1">
                                             <div class="flex items-center justify-between gap-2">
                                                 <span class="text-xs font-mono text-amber-400/90">${currentLang === "zh" ? item.roleZh : `${item.roleZh} (${item.roleEn})`}</span>
-                                                <span class="text-xs sm:text-sm font-bold text-amber-50">${item.student}</span>
+                                                <span class="text-xs sm:text-sm font-bold text-amber-50">${escHtml(item.student)}</span>
                                             </div>
                                             ${
-                                                item.note
-                                                    ? `<p class="text-[11px] text-amber-300/90 leading-snug">${item.note}</p>`
+                                                item.note && item.note.trim()
+                                                    ? `<p class="text-[11px] text-amber-300/90 leading-snug">${escHtml(item.note)}</p>`
                                                     : ""
                                             }
                                         </div>
@@ -3856,7 +3986,7 @@
                                     <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                                     <span>${t.dutySpecialTitle}</span>
                                 </div>
-                                <div class="text-xs sm:text-sm font-bold text-amber-50">${t.dutySpecialBody}</div>
+                                <div class="text-xs sm:text-sm font-bold text-amber-50 whitespace-pre-line">${escHtml(dutySpecialReminder)}</div>
                             </div>
                         </div>
                     `;
@@ -5193,5 +5323,4 @@
             });
         </script>
     </body>
-    <!-- patch16 -->
 </html>
